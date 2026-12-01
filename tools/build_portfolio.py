@@ -16,7 +16,7 @@ SBID = {1: '2025', 2: '2025', 6: '2022', 7: '2022'}   # SBID finalists: Alberti 
 
 # projects with a longer photo strip (the arrows scroll through it)
 GAL = {1: [f'assets/alberti/{k}.webp' for k in ('wide', 'hero', 'i04', 'i02', 'i08', 'i11', 'i12', 'i13')],
-       2: [f'assets/soshell/{k}.webp?v=3' for k in ('wide', 'hero', 'e02', 'e05', 'i02', 'i01', 'i03', 'i05')]}
+       2: [f'assets/soshell/{k}.webp?v=3' for k in ('wide', 'hero', 'i02', 'e05', 'e02', 'i01', 'i03', 'i05')]}
 
 PROJECTS = [
     # (EN name, UA name, EN place, UA place, tags)
