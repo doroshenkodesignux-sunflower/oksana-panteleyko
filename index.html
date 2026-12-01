@@ -2832,7 +2832,7 @@ const AWX=[
   const esc=s=>s.replace(/&/g,'&amp;');
   pics.innerHTML=AWX.map((a,i)=>`<figure class="awx__pic${a.doc?' awx__pic--doc':''}${a.tall?' awx__pic--tall':''}" style="--r:${a.r}deg${a.lift?`;top:-${a.lift}vh`:''}"><img src="assets/${a.img}" alt="${esc(a.t)}" ${i?'loading="lazy"':''}></figure>`).join('');
   copy.innerHTML=AWX.map(a=>`<div class="awx__slide"><h3 class="awx__t"><span class="awx__m"><span>${a.y?esc(a.t).replace(' London','</span></span><i class="awx__br"></i><span class="awx__m"><span>London'):esc(a.t)}</span></span>${a.y?`<span class="awx__m"><span class="awx__y">${a.y}</span></span>`:''}</h3>
-    <div class="awx__sub"><span>${esc(a.s).includes('^')?esc(a.s).replace('^','<br class="awx__mbr"><i class="awx__dsp"> </i>').replace('|','<br class="awx__dbr"><i class="awx__mcm">, </i>'):esc(a.s).replace('|','<br>')}</span>${a.link?'<a class="lnk awx__link" href="alberti.html" data-alb>Explore project <i></i></a>':''}</div></div>`).join('');
+    <div class="awx__sub"><span>${esc(a.s).includes('^')?esc(a.s).replace('^','<br class="awx__mbr"><i class="awx__dsp"> </i>').replace('|','<br class="awx__dbr"><i class="awx__mcm">, </i>'):esc(a.s).replace('|','<br>')}</span>${a.link?'<a class="lnk awx__link" href="'+((/So\. Shell/i.test(a.s)?'soshell':/Alberti/i.test(a.s)?'alberti':'portfolio')+(document.documentElement.lang==='uk'?'-ua':'')+'.html')+'" data-alb>Explore project <i></i></a>':''}</div></div>`).join('');
   const P=[...pics.children],S=[...copy.children];let cur=-1;
   /* phones: every award in one horizontal row (SBID Accredited first) — progress line, photo, badge + name, link */
   {const ord=[AWX.findIndex(a=>a.img==='dipl-sbid.jpg'),...AWX.map((_,k)=>k).filter(k=>AWX[k].img!=='dipl-sbid.jpg')];

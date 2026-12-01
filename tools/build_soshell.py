@@ -1,0 +1,277 @@
+#!/usr/bin/env python3
+"""Build the So. Shell project page (same template as Alberti, see build_alberti.py) from the main pages (run after build_ua.py).
+
+alberti.html    <- index.html (EN shell)
+soshell-ua.html <- ua.html    (UA shell)
+
+Layout follows the Figma frame «Страница Проекта - Alberty» (1920 wide); photo
+positions below are the frame's own pixel coordinates, scaled with --u on desktop
+and stacked on phones. The page reuses the main page's request blocks,
+testimonials, contacts and footer.
+"""
+import re, pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+T = {
+    'en': dict(
+        title='Beauty Salon “So. Shell” — Oksana Panteleyko, Interior Architect',
+        big='So. Shell', t1='“So. Shell”', t2='Beauty salon',
+        desc='A calm, light-filled nail and beauty salon in London: soft curtains, warm pearl tones and a clear flow from the street window to every workstation.',
+        place='London, United Kingdom',
+        role_k='My role', role='Interior Designer<br>Art Director',
+        task_k='Task', res_k='Result',
+        task='Create a recognisable salon that feels airy and private at the same time — inviting from the street, calm inside, and efficient for the team.',
+        res='A soft, welcoming space where every guest has her own corner, the brand reads from the street, and the project became an SBID Awards 2025 finalist.',
+        year='Year', fin='Awards finalist',
+        h_int='Exterior', h_br='Interior',
+        alt='Beauty salon So. Shell',
+        tst_k='Client review',
+        me='soshell.html', other='soshell-ua.html', home='index.html',
+    ),
+    'ua': dict(
+        title='Б’юті-салон «So. Shell» — Оксана Пантелейко, архітектор інтер’єрів',
+        big='So. Shell', t1='«So. Shell»', t2='Б’юті-салон',
+        desc='Спокійний, наповнений світлом салон краси в Лондоні: м’які штори, теплі перламутрові відтінки й зрозумілий шлях від вітрини до кожного робочого місця.',
+        place='Лондон, Велика Британія',
+        role_k='Моя роль', role='Дизайнер інтер’єру<br>Арт-директор',
+        task_k='Завдання', res_k='Результат',
+        task='Створити впізнаваний салон, який водночас відчувається легким і приватним: привабливий з вулиці, спокійний усередині й зручний для команди.',
+        res='М’який, гостинний простір, де в кожної гості свій куточок, бренд зчитується з вулиці, а проєкт став фіналістом SBID Awards 2025.',
+        year='Рік', fin='Фіналіст премії',
+        h_int='Екстер’єр', h_br='Інтер’єр',
+        alt='Б’юті-салон So. Shell',
+        tst_k='Відгук клієнта',
+        me='soshell-ua.html', other='soshell.html', home='ua.html',
+    ),
+}
+
+# (file, x, y, w, h) — the Alberti grid (1920 frame), continued in the same rhythm
+EXT_TOP = 0
+EXTERIOR = [
+    ('e01', 48, 0, 600, 808), ('e02', 656, 0, 1216, 808),
+    ('e03', 48, 952, 1216, 1304), ('e04', 1272, 1608, 600, 648),
+]
+EXT_END = 2256
+INT_TOP = 0
+INTERIOR = [
+    ('i01', 48, 0, 600, 648), ('i02', 656, 0, 1216, 1312),
+    ('i03', 48, 1456, 600, 808), ('i04', 656, 1456, 1216, 808),
+    ('i05', 48, 2408, 1216, 1304), ('i06', 1272, 3064, 600, 648),
+    ('i07', 48, 3856, 1824, 1008),
+]
+INT_END = 4864
+
+
+def gallery(items, top, end, t, extra=''):
+    figs = []
+    for f, x, y, w, h in items:
+        figs.append(f'<figure class="alb-fig" style="--x:{x};--y:{y - top};--w:{w};--h:{h}">'
+                    f'<div class="alb-fig__img"><img src="assets/soshell/{f}.webp" alt="{t["alt"]}" loading="lazy"></div></figure>')
+    return f'<div class="alb-gal" style="--H:{end - top}">' + ''.join(figs) + extra + '</div>'
+
+
+CSS = '''
+<style>/* the header sits outside the page blocks so nothing scrolls over it; it keeps the hero's scale unit */
+.header{--u:min(calc(100vw / 1920),calc(100vh / 1080));z-index:60!important}</style>
+<style id="alb-css">
+/* ===== Alberti project page — 1920 Figma frame, scaled by --u on desktop ===== */
+.alb{--u:calc(100vw / 1920);background:#fff;color:var(--ink);position:relative;z-index:2}
+.alb-hero{position:relative;height:calc(var(--u) * 1080);overflow:hidden}
+.alb-hero__big{position:absolute;left:50%;top:calc(var(--u) * 390);translate:-50% 0;margin:0;font:400 calc(var(--u) * 400)/1 var(--serif);letter-spacing:-.02em;text-transform:uppercase;color:#333;white-space:nowrap}
+.alb-hero__img{position:absolute;left:calc(var(--u) * 670);top:calc(var(--u) * 175);width:calc(var(--u) * 579);height:calc(var(--u) * 829);object-fit:cover;z-index:1}
+.alb-head{text-align:center;padding:calc(var(--u) * 190) var(--pad) calc(var(--u) * 140)}
+.alb-head h1{margin:0;font:400 calc(var(--u) * 110)/1 var(--serif);text-transform:uppercase;letter-spacing:-.01em;color:var(--ink)}
+.alb-head__script{display:block;margin:calc(var(--u) * -40) auto 0;width:calc(var(--u) * 944);aspect-ratio:944/250;background:var(--accent);-webkit-mask:url(assets/alberti/script-interior-design.png) center/contain no-repeat;mask:url(assets/alberti/script-interior-design.png) center/contain no-repeat}
+.alb-head__desc{max-width:34em;margin:calc(var(--u) * 60) auto 0;font:400 clamp(16px,.95vw,18px)/1.5 var(--sans);text-wrap:balance}
+.alb-head__place{margin:calc(var(--u) * 120) 0 0;font:600 clamp(16px,1.05vw,20px)/1.2 var(--sans);text-transform:uppercase;letter-spacing:.02em;color:#5B8DB8}
+.alb-wide{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.alb-info{display:grid;grid-template-columns:1fr 1fr;margin:0 var(--pad);border-top:1px solid #D7E6F2;border-bottom:1px solid #D7E6F2}
+.alb-info>div{padding:calc(var(--u) * 60) 0 calc(var(--u) * 100)}
+.alb-info>div:nth-child(2n){border-left:1px solid #D7E6F2;padding-left:calc(var(--u) * 50)}
+.alb-info>div:nth-child(n+3){border-top:1px solid #D7E6F2}
+.alb-k{margin:0 0 calc(var(--u) * 40);font:700 16px/1.2 var(--sans);text-transform:uppercase;letter-spacing:.04em;color:#5B8DB8}
+.alb-v{margin:0;max-width:22em;font:400 clamp(16px,1.25vw,24px)/1.45 var(--sans)}
+.alb-stats{display:grid;grid-template-columns:repeat(2,max-content);gap:calc(var(--u) * 40) calc(var(--u) * 80)}
+.alb-stats b{display:block;font:400 calc(var(--u) * 150)/1 var(--serif);color:#7FB0D8;font-variant-numeric:lining-nums}
+.alb-stats b sup{font-size:.45em;vertical-align:.9em}
+.alb-stats>div>span{display:block;margin-top:12px;font:400 16px/1.2 var(--sans);opacity:.7}
+.alb-h2{margin:0;padding:calc(var(--u) * 160) var(--pad) calc(var(--u) * 110);text-align:center;font:400 var(--h2)/1.1 var(--serif);text-transform:uppercase;letter-spacing:-.01em}
+.alb-gal{position:relative;height:calc(var(--u) * var(--H))}
+.alb-fig{position:absolute;margin:0;left:calc(var(--u) * var(--x));top:calc(var(--u) * var(--y));width:calc(var(--u) * var(--w))}
+.alb-fig__img{height:calc(var(--u) * var(--h));overflow:hidden;background:#F2F2F2}
+.alb-fig__img img{display:block;width:100%;height:100%;object-fit:cover;transition:scale 1.2s var(--ease)}
+.alb-fig:hover .alb-fig__img img{scale:1.03}
+.alb-fig figcaption{display:none!important}   /* no photo captions */
+.alb-fig--sketch .alb-fig__img{background:#fff;outline:1px solid #E3E3E3}
+.alb-fig--sketch img{object-fit:contain}
+.alb-brtext{position:absolute;left:calc(var(--u) * 1272);top:calc(var(--u) * 2030);width:calc(var(--u) * 560);margin:0;font:400 16px/1.5 var(--sans)}
+/* ===== motion ===== */
+/* hero: letters rise out of a blur, the photo opens from the bottom; on scroll the word drifts and the photo floats */
+.alb-hero__big .ch{display:inline-block;opacity:0;transform:translateY(.25em);filter:blur(8px)}
+.alb-in .alb-hero__big .ch{animation:ch 1s var(--ease) forwards;animation-delay:calc(.2s + var(--i) * .06s)}
+.alb-hero__img{opacity:0;scale:1.03;transition:opacity .7s cubic-bezier(.25,.1,.25,1) .7s,scale 1.2s cubic-bezier(.25,.1,.25,1) .7s}
+.alb-in .alb-hero__img{opacity:1;scale:1}
+/* title block: everything appears together, quickly */
+.alb-head h1,.alb-head__script,.alb-head__desc,.alb-head__place{opacity:0;transition:opacity .6s ease}
+.alb-head.in h1,.alb-head.in .alb-head__script,.alb-head.in .alb-head__desc,.alb-head.in .alb-head__place{opacity:1}
+/* wide photo: a soft fade with a gentle settle */
+.alb-widewrap{overflow:hidden;opacity:0;transition:opacity 1.4s cubic-bezier(.25,.1,.25,1)}
+.alb-widewrap .alb-wide{scale:1.04;transition:scale 2.4s cubic-bezier(.25,.1,.25,1)}
+.alb-widewrap.in{opacity:1}.alb-widewrap.in .alb-wide{scale:1}
+/* info grid: the hairlines draw in, the cells follow one by one, numbers count up */
+.alb-info{border-color:transparent!important;background:linear-gradient(#D7E6F2,#D7E6F2) 0 0/0 1px no-repeat,linear-gradient(#D7E6F2,#D7E6F2) 100% 100%/0 1px no-repeat;transition:background-size 1.4s var(--ease)}
+.alb-info.in{background-size:100% 1px,100% 1px}
+.alb-info>div{opacity:0;translate:0 30px;transition:opacity 1s var(--ease),translate 1s var(--ease)}
+.alb-info.in>div{opacity:1;translate:0 0}
+.alb-info.in>div:nth-child(2){transition-delay:.12s}.alb-info.in>div:nth-child(3){transition-delay:.24s}.alb-info.in>div:nth-child(4){transition-delay:.36s}
+/* section titles: letters rise one by one */
+.alb-h2 .ch{display:inline-block;opacity:0;transform:translateY(.5em);filter:blur(4px)}
+.alb-h2.in .ch{animation:ch .9s var(--ease) forwards;animation-delay:calc(var(--i) * .035s)}
+/* photos: a soft fade-up with a barely-there settle; neighbours in a row follow a beat later */
+.alb-fig{--dl:calc(var(--x) / 1920 * .25s)}
+.alb-fig__img,.alb-fig figcaption{opacity:0;translate:0 28px;transition:opacity 1.4s cubic-bezier(.25,.1,.25,1) var(--dl),translate 1.6s cubic-bezier(.25,.1,.25,1) var(--dl)}
+.alb-fig__img img{scale:1.04;transition:scale 2.4s cubic-bezier(.25,.1,.25,1) var(--dl)}
+.alb-fig figcaption{transition-delay:calc(var(--dl) + .25s)}
+.alb-fig.in .alb-fig__img{opacity:1;translate:0 0}
+.alb-fig.in figcaption{opacity:.8;translate:0 0}
+.alb-fig.in .alb-fig__img img{scale:1}
+.alb-fig.in:hover .alb-fig__img img{scale:1.02;transition:scale 1.2s var(--ease)}
+.alb-brtext{opacity:0;translate:0 24px;transition:opacity 1s var(--ease) .4s,translate 1s var(--ease) .4s}
+.alb-brtext.in{opacity:1;translate:0 0}
+@media (max-width:900px){
+  .alb{--u:calc(100vw / 390)}
+  /* phones: two full screens — the word + photo, then the title + text — each centred in the screen below the header */
+  .alb-hero{--c:calc(60px + (100svh - 60px) / 2);height:100vh;height:100svh}
+  .alb-hero__big{top:calc(var(--c) - var(--u) * 32);font-size:calc(var(--u) * 86)}
+  .alb-hero__img{left:calc(50% - var(--u) * 105);top:calc(var(--c) - var(--u) * 150);width:calc(var(--u) * 210);height:calc(var(--u) * 300)}
+  .alb-head{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;box-sizing:border-box;padding:calc(60px + 32px) 16px 48px}
+  .alb-head h1{font-size:clamp(34px,10vw,48px)}
+  .alb-head__script{width:min(86vw,420px);margin-top:-14px}
+  .alb-head__desc{margin-top:24px}
+  .alb-head__place{margin-top:32px}
+  .alb-wide{aspect-ratio:4/3}
+  .alb-info{grid-template-columns:1fr;margin:0 16px}
+  .alb-info>div{padding:28px 0 32px}
+  .alb-info>div:nth-child(2n){border-left:0;padding-left:0}
+  .alb-info>div+div{border-top:1px solid #D7E6F2}
+  .alb-k{margin-bottom:16px}
+  .alb-stats{gap:24px 48px}
+  .alb-stats b{font-size:64px}
+  .alb-h2{padding:72px 16px 32px}
+  .alb-gal{height:auto;display:flex;flex-direction:column;gap:16px!important;padding:0 16px}
+  .alb-fig{position:static;width:auto}
+  .alb-fig__img{height:auto;aspect-ratio:var(--w)/var(--h)}
+  .alb-fig figcaption{margin-top:8px}
+  .alb-brtext{position:static;width:auto}
+}
+/* client review: centred — title, the quote, then who said it */
+.alb-sp{height:calc(var(--u) * 160)}
+.alb-rev{text-align:center;padding:0 var(--pad) calc(var(--u) * 264)}   /* bottom air = top air (spacer + title padding) */
+.alb-rev__q{margin:0 auto;max-width:28em;font:400 clamp(18px,1.35vw,26px)/1.55 var(--sans);text-wrap:balance;opacity:0;translate:0 24px;transition:opacity 1.2s cubic-bezier(.25,.1,.25,1),translate 1.2s cubic-bezier(.25,.1,.25,1)}
+.alb-rev__who{margin:clamp(44px,4vw,72px) 0 0;font:500 16px/1.4 var(--sans);text-transform:uppercase;letter-spacing:.02em;opacity:0;transition:opacity 1s ease .3s}
+.alb-rev.in .alb-rev__q{opacity:1;translate:0 0}.alb-rev.in .alb-rev__who{opacity:.7}
+@media (max-width:900px){.alb-sp{height:48px}.alb-rev{padding:0 16px 184px}.alb-rev__who{margin-bottom:0}}
+@media (prefers-reduced-motion:reduce){.alb-info{background:none!important;border-color:#D7E6F2!important}.alb *{transition:none!important;animation:none!important;opacity:1!important;translate:none!important;clip-path:none!important;filter:none!important;transform:none!important}}
+</style>
+'''
+
+JS = '''
+<script>
+/* So. Shell page motion */
+(()=>{const split=(el,step)=>{let i=0;el.innerHTML=el.textContent.split(' ').map(w=>'<span style="white-space:nowrap">'+[...w].map(c=>`<span class="ch" style="--i:${i++}">${c}</span>`).join('')+'</span>').join(' ')};
+  document.querySelectorAll('.alb-hero__big,.alb-h2').forEach(split);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add('alb-in')));
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  /* numbers count up once */
+  const count=box=>box.querySelectorAll('[data-n]').forEach(s=>{const to=+s.dataset.n,fr=+(s.dataset.from||0);if(reduce){s.textContent=to;return}const t0=performance.now(),D=1600;
+    const f=t=>{const p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);s.textContent=Math.round(fr+(to-fr)*e);if(p<1)requestAnimationFrame(f)};s.textContent=fr;requestAnimationFrame(f)});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');if(e.target.classList.contains('alb-info'))count(e.target);io.unobserve(e.target)}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  const all=[...document.querySelectorAll('.alb-head,.alb-widewrap,.alb-info,.alb-h2,.alb-fig,.alb-brtext,.alb-rev')];all.forEach(el=>io.observe(el));
+  /* safety net: anything already above the fold line (e.g. after a fast scroll or a jump) is shown at once */
+  const sweep=()=>{for(const el of all){if(el.classList.contains('in'))continue;if(el.getBoundingClientRect().top<innerHeight*.94){el.classList.add('in');if(el.classList.contains('alb-info'))count(el);io.unobserve(el)}}};
+  addEventListener('scroll',sweep,{passive:true});addEventListener('load',sweep);setTimeout(sweep,300);
+  if(reduce)return;
+  })();
+</script>
+'''
+
+
+def build(L, src, out):
+    t = T[L]
+    s = (ROOT / src).read_text(encoding='utf-8')
+    hdr = re.search(r'<header class="header">.*?</header>', s, re.S).group(0)
+    start = s.index('<section class="hero" id="top">')
+    end = s.index('<section class="cta cta2" id="request">')
+    mid = s[start:end]
+    contact = re.search(r'<section class="cta" id="contact">.*?</section>', mid, re.S).group(0)
+    contact = re.sub(r'(<img src=")[^"]*(" alt="" id="ctaImg">)', r'\1assets/soshell/wide.webp\2', contact)
+    tst = re.search(r'<section class="tst" id="testimonials">.*?</section>', mid, re.S).group(0)
+    m = re.search(r"\['([^']*So\. Shell[^']*)','([^']*)'\]", s)
+    who, quote = m.group(1).replace('\\n', ' '), m.group(2)
+    review = f'''<section class="alb alb-rev" id="review">
+  <h2 class="alb-h2">{t["tst_k"]}</h2>
+  <blockquote class="alb-rev__q">{quote}</blockquote>
+  <p class="alb-rev__who">{who}</p>
+</section>'''
+    stub = mid.replace(contact, '').replace('id="top"', 'id="top-main"')
+    stub = re.sub(r'(<img\b[^>]*?)\ssrc="[^"]*"', r'\1', stub)
+    stub = re.sub(r'<header class="header">.*?</header>', '', stub, flags=re.S)
+
+    top = f'''{hdr}
+<section class="alb" id="top">
+  <div class="alb-hero"><p class="alb-hero__big" aria-hidden="true">{t["big"]}</p><img class="alb-hero__img" src="assets/soshell/hero.webp" alt="{t["t1"]}"></div>
+  <div class="alb-head">
+    <h1>{t["t1"]}<br>{t["t2"]}</h1>
+    <span class="alb-head__script" role="img" aria-label="Interior Design"></span>
+    <p class="alb-head__desc">{t["desc"]}</p>
+    <p class="alb-head__place">{t["place"]}</p>
+  </div>
+  <div class="alb-widewrap"><img class="alb-wide" src="assets/soshell/wide.webp" alt="{t["t1"]}"></div>
+  <div class="alb-info">
+    <div><p class="alb-k">{t["role_k"]}</p><p class="alb-v">{t["role"]}</p></div>
+    <div><p class="alb-k">{t["task_k"]}</p><p class="alb-v">{t["task"]}</p></div>
+    <div><div class="alb-stats"><div><b><span data-n="2025" data-from="2000">2025</span></b><span>{t["year"]}</span></div><div><b>SBID</b><span>{t["fin"]}</span></div></div></div>
+    <div><p class="alb-k">{t["res_k"]}</p><p class="alb-v">{t["res"]}</p></div>
+  </div>
+  <h2 class="alb-h2">{t["h_int"]}</h2>
+  {gallery(EXTERIOR, EXT_TOP, EXT_END, t)}
+  <div class="alb-sp"></div>
+</section>
+{contact}
+<section class="alb alb--br">
+  <h2 class="alb-h2">{t["h_br"]}</h2>
+  {gallery(INTERIOR, INT_TOP, INT_END, t)}
+  <div class="alb-sp"></div>
+</section>
+{review}
+<div class="pf-stub" hidden aria-hidden="true">{stub}</div>
+'''
+    s = s[:start] + top + s[end:]
+    # both request blocks use the same project photo
+    s = re.sub(r'(<img src=")[^"]*(" alt="" id="cta2Img">)', r'\1assets/soshell/wide.webp\2', s, count=1)
+    s = re.sub(r'<script type="module">\s*/\* Project locations:.*?</script>', '', s, count=1, flags=re.S)
+    s = re.sub(r'<a href="(ua\.html|index\.html)"( class="lang__on")? lang="uk"', lambda m: f'<a href="soshell-ua.html"{m.group(2) or ""} lang="uk"', s)
+    s = re.sub(r'<a href="(ua\.html|index\.html)"( class="lang__on")? lang="en"', lambda m: f'<a href="soshell.html"{m.group(2) or ""} lang="en"', s)
+    keep = {'#top', '#request', '#contacts', '#contact', '#testimonials'}
+    s = re.sub(r'href="(#[a-z][\w-]*)"', lambda m: m.group(0) if m.group(1) in keep else f'href="{t["home"]}{m.group(1)}"', s)
+    # inner page: no preloader unless loading is slow (same as the portfolio page)
+    s = s.replace('<body class="preloading">', '<body>', 1)
+    s = s.replace("if(reduce){finish();writeTitle();return}", "if(reduce||window.__noPre){if(!window.__noPre)finish();writeTitle();return}", 1)
+    s = s.replace('<div class="pre" id="pre"', "<script>window.__noPre=true;</script>\n<div class=\"pre\" id=\"pre\" style=\"display:none\"", 1)
+    s = s.replace('</body>', """<script>
+(()=>{const pre=document.getElementById('pre');if(!pre)return;
+  const t=setTimeout(()=>{if(document.readyState==='complete')return;const a=pre.querySelector('.pre__art');if(a)a.removeAttribute('mask');pre.style.display=''},700);
+  const done=()=>{clearTimeout(t);if(pre.style.display==='none'){pre.remove();return}pre.animate([{opacity:1},{opacity:0}],{duration:500,easing:'ease',fill:'forwards'}).onfinish=()=>pre.remove()};
+  document.readyState==='complete'?done():addEventListener('load',done)})();
+</script>
+</body>""", 1)
+    s = re.sub(r'<title>.*?</title>', f'<title>{t["title"]}</title>', s, count=1, flags=re.S)
+    s = s.replace('</head>', CSS + '</head>', 1)
+    s = s.replace('</body>', JS + '</body>', 1)
+    (ROOT / out).write_text(s, encoding='utf-8')
+    print(out, 'written')
+
+
+build('en', 'index.html', 'soshell.html')
+build('ua', 'ua.html', 'soshell-ua.html')

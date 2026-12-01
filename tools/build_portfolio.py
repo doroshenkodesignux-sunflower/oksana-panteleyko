@@ -17,7 +17,7 @@ SBID = {1: '2025', 2: '2025', 6: '2022', 7: '2022'}   # SBID finalists: Alberti 
 PROJECTS = [
     # (EN name, UA name, EN place, UA place, tags)
     ('Aparthotel “Alberti”', 'Апартготель «Alberti»', 'Nice, France', 'Ніцца, Франція', ['id', 'br']),
-    ('Beauty Salon “So. Shell”', 'Б’юті-салон «So. Shell»', 'Kharkiv, Ukraine', 'Харків, Україна', ['id']),
+    ('Beauty Salon “So. Shell”', 'Б’юті-салон «So. Shell»', 'London, United Kingdom', 'Лондон, Велика Британія', ['id']),
     ('Cafe “Avec toi”', 'Кафе «Avec toi»', 'Nice, France', 'Ніцца, Франція', ['id', 'br']),
     ('Apartment “Azur Cap d’Ail”', 'Апартаменти «Azur Cap d’Ail»', 'Monaco', 'Монако', ['id']),
     ('Seaside residence “Villa Promenade”', 'Резиденція біля моря «Villa Promenade»', 'Nice, France', 'Ніцца, Франція', ['id']),
@@ -224,7 +224,7 @@ def project(n, p, L):
       <p class="pfp__desc">{t["desc"]}</p>
       <div class="pfp__bar"><div class="pfp__tags">{tags}</div><div class="pfp__arr"><button type="button" aria-label="{t["prev"]}">{ARROW.format(a="13 8H3M7 4L3 8l4 4")}</button><button type="button" aria-label="{t["next"]}">{ARROW.format(a="3 8h10M9 4l4 4-4 4")}</button></div></div>
       <div class="pfp__gal">{badge}<div class="pfp__track"><img src="assets/pf/{n:02d}a.webp?v=3" alt="{alt}" loading="lazy"><img src="assets/pf/{n:02d}b.webp?v=3" alt="{alt}" loading="lazy"></div></div>
-      <a class="lnk" href="{(("alberti.html" if L=="en" else "alberti-ua.html") if n==1 else "#")}">{t["explore"]} <i></i></a>
+      <a class="lnk" href="{({1:"alberti",2:"soshell"}.get(n) and {1:"alberti",2:"soshell"}[n]+(".html" if L=="en" else "-ua.html")) or "#"}">{t["explore"]} <i></i></a>
     </div>
   </article>'''
 
