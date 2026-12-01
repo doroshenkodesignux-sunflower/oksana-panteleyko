@@ -48,10 +48,11 @@ T = {
 
 # (file, x, y, w, h) — the Alberti grid (1920 frame), continued in the same rhythm
 EXT_TOP = 0
-EXTERIOR = [   # the street storefront: three tall shots in one row
-    ('e01', 48, 0, 600, 808), ('e03', 656, 0, 600, 808), ('e05', 1264, 0, 608, 808),
+EXTERIOR = [   # So.Shell Carnaby facade first, then the other street shots
+    ('c01', 48, 0, 1216, 808), ('e01', 1272, 0, 600, 808),
+    ('e03', 48, 952, 600, 808), ('e05', 656, 952, 1216, 808),
 ]
-EXT_END = 808
+EXT_END = 1760
 INT_TOP = 0
 INTERIOR = [   # the Alberti rhythm, continued
     ('i06', 48, 0, 600, 648), ('e02', 656, 0, 1216, 1312),
