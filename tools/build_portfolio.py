@@ -14,6 +14,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 SBID = {1: '2025', 2: '2025', 6: '2022', 7: '2022'}   # SBID finalists: Alberti 2025, So. Shell 2025, French House 2022, SPA & Beauty 2022
 
+# projects with a longer photo strip (the arrows scroll through it)
+GAL = {2: [f'assets/soshell/{k}.webp?v=3' for k in ('wide', 'e02', 'e05', 'i02', 'i01', 'i03', 'i05', 'e04')]}
+
 PROJECTS = [
     # (EN name, UA name, EN place, UA place, tags)
     ('Aparthotel “Alberti”', 'Апартготель «Alberti»', 'Nice, France', 'Ніцца, Франція', ['id', 'br']),
@@ -215,6 +218,8 @@ def project(n, p, L):
     place = p[2] if L == 'en' else p[3]
     tags = ''.join(f'<span>{t["tags"][k]}</span>' for k in p[4])
     alt = html.escape(name, quote=True)
+    srcs = GAL.get(n, [f'assets/pf/{n:02d}a.webp?v=3', f'assets/pf/{n:02d}b.webp?v=3'])
+    imgs = ''.join(f'<img src="{u}" alt="{alt}" loading="lazy">' for u in srcs)
     badge = f'<img class="pfp__badge" src="assets/sbid-finalist-{SBID[n]}.png" alt="SBID International Design Awards {SBID[n]} Finalist">' if n in SBID else ''
     return f'''
   <article class="pfp" id="p{n:02d}">
@@ -223,7 +228,7 @@ def project(n, p, L):
       <div class="pfp__top"><h2>{name}</h2><span class="pfp__loc"><img src="assets/icon-pin.svg" alt="">{place}</span></div>
       <p class="pfp__desc">{t["desc"]}</p>
       <div class="pfp__bar"><div class="pfp__tags">{tags}</div><div class="pfp__arr"><button type="button" aria-label="{t["prev"]}">{ARROW.format(a="13 8H3M7 4L3 8l4 4")}</button><button type="button" aria-label="{t["next"]}">{ARROW.format(a="3 8h10M9 4l4 4-4 4")}</button></div></div>
-      <div class="pfp__gal">{badge}<div class="pfp__track"><img src="assets/pf/{n:02d}a.webp?v=3" alt="{alt}" loading="lazy"><img src="assets/pf/{n:02d}b.webp?v=3" alt="{alt}" loading="lazy"></div></div>
+      <div class="pfp__gal">{badge}<div class="pfp__track">{imgs}</div></div>
       <a class="lnk" href="{({1:"alberti",2:"soshell"}.get(n) and {1:"alberti",2:"soshell"}[n]+(".html" if L=="en" else "-ua.html")) or "#"}">{t["explore"]} <i></i></a>
     </div>
   </article>'''
