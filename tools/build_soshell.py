@@ -23,7 +23,7 @@ T = {
         task_k='Task', res_k='Result',
         task='Design a recognisable salon concept for a fast-growing London brand: luxurious and relaxing for guests, yet planned for simultaneous services, so a full manicure and pedicure fits into a single, time-saving visit.',
         res='A calm, light-filled interior that scales from salon to salon: the 624 sq ft Westfield White City branch with eight manicure, three pedicure and one brow station, and the 1,146 sq ft Wimbledon Quarter salon — the brand’s second-largest — with ten manicure, four pedicure and three lash and brow stations. SBID Awards 2025 finalist.',
-        year='Year', fin='Awards finalist', loc='Salons in London', mani='Minutes for mani + pedi + brows', pedi='sq ft in Wimbledon',
+        year='Year', sbid='Finalist SBID London', fin='Awards finalist', loc='Salons in London', mani='Minutes for mani + pedi + brows', pedi='sq ft in Wimbledon',
         h_int='Exterior', h_br='Interior',
         alt='Beauty salon So. Shell',
         tst_k='Client review',
@@ -38,7 +38,7 @@ T = {
         task_k='Завдання', res_k='Результат',
         task='Розробити впізнавану концепцію салону для бренду, що швидко росте в Лондоні: розкішну й розслаблюючу для гостей, але сплановану під одночасні послуги, щоб повний манікюр і педикюр вміщалися в один візит.',
         res='Спокійний, світлий інтер’єр, що масштабується від салону до салону: салон у Westfield White City (58 м²) — вісім манікюрних, три педикюрні місця й одне для брів, і салон у Wimbledon Quarter (106 м²), другий за розміром у мережі, — десять манікюрних, чотири педикюрні місця й три для брів і вій. Фіналіст SBID Awards 2025.',
-        year='Рік', fin='Фіналіст премії', loc='Салонів у Лондоні', mani='Хвилин на манікюр, педикюр і брови', pedi='м² у Wimbledon',
+        year='Рік', sbid='Фіналіст SBID London', fin='Фіналіст премії', loc='Салонів у Лондоні', mani='Хвилин на манікюр, педикюр і брови', pedi='м² у Wimbledon',
         h_int='Екстер’єр', h_br='Інтер’єр',
         alt='Б’юті-салон So. Shell',
         tst_k='Відгук клієнта',
@@ -232,7 +232,7 @@ def build(L, src, out):
   <div class="alb-info">
     <div><p class="alb-k">{t["role_k"]}</p><p class="alb-v">{t["role"]}</p></div>
     <div><p class="alb-k">{t["task_k"]}</p><p class="alb-v">{t["task"]}</p></div>
-    <div><div class="alb-stats"><div><b><span data-n="2025" data-from="2000">2025</span></b><span>{t["year"]}</span></div></div></div></div>
+    <div><div class="alb-stats"><div><b><span data-n="2025" data-from="2000">2025</span></b><span>{t["year"]}</span></div><div><b>SBID</b><span>{t["sbid"]}</span></div></div></div></div>
     <div><p class="alb-k">{t["res_k"]}</p><p class="alb-v">{t["res"]}</p></div>
   </div>
   <h2 class="alb-h2">{t["h_int"]}</h2>
