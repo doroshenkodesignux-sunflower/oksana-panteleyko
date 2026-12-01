@@ -25,7 +25,7 @@ T = {
         task='Turn a historic 19th-century building into a modern, comfortable aparthotel with a touch of luxurious elegance, where every apartment has its own character, its own colour palette and a fully equipped kitchen.',
         res='Eight apartments, each unique in its decoration and mood, united by one calm, elegant style that answers the light of the Côte d’Azur. The project is an SBID Awards 2025 finalist in Hotel Bedroom & Suites Design.',
         area='Total area', rooms='Apartments', cafe='Café', entr='Entrance hall', year='Year',
-        h_int='Interior design', h_br='Branding', h_sk='Facade sketch', tabs=('Interior','Facade sketch','Branding','Review'), nav_l='Page sections',
+        h_int='8 Apartments', view='View apartment', close='Close', apt={'101':'Apartment with balcony, city view','102':'Apartment, city view','103':'Majestic Studio','104':'Superior Studio','201':'Deluxe Apartment with balcony','202':'Design Apartment with balcony','203':'Deluxe Studio','204':'Design Studio'}, h_br='Branding', h_ext='Exterior', h_cafe='Café & Restaurant', tabs=('Exterior','Café & Restaurant','Apartments','Branding'), nav_l='Page sections',
         cap={'ek': 'Entrance + Kitchen', 'k': 'Kitchen', 'b1': 'Bedroom 1', 'b2': 'Bedroom 2', 'lr': 'Living room', 'lr2': 'Living room 2',
              'r1': 'Room 1', 'cu': 'Close-up', 'mask': 'Eye mask for sleeping', 'keys': 'Room keys', 'logo': 'Logo',
              'bc': 'Business cards', 'wl': 'Welcome letter', 'sk': 'Facade sketch'},
@@ -43,7 +43,7 @@ T = {
         task='Перетворити історичну будівлю XIX століття на сучасний, комфортний апартготель із ноткою розкішної елегантності, де кожні апартаменти мають власний характер, власну колірну палітру й повністю обладнану кухню.',
         res='Вісім апартаментів, кожні унікальні за оформленням і настроєм, об’єднані одним спокійним, елегантним стилем, що відповідає світлу Лазурного берега. Проєкт — фіналіст SBID Awards 2025 у категорії Hotel Bedroom & Suites Design.',
         area='Загальна площа', rooms='Апартаментів', cafe='Кафе', entr='Вхідна група', year='Рік',
-        h_int='Дизайн інтер’єру', h_br='Брендинг', h_sk='Ескіз фасаду', tabs=('Інтер’єр','Ескіз фасаду','Брендинг','Відгук'), nav_l='Розділи сторінки',
+        h_int='8 апартаментів', view='Дивитись номер', close='Закрити', apt={'101':'Апартаменти з балконом, вид на місто','102':'Апартаменти, вид на місто','103':'Студія Majestic','104':'Студія Superior','201':'Апартаменти Deluxe з балконом','202':'Апартаменти Design з балконом','203':'Студія Deluxe','204':'Студія Design'}, h_br='Брендинг', h_ext='Екстер’єр', h_cafe='Кафе й ресторан', tabs=('Екстер’єр','Кафе й ресторан','Апартаменти','Брендинг'), nav_l='Розділи сторінки',
         cap={'ek': 'Передпокій + кухня', 'k': 'Кухня', 'b1': 'Спальня 1', 'b2': 'Спальня 2', 'lr': 'Вітальня', 'lr2': 'Вітальня 2',
              'r1': 'Кімната 1', 'cu': 'Деталі', 'mask': 'Маска для сну', 'keys': 'Ключі від номера', 'logo': 'Логотип',
              'bc': 'Візитівки', 'wl': 'Вітальний лист', 'sk': 'Ескіз фасаду'},
@@ -66,6 +66,14 @@ INTERIOR = [
 ]
 INTERIOR_END = 12208
 SKETCH = [('sketch', 51, 12356, 1818, 1074, None)]
+APTS = [('101','i02',['i02','i01','i06']),('102','i04',['i04','i03']),('103','i05',['i05','i06']),('104','i08',['i08','i07']),
+        ('201','i11',['i11','i09']),('202','i12',['i12','i13']),('203','i03',['i03','i10']),('204','i10',['i10','i09'])]
+EXTERIOR = [('x01', 660, 0, 600, 808, None), ('sketch', 51, 952, 1818, 1074, None)]
+CAFE = [('c01', 48, 0, 600, 808, None), ('c03', 656, 0, 1216, 808, None),
+        ('c05', 48, 952, 1216, 808, None), ('c02', 1272, 952, 600, 808, None),
+        ('c04', 48, 1904, 1824, 1008, None),
+        ('c06', 48, 3056, 600, 808, None), ('c07', 656, 3056, 1216, 808, None),
+        ('c08', 48, 4008, 1824, 1008, None)]
 BRAND_TOP = 14040
 BRAND = [
     ('b01', 48, 14040, 600, 648, 'cu'), ('b02', 656, 14040, 1216, 1304, 'mask'),
@@ -226,12 +234,34 @@ PNAV = """<style>
 .pnav__bar{display:block;width:var(--bw,800px);height:3px;background:#E6EFF8;position:relative;overflow:hidden}
 .pnav__bar b{position:absolute;inset:0;background:#8DB4DA;transform-origin:left;transform:scaleX(var(--p,0));transition:transform .35s}
 @media(max-width:900px){.pnav{padding:12px 0 12px;gap:12px}.pnav__tabs{max-width:100%;overflow-x:auto;scrollbar-width:none;gap:8px;padding:0 16px}.pnav__tabs::-webkit-scrollbar{display:none}.pnav__t{flex:none;white-space:nowrap;padding:12px 16px}.pnav__bar{width:calc(100% - 32px)}}
+.apts{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*64) calc(var(--u)*8);padding:0 calc(var(--u)*48)}
+.apt__img{aspect-ratio:1/1.08;overflow:hidden;cursor:pointer}.apt__img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.apt:hover .apt__img img{transform:scale(1.04)}
+.apt__row{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:16px}
+.apt__n{margin:0;font:400 18px/1.3 var(--sans,inherit);color:var(--ink)}.apt__n b{font-weight:600;margin-right:8px}
+.apt__btn{all:unset;cursor:pointer;flex:none;padding:14px 22px;font:500 16px/1 var(--sans,inherit);letter-spacing:.03em;text-transform:uppercase;background:#8DB4DA;color:#fff;transition:background .3s}.apt__btn:hover{background:#6E9CC8}
+.apt-lb{position:fixed;inset:0;z-index:300;background:rgba(20,16,14,.94);display:flex;align-items:center;justify-content:center}.apt-lb[hidden]{display:none}
+.apt-lb img{max-width:86vw;max-height:82vh;object-fit:contain}
+.apt-lb button{all:unset;cursor:pointer;color:#fff;font:300 48px/1 var(--serif,serif);padding:16px}
+.apt-lb .apt-lb__x{position:absolute;top:16px;right:24px}.apt-lb .apt-lb__p{position:absolute;left:16px}.apt-lb .apt-lb__n{position:absolute;right:16px}
+.apt-lb__c{position:absolute;bottom:24px;left:0;right:0;text-align:center;color:#fff;font:400 18px/1.3 var(--sans,inherit);margin:0}
+@media(max-width:900px){.apts{grid-template-columns:1fr;gap:40px;padding:0 16px}.apt__row{flex-direction:column;align-items:stretch}.apt__btn{text-align:center}}
 </style>
+<script>
+(()=>{const lb=document.getElementById('aptLb');if(!lb)return;document.body.appendChild(lb);const im=lb.querySelector('img'),cap=lb.querySelector('.apt-lb__c');let L=[],k=0,name='';
+ const show=()=>{im.src='assets/alberti/'+L[k]+'.webp';cap.textContent=name+'  ·  '+(k+1)+' / '+L.length};
+ document.querySelectorAll('.apt').forEach(a=>{const open=()=>{L=a.dataset.imgs.split(',');k=0;name=a.querySelector('.apt__n').textContent;show();lb.hidden=false;window.lenis&&lenis.stop()};
+  a.querySelector('.apt__btn').onclick=open;a.querySelector('.apt__img').onclick=open});
+ const close=()=>{lb.hidden=true;window.lenis&&lenis.start()};
+ lb.querySelector('.apt-lb__x').onclick=close;lb.onclick=e=>{if(e.target===lb)close()};
+ lb.querySelector('.apt-lb__p').onclick=()=>{k=(k+L.length-1)%L.length;show()};lb.querySelector('.apt-lb__n').onclick=()=>{k=(k+1)%L.length;show()};
+ addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowRight')lb.querySelector('.apt-lb__n').click();if(e.key==='ArrowLeft')lb.querySelector('.apt-lb__p').click()})})();
+</script>
 <script>
 (()=>{const nav=document.getElementById('pnav');if(!nav)return;
  const spot=document.getElementById('pnavSpot'),hdr=document.querySelector('.header'),bar=nav.querySelector('.pnav__bar b'),tw=nav.querySelector('.pnav__tabs');
  const tabs=[...nav.querySelectorAll('.pnav__t')],parts=[...document.querySelectorAll('.pnav-part')].sort((a,b)=>a.dataset.tab-b.dataset.tab);
- const items=parts.map(p=>{const f=[...p.querySelectorAll('.alb-fig')];return f.length?f:[p]});
+ const items=parts.map(p=>{const f=[...p.querySelectorAll('.alb-fig,.apt')];return f.length?f:[p]});
  const pad=n=>String(n).padStart(2,'0');
  const go=i=>{const y=parts[i].getBoundingClientRect().top+scrollY-(hdr?hdr.offsetHeight:72)-40;window.lenis?lenis.scrollTo(y):scrollTo({top:y,behavior:'smooth'})};
  tabs.forEach((b,i)=>b.onclick=()=>go(i));
@@ -258,7 +288,7 @@ def build(L, src, out):
     tst = re.search(r'<section class="tst" id="testimonials">.*?</section>', mid, re.S).group(0)
     m = re.search(r"\['(CEO,\\n[^']*Alberti[^']*)','([^']*)'\]", s)
     who, quote = m.group(1).replace('\\n', ' '), m.group(2)
-    review = f'''<section class="alb alb-rev pnav-part" id="review" data-tab="3">
+    review = f'''<section class="alb alb-rev" id="review">
   <h2 class="alb-h2">{t["tst_k"]}</h2>
   <blockquote class="alb-rev__q">{quote}</blockquote>
   <p class="alb-rev__who">{who}</p>
@@ -284,14 +314,17 @@ def build(L, src, out):
     <div><p class="alb-k">{t["res_k"]}</p><p class="alb-v">{t["res"]}</p></div>
   </div>
   <div class="pnav-spot" id="pnavSpot"></div>
-  <div class="pnav-part" id="p-int" data-tab="0"><h2 class="alb-h2">{t["h_int"]}</h2>
-  {gallery(INTERIOR, INTERIOR_TOP, INTERIOR_END, t)}</div>
-  <div class="pnav-part" id="p-sk" data-tab="1"><h2 class="alb-h2">{t["h_sk"]}</h2>
-  {gallery(SKETCH, 12356, 13430, t)}</div>
+  <div class="pnav-part" id="p-ext" data-tab="0"><h2 class="alb-h2">{t["h_ext"]}</h2>
+  {gallery(EXTERIOR, 0, 2026, t)}</div>
+  <div class="pnav-part" id="p-cafe" data-tab="1"><h2 class="alb-h2">{t["h_cafe"]}</h2>
+  {gallery(CAFE, 0, 5016, t)}</div>
+  <div class="pnav-part" id="p-int" data-tab="2"><h2 class="alb-h2">{t["h_int"]}</h2>
+  <div class="apts">{''.join(f'<article class="apt" data-imgs="{",".join(im)}"><div class="apt__img"><img src="assets/alberti/{c}.webp" alt="{t["apt"][n]}" loading="lazy"></div><div class="apt__row"><p class="apt__n"><b>{n}</b> {t["apt"][n]}</p><button type="button" class="apt__btn">{t["view"]}</button></div></article>' for n,c,im in APTS)}</div></div>
+  <div class="apt-lb" id="aptLb" hidden><button class="apt-lb__x" aria-label="{t["close"]}">×</button><button class="apt-lb__a apt-lb__p" aria-label="prev">‹</button><img alt=""><button class="apt-lb__a apt-lb__n" aria-label="next">›</button><p class="apt-lb__c"></p></div>
   <div class="alb-sp"></div>
 </section>
 {contact}
-<section class="alb alb--br pnav-part" id="p-br" data-tab="2">
+<section class="alb alb--br pnav-part" id="p-br" data-tab="3">
   <h2 class="alb-h2">{t["h_br"]}</h2>
   {gallery(BRAND, BRAND_TOP, BRAND_END, t, f'<p class="alb-brtext">{t["brtext"]}</p>')}
   <div class="alb-sp"></div>
