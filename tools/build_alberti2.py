@@ -235,7 +235,8 @@ PNAV = """<style>
 .pnav__bar{display:block;width:var(--bw,800px);height:3px;background:#E6EFF8;position:relative;overflow:hidden}
 .pnav__bar b{position:absolute;inset:0;background:#8DB4DA;transform-origin:left;transform:scaleX(var(--p,0));transition:transform .35s}
 @media(max-width:900px){.pnav{padding:12px 0 12px;gap:12px}.pnav__tabs{max-width:100%;overflow-x:auto;scrollbar-width:none;gap:8px;padding:0 16px}.pnav__tabs::-webkit-scrollbar{display:none}.pnav__t{flex:none;white-space:nowrap;padding:12px 16px}.pnav__bar{width:calc(100% - 32px)}}
-.alb-h2.apts-h{padding-bottom:32px}.apts-d{max-width:520px;margin:0 auto calc(var(--u)*110);padding:0 16px;text-align:center;font:400 18px/1.5 var(--sans,inherit);color:var(--ink)}@media(max-width:900px){.apts-d{margin-bottom:40px}}
+.alb-h2.apts-h{padding-bottom:32px}.apts-d,.bk__h,.apt__n{text-wrap:balance}.bk__c blockquote,.alb-v,.alb-head__desc{text-wrap:pretty}
+.apts-d{max-width:520px;margin:0 auto calc(var(--u)*110);padding:0 16px;text-align:center;font:400 18px/1.5 var(--sans,inherit);color:var(--ink)}@media(max-width:900px){.apts-d{margin-bottom:40px}}
 .bk{padding:calc(var(--u)*160) calc(var(--u)*48) 0}
 .bk__h{margin:0 0 40px;text-align:center;font:400 var(--h2)/1.1 var(--serif);text-transform:uppercase;letter-spacing:-.01em;color:var(--ink)}
 .bk__vp{overflow:hidden}.bk__track{display:flex;gap:16px;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
