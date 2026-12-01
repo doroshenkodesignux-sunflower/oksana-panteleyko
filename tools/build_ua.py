@@ -182,8 +182,8 @@ T = [
  ("'Enter a valid phone number'", "'Введіть коректний номер'", 0),
  ("'Enter a valid email'", "'Введіть коректний email'", 0),
  ("'Sending…'", "'Надсилаємо…'", 0),
- ("'The form is not connected yet — please write to hello@panteleyko.com.'", "'Форма ще не підключена — напишіть, будь ласка, на hello@panteleyko.com.'", 0),
- ("'Something went wrong — please try again or write to hello@panteleyko.com.'", "'Щось пішло не так — спробуйте ще раз або напишіть на hello@panteleyko.com.'", 0),
+ ("'The form is not connected yet — please write to oksanadesign7@gmail.com.'", "'Форма ще не підключена — напишіть, будь ласка, на oksanadesign7@gmail.com.'", 0),
+ ("'Something went wrong — please try again or write to oksanadesign7@gmail.com.'", "'Щось пішло не так — спробуйте ще раз або напишіть на oksanadesign7@gmail.com.'", 0),
 
  # ---------- awards ----------
  ('aria-label="Awards and credentials"', 'aria-label="Нагороди й дипломи"', 1),
