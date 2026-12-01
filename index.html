@@ -1918,13 +1918,16 @@ a.header__loc{text-decoration:none;color:inherit}
 /* ---------- Awards on phones: one horizontal swipe row ---------- */
 .awm{display:none}
 .awm__h{display:none}
+/* the Figma ellipse behind UA | EN and MENU: 795×436 at 1920×1080, centred on the right edge at the header line, #EFEFEF, layer blur 300 */
+.hero__glow{display:none}
+@media (min-width:901px){.hero__glow{display:block;position:absolute;z-index:1;pointer-events:none;width:41.4%;height:40.4%;left:79.3%;top:-16%;border-radius:50%;background:#EFEFEF;filter:blur(calc(100vw / 1920 * 150))}}
+
 /* desktop hero: the photo sits further right, Oksana in the right half of the screen */
 @media (min-width:901px){.hero__bg{width:107%!important;max-width:none;object-position:0 30%!important}}   /* head roughly halfway between the logo and the menu; the photo only as big as the screen needs */
 /* a soft light glow behind UA | EN and MENU so they stay crisp over the photo */
 /* as in the design: a wide, very soft light wash from the top-right corner (behind UA | EN and MENU) and a hazy light veil low on the left under the buttons */
 @media (min-width:901px){.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:
-  radial-gradient(ellipse 30% 75% at 100% 0%,rgba(244,244,246,.82),rgba(244,244,246,.55) 40%,rgba(244,244,246,0) 100%),
-  radial-gradient(ellipse 46% 52% at 22% 92%,rgba(236,243,249,.62),rgba(236,243,249,.3) 50%,rgba(236,243,249,0) 100%)!important}}
+    radial-gradient(ellipse 46% 52% at 22% 92%,rgba(236,243,249,.62),rgba(236,243,249,.3) 50%,rgba(236,243,249,0) 100%)!important}}
 
 @media (max-width:900px){#projects .pcard__head>.ln:last-child{margin-top:44px!important}}   /* phones: double space between the description and Explore project */
 .prj__allm{display:none!important}
@@ -2138,7 +2141,7 @@ m-840 -361 c0 -5 -111 -81 -140 -96 l-25 -13 25 28 c36 40 100 85 122 85 10 0
 
 <!-- ============ 1. HERO ============ -->
 <section class="hero" id="top">
-  <img class="hero__bg" src="assets/hero.jpg?v=3" alt="Oksana Panteleyko on a sunlit terrace by the sea">
+  <span class="hero__glow" aria-hidden="true"></span><img class="hero__bg" src="assets/hero.jpg?v=3" alt="Oksana Panteleyko on a sunlit terrace by the sea">
   <header class="header">
     <a class="header__loc load" style="--d:.3s" href="index.html" data-home>Based in Nice, France</a>
     <a href="index.html" data-home aria-label="Home"><img class="header__logo" style="--d:.4s" src="assets/logo-brown.svg" alt="Panteleyko"></a>

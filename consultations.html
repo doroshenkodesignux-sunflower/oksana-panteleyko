@@ -1918,13 +1918,16 @@ a.header__loc{text-decoration:none;color:inherit}
 /* ---------- Awards on phones: one horizontal swipe row ---------- */
 .awm{display:none}
 .awm__h{display:none}
+/* the Figma ellipse behind UA | EN and MENU: 795×436 at 1920×1080, centred on the right edge at the header line, #EFEFEF, layer blur 300 */
+.hero__glow{display:none}
+@media (min-width:901px){.hero__glow{display:block;position:absolute;z-index:1;pointer-events:none;width:41.4%;height:40.4%;left:79.3%;top:-16%;border-radius:50%;background:#EFEFEF;filter:blur(calc(100vw / 1920 * 150))}}
+
 /* desktop hero: the photo sits further right, Oksana in the right half of the screen */
 @media (min-width:901px){.hero__bg{width:107%!important;max-width:none;object-position:0 30%!important}}   /* head roughly halfway between the logo and the menu; the photo only as big as the screen needs */
 /* a soft light glow behind UA | EN and MENU so they stay crisp over the photo */
 /* as in the design: a wide, very soft light wash from the top-right corner (behind UA | EN and MENU) and a hazy light veil low on the left under the buttons */
 @media (min-width:901px){.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:
-  radial-gradient(ellipse 30% 75% at 100% 0%,rgba(244,244,246,.82),rgba(244,244,246,.55) 40%,rgba(244,244,246,0) 100%),
-  radial-gradient(ellipse 46% 52% at 22% 92%,rgba(236,243,249,.62),rgba(236,243,249,.3) 50%,rgba(236,243,249,0) 100%)!important}}
+    radial-gradient(ellipse 46% 52% at 22% 92%,rgba(236,243,249,.62),rgba(236,243,249,.3) 50%,rgba(236,243,249,0) 100%)!important}}
 
 @media (max-width:900px){#projects .pcard__head>.ln:last-child{margin-top:44px!important}}   /* phones: double space between the description and Explore project */
 .prj__allm{display:none!important}
@@ -2745,7 +2748,7 @@ l80 76 19 -25 c64 -86 200 -69 361 45 l80 57 0 -48 c0 -39 5 -53 28 -75 25
       <a class="btn btn--light" href="#request">Discuss collaboration <span class="plus"></span></a></div></div></section>
 <section class="cn cn-faq"><h2 class="cn-h2 rv">Frequently asked<br>questions</h2><div class="cn-faq__list rv"><details class="cn-faq__i" open><summary>How much does a consultation cost?<i></i></summary><p>The price depends on the scope and depth of your request. We set the format and price after a short, free diagnostic session.</p></details><details class="cn-faq__i"><summary>How long does a consultation take?<i></i></summary><p>The diagnostic session takes about 20 minutes. A full consultation usually lasts 60–90 minutes, depending on the format.</p></details><details class="cn-faq__i"><summary>Online or in person?<i></i></summary><p>Both. Online via WhatsApp, Zoom or Google Meet; in person in Nice; or an on-site visit anywhere in the world.</p></details><details class="cn-faq__i"><summary>What should I prepare beforehand?<i></i></summary><p>Plans or floor layouts, photos of the space, your estimate if you have one, and a short list of questions. Anything you have helps.</p></details><details class="cn-faq__i"><summary>Can I ask about something that isn’t listed?<i></i></summary><p>Of course. Tell me about your situation and I’ll suggest the format that fits.</p></details></div></section>
 <div class="pf-stub" hidden aria-hidden="true"><section class="hero" id="top-main">
-  <img class="hero__bg" alt="Oksana Panteleyko on a sunlit terrace by the sea">
+  <span class="hero__glow" aria-hidden="true"></span><img class="hero__bg" alt="Oksana Panteleyko on a sunlit terrace by the sea">
   
 
   <div class="hero__inner">
