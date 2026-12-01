@@ -74,11 +74,11 @@ CSS = '''
 .pfp__arr{display:flex}
 .pfp__arr button{width:54px;height:54px;display:grid;place-items:center;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;transition:background .3s,color .3s,opacity .3s}
 .pfp__arr button+button{margin-left:-1px}
-.pfp__arr button:hover{background:var(--ink);color:#fff}
+.pfp__arr button:hover{background:var(--brown);color:#fff}
 .pfp__arr button:disabled{opacity:.3;pointer-events:none}
 .pfp__arr svg{width:16px;height:16px}
 .pfp__gal{margin-top:clamp(24px,2.3vw,44px);overflow:hidden;position:relative}
-.pfp__badge{position:absolute;top:0;left:0;z-index:2;width:clamp(80px,6.6vw,124px);height:auto;padding:8px;background:#fff;box-shadow:inset 0 0 0 1px rgba(29,22,22,.18)}   /* SBID finalist badge pinned to the photo's top-left corner */
+.pfp__badge{position:absolute;top:0;left:0;z-index:2;width:clamp(80px,6.6vw,124px);height:auto;padding:8px;background:#fff;box-shadow:inset 0 0 0 1px rgba(59,34,34,.18)}   /* SBID finalist badge pinned to the photo's top-left corner */
 @media (max-width:900px){.pfp__badge{width:80px}}
 .pfp__gal img.pfp__badge{scale:1!important;transform-origin:0 0}
 .pfp__track{display:flex;gap:9px;transition:transform .8s var(--ease)}
@@ -132,7 +132,7 @@ CSS = '''
 .pfo{position:absolute;inset:0;z-index:4;pointer-events:none;--tw:clamp(74px,8.4vw,160px)}
 .pfo a{position:absolute;left:0;top:0;width:var(--tw);aspect-ratio:4/5;pointer-events:auto;will-change:transform,opacity,filter;opacity:0;cursor:pointer}
 .pfo a.back{z-index:-2}
-.pfo img{width:100%;height:100%;object-fit:cover;display:block;box-shadow:0 18px 40px -18px rgba(29,22,22,.45);transition:transform .5s var(--ease)}
+.pfo img{width:100%;height:100%;object-fit:cover;display:block;box-shadow:0 18px 40px -18px rgba(59,34,34,.45);transition:transform .5s var(--ease)}
 .pfo a span{position:absolute;left:50%;top:calc(100% + 20px);translate:-50% 6px;white-space:nowrap;font:500 13px/1.2 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--ink);opacity:0;transition:opacity .35s,translate .35s var(--ease)}
 .pfo a:hover img{transform:none}
 .pfo a span{scale:calc(1 / 1.12);transform-origin:50% 0}   /* hovered cards are always drawn at 1.12, so every name has the same size */
