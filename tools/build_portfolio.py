@@ -15,7 +15,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SBID = {1: '2025', 2: '2025', 6: '2022', 7: '2022'}   # SBID finalists: Alberti 2025, So. Shell 2025, French House 2022, SPA & Beauty 2022
 
 # projects with a longer photo strip (the arrows scroll through it)
-GAL = {2: [f'assets/soshell/{k}.webp?v=3' for k in ('wide', 'hero', 'e02', 'e05', 'i02', 'i01', 'i03', 'i05')]}
+GAL = {1: [f'assets/alberti/{k}.webp' for k in ('wide', 'hero', 'i04', 'i02', 'i08', 'i11', 'i12', 'i13')],
+       2: [f'assets/soshell/{k}.webp?v=3' for k in ('wide', 'hero', 'e02', 'e05', 'i02', 'i01', 'i03', 'i05')]}
 
 PROJECTS = [
     # (EN name, UA name, EN place, UA place, tags)
