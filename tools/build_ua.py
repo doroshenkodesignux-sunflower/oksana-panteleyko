@@ -56,7 +56,7 @@ T = [
  ('alt="Oksana Panteleyko at SBID Design Awards 2025"', 'alt="Оксана Пантелейко на SBID Design Awards 2025"', 1),
 
  # ---------- hero ----------
- ('alt="Oksana Panteleyko on a terrace in Nice"', 'alt="Оксана Пантелейко на терасі в Ніцці"', 1),
+ ('alt="Oksana Panteleyko on a sunlit terrace by the sea"', 'alt="Оксана Пантелейко на сонячній терасі біля моря"', 1),
  ('<h1 class="hero__name" data-split>Oksana Panteleyko</h1>', '<h1 class="hero__name" data-split>Оксана Пантелейко</h1>', 1),
  ('<span>Strategist</span><span>•</span><span>Consultant</span>', '<span>Стратег</span><span>•</span><span>Консультант</span>', 1),
  ('<span>Spaces people love to be in —</span> <span>designed with care, planned to budget,</span> <span>and checked for risks before you invest.</span>',
