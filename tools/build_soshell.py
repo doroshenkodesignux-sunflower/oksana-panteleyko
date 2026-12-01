@@ -17,7 +17,7 @@ T = {
     'en': dict(
         title='Beauty Salon “So. Shell” — Oksana Panteleyko, Interior Architect',
         big='So. Shell', t1='“So. Shell”', t2='Beauty salon',
-        desc='So.Shell Carnaby — a beauty oasis for premium nail care, luxurious treatments and flawless style in the heart of London. One of six salons of a luxury nail and brow bar network, with Ukrainian techniques and simultaneous manicure, pedicure and brows in just 90 minutes.',
+        desc='So.Shell Carnaby — a beauty oasis for premium nail care, luxurious treatments and flawless style in the heart of London. One of six salons of a luxury nail and brow bar network.',
         place='Carnaby, London, United Kingdom',
         role_k='My role', role='Interior Designer<br>Art Director',
         task_k='Task', res_k='Result',
@@ -32,7 +32,7 @@ T = {
     'ua': dict(
         title='Б’юті-салон «So. Shell» — Оксана Пантелейко, архітектор інтер’єрів',
         big='So. Shell', t1='«So. Shell»', t2='Б’юті-салон',
-        desc='So.Shell Carnaby — б’юті-оазис з преміальним доглядом за нігтями, розкішними процедурами й бездоганним стилем у самому серці Лондона. Один із шести салонів мережі nail & brow bar: українські техніки й одночасні манікюр, педикюр і брови всього за 90 хвилин.',
+        desc='So.Shell Carnaby — б’юті-оазис з преміальним доглядом за нігтями, розкішними процедурами й бездоганним стилем у самому серці Лондона. Один із шести салонів мережі nail & brow bar.',
         place='Карнабі, Лондон, Велика Британія',
         role_k='Моя роль', role='Дизайнер інтер’єру<br>Арт-директор',
         task_k='Завдання', res_k='Результат',
