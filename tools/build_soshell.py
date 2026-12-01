@@ -17,13 +17,13 @@ T = {
     'en': dict(
         title='Beauty Salon “So. Shell” — Oksana Panteleyko, Interior Architect',
         big='So. Shell', t1='“So. Shell”', t2='Beauty salon',
-        desc='A calm, light-filled nail and beauty salon in London: soft curtains, warm pearl tones and a clear flow from the street window to every workstation.',
+        desc='A luxury nail and brow bar that grew into six locations across London. Ukrainian techniques, signature quality and simultaneous manicure, pedicure and brow treatments in just 90 minutes.',
         place='London, United Kingdom',
         role_k='My role', role='Interior Designer<br>Art Director',
         task_k='Task', res_k='Result',
-        task='Create a recognisable salon that feels airy and private at the same time — inviting from the street, calm inside, and efficient for the team.',
-        res='A soft, welcoming space where every guest has her own corner, the brand reads from the street, and the project became an SBID Awards 2025 finalist.',
-        year='Year', fin='Awards finalist',
+        task='Design a recognisable salon concept for a fast-growing London brand: luxurious and relaxing for guests, yet planned for simultaneous services, so a full manicure and pedicure fits into a single, time-saving visit.',
+        res='A calm, light-filled interior that scales from salon to salon: the 624 sq ft Westfield White City branch with eight manicure, three pedicure and one brow station, and the 1,146 sq ft Wimbledon Quarter salon — the brand’s second-largest — with ten manicure, four pedicure and three lash and brow stations. SBID Awards 2025 finalist.',
+        year='Year', fin='Awards finalist', loc='Salons in London', mani='Minutes for mani + pedi + brows', pedi='sq ft in Wimbledon',
         h_int='Exterior', h_br='Interior',
         alt='Beauty salon So. Shell',
         tst_k='Client review',
@@ -32,13 +32,13 @@ T = {
     'ua': dict(
         title='Б’юті-салон «So. Shell» — Оксана Пантелейко, архітектор інтер’єрів',
         big='So. Shell', t1='«So. Shell»', t2='Б’юті-салон',
-        desc='Спокійний, наповнений світлом салон краси в Лондоні: м’які штори, теплі перламутрові відтінки й зрозумілий шлях від вітрини до кожного робочого місця.',
+        desc='Розкішний nail & brow bar, що виріс до шести локацій у Лондоні. Українські техніки, фірмова якість і одночасні манікюр, педикюр та брови всього за 90 хвилин.',
         place='Лондон, Велика Британія',
         role_k='Моя роль', role='Дизайнер інтер’єру<br>Арт-директор',
         task_k='Завдання', res_k='Результат',
-        task='Створити впізнаваний салон, який водночас відчувається легким і приватним: привабливий з вулиці, спокійний усередині й зручний для команди.',
-        res='М’який, гостинний простір, де в кожної гості свій куточок, бренд зчитується з вулиці, а проєкт став фіналістом SBID Awards 2025.',
-        year='Рік', fin='Фіналіст премії',
+        task='Розробити впізнавану концепцію салону для бренду, що швидко росте в Лондоні: розкішну й розслаблюючу для гостей, але сплановану під одночасні послуги, щоб повний манікюр і педикюр вміщалися в один візит.',
+        res='Спокійний, світлий інтер’єр, що масштабується від салону до салону: салон у Westfield White City (58 м²) — вісім манікюрних, три педикюрні місця й одне для брів, і салон у Wimbledon Quarter (106 м²), другий за розміром у мережі, — десять манікюрних, чотири педикюрні місця й три для брів і вій. Фіналіст SBID Awards 2025.',
+        year='Рік', fin='Фіналіст премії', loc='Салонів у Лондоні', mani='Хвилин на манікюр, педикюр і брови', pedi='м² у Wimbledon',
         h_int='Екстер’єр', h_br='Інтер’єр',
         alt='Б’юті-салон So. Shell',
         tst_k='Відгук клієнта',
@@ -232,7 +232,7 @@ def build(L, src, out):
   <div class="alb-info">
     <div><p class="alb-k">{t["role_k"]}</p><p class="alb-v">{t["role"]}</p></div>
     <div><p class="alb-k">{t["task_k"]}</p><p class="alb-v">{t["task"]}</p></div>
-    <div><div class="alb-stats"><div><b><span data-n="2025" data-from="2000">2025</span></b><span>{t["year"]}</span></div><div><b>SBID</b><span>{t["fin"]}</span></div></div></div>
+    <div><div class="alb-stats"><div><b><span data-n="6">6</span></b><span>{t["loc"]}</span></div><div><b><span data-n="90">90</span></b><span>{t["mani"]}</span></div><div><b><span data-n="{1146 if L=="en" else 106}">{1146 if L=="en" else 106}</span></b><span>{t["pedi"]}</span></div><div><b><span data-n="2025" data-from="2000">2025</span></b><span>{t["fin"]} SBID</span></div></div></div>
     <div><p class="alb-k">{t["res_k"]}</p><p class="alb-v">{t["res"]}</p></div>
   </div>
   <h2 class="alb-h2">{t["h_int"]}</h2>
