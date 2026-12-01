@@ -232,7 +232,7 @@ def build(L, src, out):
   <div class="alb-info">
     <div><p class="alb-k">{t["role_k"]}</p><p class="alb-v">{t["role"]}</p></div>
     <div><p class="alb-k">{t["task_k"]}</p><p class="alb-v">{t["task"]}</p></div>
-    <div><div class="alb-stats"><div><b><span data-n="2025" data-from="2000">2025</span></b><span>{t["year"]}</span></div><div><b>SBID</b><span>{t["sbid"]}</span></div></div></div></div>
+    <div><div class="alb-stats"><div><b><span data-n="2025" data-from="2000">2025</span></b><span>{t["year"]}</span></div><div><b>SBID</b><span>{t["sbid"]}</span></div></div></div>
     <div><p class="alb-k">{t["res_k"]}</p><p class="alb-v">{t["res"]}</p></div>
   </div>
   <h2 class="alb-h2">{t["h_int"]}</h2>
