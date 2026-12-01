@@ -1919,10 +1919,12 @@ a.header__loc{text-decoration:none;color:inherit}
 .awm{display:none}
 .awm__h{display:none}
 /* desktop hero: the photo sits further right, Oksana in the right half of the screen */
-@media (min-width:901px){.hero__bg{width:104%!important;max-width:none;object-position:0 30%!important}}   /* head roughly halfway between the logo and the menu; the photo only as big as the screen needs */
+@media (min-width:901px){.hero__bg{width:107%!important;max-width:none;object-position:0 30%!important}}   /* head roughly halfway between the logo and the menu; the photo only as big as the screen needs */
 /* a soft light glow behind UA | EN and MENU so they stay crisp over the photo */
-@media (min-width:901px){.header__right{position:relative;isolation:isolate}.header__right::before{content:"";position:absolute;z-index:-1;left:-70px;right:-60px;top:-34px;bottom:-34px;background:radial-gradient(closest-side,rgba(255,255,255,.82),rgba(255,255,255,.55) 45%,rgba(255,255,255,0));pointer-events:none;transition:opacity .4s}
-.header.light .header__right::before,.header.dark .header__right::before{opacity:0}}
+/* as in the design: a wide, very soft light wash from the top-right corner (behind UA | EN and MENU) and a hazy light veil low on the left under the buttons */
+@media (min-width:901px){.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:
+  radial-gradient(ellipse 38% 34% at 96% 0%,rgba(255,255,255,.62),rgba(255,255,255,.28) 45%,rgba(255,255,255,0) 100%),
+  radial-gradient(ellipse 46% 52% at 22% 92%,rgba(236,243,249,.62),rgba(236,243,249,.3) 50%,rgba(236,243,249,0) 100%)!important}}
 
 @media (max-width:900px){#projects .pcard__head>.ln:last-child{margin-top:44px!important}}   /* phones: double space between the description and Explore project */
 .prj__allm{display:none!important}
