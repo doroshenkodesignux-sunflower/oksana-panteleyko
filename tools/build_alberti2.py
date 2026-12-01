@@ -25,7 +25,7 @@ T = {
         task='Turn a historic 19th-century building into a modern, comfortable aparthotel with a touch of luxurious elegance, where every apartment has its own character, its own colour palette and a fully equipped kitchen.',
         res='Eight apartments, each unique in its decoration and mood, united by one calm, elegant style that answers the light of the Côte d’Azur. The project is an SBID Awards 2025 finalist in Hotel Bedroom & Suites Design.',
         area='Total area', rooms='Apartments', cafe='Café', entr='Entrance hall', year='Year',
-        h_int='Interior design', h_br='Branding',
+        h_int='Interior design', h_br='Branding', h_sk='Facade sketch', tabs=('Interior','Facade sketch','Branding','Review'), nav_l='Page sections',
         cap={'ek': 'Entrance + Kitchen', 'k': 'Kitchen', 'b1': 'Bedroom 1', 'b2': 'Bedroom 2', 'lr': 'Living room', 'lr2': 'Living room 2',
              'r1': 'Room 1', 'cu': 'Close-up', 'mask': 'Eye mask for sleeping', 'keys': 'Room keys', 'logo': 'Logo',
              'bc': 'Business cards', 'wl': 'Welcome letter', 'sk': 'Facade sketch'},
@@ -43,7 +43,7 @@ T = {
         task='Перетворити історичну будівлю XIX століття на сучасний, комфортний апартготель із ноткою розкішної елегантності, де кожні апартаменти мають власний характер, власну колірну палітру й повністю обладнану кухню.',
         res='Вісім апартаментів, кожні унікальні за оформленням і настроєм, об’єднані одним спокійним, елегантним стилем, що відповідає світлу Лазурного берега. Проєкт — фіналіст SBID Awards 2025 у категорії Hotel Bedroom & Suites Design.',
         area='Загальна площа', rooms='Апартаментів', cafe='Кафе', entr='Вхідна група', year='Рік',
-        h_int='Дизайн інтер’єру', h_br='Брендинг',
+        h_int='Дизайн інтер’єру', h_br='Брендинг', h_sk='Ескіз фасаду', tabs=('Інтер’єр','Ескіз фасаду','Брендинг','Відгук'), nav_l='Розділи сторінки',
         cap={'ek': 'Передпокій + кухня', 'k': 'Кухня', 'b1': 'Спальня 1', 'b2': 'Спальня 2', 'lr': 'Вітальня', 'lr2': 'Вітальня 2',
              'r1': 'Кімната 1', 'cu': 'Деталі', 'mask': 'Маска для сну', 'keys': 'Ключі від номера', 'logo': 'Логотип',
              'bc': 'Візитівки', 'wl': 'Вітальний лист', 'sk': 'Ескіз фасаду'},
@@ -63,9 +63,9 @@ INTERIOR = [
     ('i09', 664, 9472, 592, 648, 'b2'), ('i10', 1272, 9472, 600, 640, 'lr2'),
     ('i11', 48, 10256, 1824, 1008, 'k'),
     ('i12', 48, 11408, 1216, 800, 'lr'), ('i13', 1272, 11408, 600, 800, 'b1'),
-    ('sketch', 51, 12356, 1818, 1074, None),
 ]
-INTERIOR_END = 13430
+INTERIOR_END = 12208
+SKETCH = [('sketch', 51, 12356, 1818, 1074, None)]
 BRAND_TOP = 14040
 BRAND = [
     ('b01', 48, 14040, 600, 648, 'cu'), ('b02', 656, 14040, 1216, 1304, 'mask'),
@@ -216,6 +216,36 @@ JS = '''
 '''
 
 
+PNAV = """<style>
+.pnav{position:fixed;left:0;right:0;top:var(--pnt,72px);z-index:45;display:flex;align-items:center;gap:32px;padding:0 var(--pad);height:64px;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(75,47,46,.12);transform:translateY(-12px);opacity:0;pointer-events:none;transition:opacity .4s,transform .4s}
+.pnav.on{opacity:1;transform:none;pointer-events:auto}
+.pnav__tabs{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;height:100%}
+.pnav__t{position:relative;all:unset;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:10px;font:500 16px/1.2 var(--sans,inherit);letter-spacing:.04em;text-transform:uppercase;color:var(--ink);opacity:.45;transition:opacity .3s}
+.pnav__t.on,.pnav__t:hover{opacity:1}
+.pnav__bar{display:block;height:2px;background:rgba(75,47,46,.15);position:relative;overflow:hidden}
+.pnav__bar b{position:absolute;inset:0;background:var(--ink);transform-origin:left;transform:scaleX(var(--p,0));transition:transform .35s}
+.pnav__c{font:500 16px/1 var(--sans,inherit);letter-spacing:.06em;color:var(--ink);min-width:72px;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:900px){.pnav{height:56px;gap:12px;padding:0 16px}.pnav__tabs{display:flex;overflow-x:auto;scrollbar-width:none;gap:20px}.pnav__tabs::-webkit-scrollbar{display:none}.pnav__t{flex:none;white-space:nowrap;gap:8px}.pnav__c{min-width:56px}}
+</style>
+<script>
+(()=>{const nav=document.getElementById('pnav');if(!nav)return;
+ const spot=document.getElementById('pnavSpot'),hdr=document.querySelector('.header'),c=document.getElementById('pnavC');
+ const tabs=[...nav.querySelectorAll('.pnav__t')],parts=[...document.querySelectorAll('.pnav-part')].sort((a,b)=>a.dataset.tab-b.dataset.tab);
+ const items=parts.map(p=>{const f=[...p.querySelectorAll('.alb-fig')];return f.length?f:[p]});
+ const pad=n=>String(n).padStart(2,'0');
+ const go=i=>{const y=parts[i].getBoundingClientRect().top+scrollY-(hdr?hdr.offsetHeight:72)-40;window.lenis?lenis.scrollTo(y):scrollTo({top:y,behavior:'smooth'})};
+ tabs.forEach((b,i)=>b.onclick=()=>go(i));
+ const tick=()=>{const h=hdr?hdr.getBoundingClientRect().bottom:72;nav.style.setProperty('--pnt',Math.max(0,h)+'px');
+  const vh=innerHeight,line=h+64;nav.classList.toggle('on',spot.getBoundingClientRect().top<line&&parts[3].getBoundingClientRect().bottom>line);
+  let cur=0;parts.forEach((p,i)=>{if(p.getBoundingClientRect().top<vh*.5)cur=i});
+  items.forEach((f,i)=>{const seen=f.filter(e=>e.getBoundingClientRect().top<vh*.85).length;tabs[i].querySelector('b').style.setProperty('--p',i<cur?1:i>cur?0:Math.max(seen,1)/f.length);
+   if(i===cur)c.textContent=pad(Math.max(seen,1))+' / '+pad(f.length)});
+  tabs.forEach((b,i)=>b.classList.toggle('on',i===cur))};
+ addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);tick();
+ (function raf(){tick();requestAnimationFrame(raf)})();})();
+</script>
+"""
+
 def build(L, src, out):
     t = T[L]
     s = (ROOT / src).read_text(encoding='utf-8')
@@ -228,7 +258,7 @@ def build(L, src, out):
     tst = re.search(r'<section class="tst" id="testimonials">.*?</section>', mid, re.S).group(0)
     m = re.search(r"\['(CEO,\\n[^']*Alberti[^']*)','([^']*)'\]", s)
     who, quote = m.group(1).replace('\\n', ' '), m.group(2)
-    review = f'''<section class="alb alb-rev" id="review">
+    review = f'''<section class="alb alb-rev pnav-part" id="review" data-tab="3">
   <h2 class="alb-h2">{t["tst_k"]}</h2>
   <blockquote class="alb-rev__q">{quote}</blockquote>
   <p class="alb-rev__who">{who}</p>
@@ -253,17 +283,21 @@ def build(L, src, out):
     <div><div class="alb-stats"><div><b><span data-n="8">8</span></b><span>{t["rooms"]}</span></div><div><b><span data-n="1">1</span></b><span>{t["cafe"]}</span></div><div><b><span data-n="1">1</span></b><span>{t["entr"]}</span></div><div><b><span data-n="2024" data-from="2000">2024</span></b><span>{t["year"]}</span></div></div></div>
     <div><p class="alb-k">{t["res_k"]}</p><p class="alb-v">{t["res"]}</p></div>
   </div>
-  <h2 class="alb-h2">{t["h_int"]}</h2>
-  {gallery(INTERIOR, INTERIOR_TOP, INTERIOR_END, t)}
+  <div class="pnav-spot" id="pnavSpot"></div>
+  <div class="pnav-part" id="p-int" data-tab="0"><h2 class="alb-h2">{t["h_int"]}</h2>
+  {gallery(INTERIOR, INTERIOR_TOP, INTERIOR_END, t)}</div>
+  <div class="pnav-part" id="p-sk" data-tab="1"><h2 class="alb-h2">{t["h_sk"]}</h2>
+  {gallery(SKETCH, 12356, 13430, t)}</div>
   <div class="alb-sp"></div>
 </section>
 {contact}
-<section class="alb alb--br">
+<section class="alb alb--br pnav-part" id="p-br" data-tab="2">
   <h2 class="alb-h2">{t["h_br"]}</h2>
   {gallery(BRAND, BRAND_TOP, BRAND_END, t, f'<p class="alb-brtext">{t["brtext"]}</p>')}
   <div class="alb-sp"></div>
 </section>
 {review}
+<nav class="pnav" id="pnav" aria-label="{t["nav_l"]}"><div class="pnav__tabs">{''.join(f'<button type="button" class="pnav__t" data-i="{i}"><span>{n}</span><i class="pnav__bar"><b></b></i></button>' for i,n in enumerate(t["tabs"]))}</div><span class="pnav__c" id="pnavC">01 / 13</span></nav>
 <div class="pf-stub" hidden aria-hidden="true">{stub}</div>
 '''
     s = s[:start] + top + s[end:]
@@ -287,7 +321,7 @@ def build(L, src, out):
 </body>""", 1)
     s = re.sub(r'<title>.*?</title>', f'<title>{t["title"]}</title>', s, count=1, flags=re.S)
     s = s.replace('</head>', CSS + '</head>', 1)
-    s = s.replace('</body>', JS + '</body>', 1)
+    s = s.replace('</body>', JS + PNAV + '</body>', 1)
     (ROOT / out).write_text(s, encoding='utf-8')
     print(out, 'written')
 
