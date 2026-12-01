@@ -25,7 +25,7 @@ T = {
         task='Turn a historic 19th-century building into a modern, comfortable aparthotel with a touch of luxurious elegance, where every apartment has its own character, its own colour palette and a fully equipped kitchen.',
         res='Eight apartments, each unique in its decoration and mood, united by one calm, elegant style that answers the light of the Côte d’Azur. The project is an SBID Awards 2025 finalist in Hotel Bedroom & Suites Design.',
         area='Total area', rooms='Apartments', cafe='Café', entr='Entrance hall', year='Year',
-        h_int='8 Apartments', view='View apartment', close='Close', apt={'101':'Apartment with balcony, city view','102':'Apartment, city view','103':'Majestic Studio','104':'Superior Studio','201':'Deluxe Apartment with balcony','202':'Design Apartment with balcony','203':'Deluxe Studio','204':'Design Studio'}, h_br='Branding', h_ext='Exterior', h_cafe='Café & Restaurant', tabs=('Exterior','Café & Restaurant','Apartments','Branding'), nav_l='Page sections',
+        h_int='Apartments', apt_d='Eight apartments on two floors, four on each. Every one is designed in its own colour palette and carries its own philosophy, with a fully equipped kitchen — and some open onto a balcony over the city.', view='View apartment', close='Close', apt={'101':'Apartment with balcony, city view','102':'Apartment, city view','103':'Majestic Studio','104':'Superior Studio','201':'Deluxe Apartment with balcony','202':'Design Apartment with balcony','203':'Deluxe Studio','204':'Design Studio'}, h_br='Branding', h_ext='Exterior', h_cafe='Café & Restaurant', tabs=('Exterior','Café & Restaurant','Apartments','Branding'), nav_l='Page sections',
         cap={'ek': 'Entrance + Kitchen', 'k': 'Kitchen', 'b1': 'Bedroom 1', 'b2': 'Bedroom 2', 'lr': 'Living room', 'lr2': 'Living room 2',
              'r1': 'Room 1', 'cu': 'Close-up', 'mask': 'Eye mask for sleeping', 'keys': 'Room keys', 'logo': 'Logo',
              'bc': 'Business cards', 'wl': 'Welcome letter', 'sk': 'Facade sketch'},
@@ -43,7 +43,7 @@ T = {
         task='Перетворити історичну будівлю XIX століття на сучасний, комфортний апартготель із ноткою розкішної елегантності, де кожні апартаменти мають власний характер, власну колірну палітру й повністю обладнану кухню.',
         res='Вісім апартаментів, кожні унікальні за оформленням і настроєм, об’єднані одним спокійним, елегантним стилем, що відповідає світлу Лазурного берега. Проєкт — фіналіст SBID Awards 2025 у категорії Hotel Bedroom & Suites Design.',
         area='Загальна площа', rooms='Апартаментів', cafe='Кафе', entr='Вхідна група', year='Рік',
-        h_int='8 апартаментів', view='Дивитись номер', close='Закрити', apt={'101':'Апартаменти з балконом, вид на місто','102':'Апартаменти, вид на місто','103':'Студія Majestic','104':'Студія Superior','201':'Апартаменти Deluxe з балконом','202':'Апартаменти Design з балконом','203':'Студія Deluxe','204':'Студія Design'}, h_br='Брендинг', h_ext='Екстер’єр', h_cafe='Кафе й ресторан', tabs=('Екстер’єр','Кафе й ресторан','Апартаменти','Брендинг'), nav_l='Розділи сторінки',
+        h_int='Апартаменти', apt_d='Вісім апартаментів на двох поверхах, по чотири на кожному. Кожні оформлені у власній колірній палітрі й мають власну філософію, повністю обладнану кухню, а деякі — балкон із видом на місто.', view='Дивитись номер', close='Закрити', apt={'101':'Апартаменти з балконом, вид на місто','102':'Апартаменти, вид на місто','103':'Студія Majestic','104':'Студія Superior','201':'Апартаменти Deluxe з балконом','202':'Апартаменти Design з балконом','203':'Студія Deluxe','204':'Студія Design'}, h_br='Брендинг', h_ext='Екстер’єр', h_cafe='Кафе й ресторан', tabs=('Екстер’єр','Кафе й ресторан','Апартаменти','Брендинг'), nav_l='Розділи сторінки',
         cap={'ek': 'Передпокій + кухня', 'k': 'Кухня', 'b1': 'Спальня 1', 'b2': 'Спальня 2', 'lr': 'Вітальня', 'lr2': 'Вітальня 2',
              'r1': 'Кімната 1', 'cu': 'Деталі', 'mask': 'Маска для сну', 'keys': 'Ключі від номера', 'logo': 'Логотип',
              'bc': 'Візитівки', 'wl': 'Вітальний лист', 'sk': 'Ескіз фасаду'},
@@ -234,6 +234,7 @@ PNAV = """<style>
 .pnav__bar{display:block;width:var(--bw,800px);height:3px;background:#E6EFF8;position:relative;overflow:hidden}
 .pnav__bar b{position:absolute;inset:0;background:#8DB4DA;transform-origin:left;transform:scaleX(var(--p,0));transition:transform .35s}
 @media(max-width:900px){.pnav{padding:12px 0 12px;gap:12px}.pnav__tabs{max-width:100%;overflow-x:auto;scrollbar-width:none;gap:8px;padding:0 16px}.pnav__tabs::-webkit-scrollbar{display:none}.pnav__t{flex:none;white-space:nowrap;padding:12px 16px}.pnav__bar{width:calc(100% - 32px)}}
+.alb-h2.apts-h{padding-bottom:32px}.apts-d{max-width:520px;margin:0 auto calc(var(--u)*110);padding:0 16px;text-align:center;font:400 18px/1.5 var(--sans,inherit);color:var(--ink)}@media(max-width:900px){.apts-d{margin-bottom:40px}}
 .apts{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*64) calc(var(--u)*8);padding:0 calc(var(--u)*48)}
 .apt__img{aspect-ratio:1/1.08;overflow:hidden;cursor:pointer}.apt__img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .apt:hover .apt__img img{transform:scale(1.04)}
@@ -318,7 +319,7 @@ def build(L, src, out):
   {gallery(EXTERIOR, 0, 2026, t)}</div>
   <div class="pnav-part" id="p-cafe" data-tab="1"><h2 class="alb-h2">{t["h_cafe"]}</h2>
   {gallery(CAFE, 0, 5016, t)}</div>
-  <div class="pnav-part" id="p-int" data-tab="2"><h2 class="alb-h2">{t["h_int"]}</h2>
+  <div class="pnav-part" id="p-int" data-tab="2"><h2 class="alb-h2 apts-h">{t["h_int"]}</h2><p class="apts-d">{t["apt_d"]}</p>
   <div class="apts">{''.join(f'<article class="apt" data-imgs="{",".join(im)}"><div class="apt__img"><img src="assets/alberti/{c}.webp" alt="{t["apt"][n]}" loading="lazy"></div><div class="apt__row"><p class="apt__n"><b>{n}</b> {t["apt"][n]}</p><button type="button" class="apt__btn">{t["view"]}</button></div></article>' for n,c,im in APTS)}</div></div>
   <div class="apt-lb" id="aptLb" hidden><button class="apt-lb__x" aria-label="{t["close"]}">×</button><button class="apt-lb__a apt-lb__p" aria-label="prev">‹</button><img alt=""><button class="apt-lb__a apt-lb__n" aria-label="next">›</button><p class="apt-lb__c"></p></div>
   <div class="alb-sp"></div>
