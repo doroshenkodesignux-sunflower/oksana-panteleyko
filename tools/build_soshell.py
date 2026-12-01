@@ -69,7 +69,7 @@ def gallery(items, top, end, t, extra=''):
     figs = []
     for f, x, y, w, h in items:
         figs.append(f'<figure class="alb-fig" style="--x:{x};--y:{y - top};--w:{w};--h:{h}">'
-                    f'<div class="alb-fig__img"><img src="assets/soshell/{f}.webp?v=2" alt="{t["alt"]}" loading="lazy"></div></figure>')
+                    f'<div class="alb-fig__img"><img src="assets/soshell/{f}.webp?v=3" alt="{t["alt"]}" loading="lazy"></div></figure>')
     return f'<div class="alb-gal" style="--H:{end - top}">' + ''.join(figs) + extra + '</div>'
 
 
@@ -207,7 +207,7 @@ def build(L, src, out):
     end = s.index('<section class="cta cta2" id="request">')
     mid = s[start:end]
     contact = re.search(r'<section class="cta" id="contact">.*?</section>', mid, re.S).group(0)
-    contact = re.sub(r'(<img src=")[^"]*(" alt="" id="ctaImg">)', r'\1assets/soshell/wide.webp\2', contact)
+    contact = re.sub(r'(<img src=")[^"]*(" alt="" id="ctaImg">)', r'\1assets/soshell/wide.webp?v=3\2', contact)
     tst = re.search(r'<section class="tst" id="testimonials">.*?</section>', mid, re.S).group(0)
     m = re.search(r"\['([^']*So\. Shell[^']*)','([^']*)'\]", s)
     who, quote = m.group(1).replace('\\n', ' '), m.group(2)
@@ -222,14 +222,14 @@ def build(L, src, out):
 
     top = f'''{hdr}
 <section class="alb" id="top">
-  <div class="alb-hero"><p class="alb-hero__big" aria-hidden="true">{t["big"]}</p><img class="alb-hero__img" src="assets/soshell/hero.webp?v=2" alt="{t["t1"]}"></div>
+  <div class="alb-hero"><p class="alb-hero__big" aria-hidden="true">{t["big"]}</p><img class="alb-hero__img" src="assets/soshell/hero.webp?v=3" alt="{t["t1"]}"></div>
   <div class="alb-head">
     <h1>{t["t1"]}<br>{t["t2"]}</h1>
     <span class="alb-head__script" role="img" aria-label="Interior Design"></span>
     <p class="alb-head__desc">{t["desc"]}</p>
     <p class="alb-head__place">{t["place"]}</p>
   </div>
-  <div class="alb-widewrap"><img class="alb-wide" src="assets/soshell/wide.webp" alt="{t["t1"]}"></div>
+  <div class="alb-widewrap"><img class="alb-wide" src="assets/soshell/wide.webp?v=3" alt="{t["t1"]}"></div>
   <div class="alb-info">
     <div><p class="alb-k">{t["role_k"]}</p><p class="alb-v">{t["role"]}</p></div>
     <div><p class="alb-k">{t["task_k"]}</p><p class="alb-v">{t["task"]}</p></div>
@@ -251,7 +251,7 @@ def build(L, src, out):
 '''
     s = s[:start] + top + s[end:]
     # both request blocks use the same project photo
-    s = re.sub(r'(<img src=")[^"]*(" alt="" id="cta2Img">)', r'\1assets/soshell/wide.webp\2', s, count=1)
+    s = re.sub(r'(<img src=")[^"]*(" alt="" id="cta2Img">)', r'\1assets/soshell/wide.webp?v=3\2', s, count=1)
     s = re.sub(r'<script type="module">\s*/\* Project locations:.*?</script>', '', s, count=1, flags=re.S)
     s = re.sub(r'<a href="(ua\.html|index\.html)"( class="lang__on")? lang="uk"', lambda m: f'<a href="soshell-ua.html"{m.group(2) or ""} lang="uk"', s)
     s = re.sub(r'<a href="(ua\.html|index\.html)"( class="lang__on")? lang="en"', lambda m: f'<a href="soshell.html"{m.group(2) or ""} lang="en"', s)
