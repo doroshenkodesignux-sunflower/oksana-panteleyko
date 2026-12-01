@@ -217,29 +217,29 @@ JS = '''
 
 
 PNAV = """<style>
-.pnav{position:fixed;left:0;right:0;top:var(--pnt,72px);z-index:45;display:flex;align-items:center;gap:32px;padding:0 var(--pad);height:64px;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(75,47,46,.12);transform:translateY(-12px);opacity:0;pointer-events:none;transition:opacity .4s,transform .4s}
+.pnav{position:fixed;left:0;right:0;top:var(--pnt,72px);z-index:45;display:flex;flex-direction:column;align-items:center;gap:20px;padding:20px var(--pad) 18px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transform:translateY(-12px);opacity:0;pointer-events:none;transition:opacity .4s,transform .4s}
 .pnav.on{opacity:1;transform:none;pointer-events:auto}
-.pnav__tabs{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;height:100%}
-.pnav__t{position:relative;all:unset;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:10px;font:500 16px/1.2 var(--sans,inherit);letter-spacing:.04em;text-transform:uppercase;color:var(--ink);opacity:.45;transition:opacity .3s}
-.pnav__t.on,.pnav__t:hover{opacity:1}
-.pnav__bar{display:block;height:2px;background:rgba(75,47,46,.15);position:relative;overflow:hidden}
-.pnav__bar b{position:absolute;inset:0;background:var(--ink);transform-origin:left;transform:scaleX(var(--p,0));transition:transform .35s}
-.pnav__c{font:500 16px/1 var(--sans,inherit);letter-spacing:.06em;color:var(--ink);min-width:72px;text-align:right;font-variant-numeric:tabular-nums}
-@media(max-width:900px){.pnav{height:56px;gap:12px;padding:0 16px}.pnav__tabs{display:flex;overflow-x:auto;scrollbar-width:none;gap:20px}.pnav__tabs::-webkit-scrollbar{display:none}.pnav__t{flex:none;white-space:nowrap;gap:8px}.pnav__c{min-width:56px}}
+.pnav__tabs{display:flex;gap:16px}
+.pnav__t{all:unset;cursor:pointer;padding:18px 24px;font:500 16px/1.2 var(--sans,inherit);letter-spacing:.03em;text-transform:uppercase;color:var(--ink);background:rgba(75,47,46,.07);transition:background .3s,color .3s}
+.pnav__t:hover{background:rgba(75,47,46,.14)}
+.pnav__t.on{background:var(--brown,#2D221E);color:#fff}
+.pnav__bar{display:block;width:var(--bw,800px);height:3px;background:rgba(75,47,46,.1);position:relative;overflow:hidden}
+.pnav__bar b{position:absolute;inset:0;background:var(--brown,#2D221E);transform-origin:left;transform:scaleX(var(--p,0));transition:transform .35s}
+@media(max-width:900px){.pnav{padding:12px 0 12px;gap:12px}.pnav__tabs{max-width:100%;overflow-x:auto;scrollbar-width:none;gap:8px;padding:0 16px}.pnav__tabs::-webkit-scrollbar{display:none}.pnav__t{flex:none;white-space:nowrap;padding:12px 16px}.pnav__bar{width:calc(100% - 32px)}}
 </style>
 <script>
 (()=>{const nav=document.getElementById('pnav');if(!nav)return;
- const spot=document.getElementById('pnavSpot'),hdr=document.querySelector('.header'),c=document.getElementById('pnavC');
+ const spot=document.getElementById('pnavSpot'),hdr=document.querySelector('.header'),bar=nav.querySelector('.pnav__bar b'),tw=nav.querySelector('.pnav__tabs');
  const tabs=[...nav.querySelectorAll('.pnav__t')],parts=[...document.querySelectorAll('.pnav-part')].sort((a,b)=>a.dataset.tab-b.dataset.tab);
  const items=parts.map(p=>{const f=[...p.querySelectorAll('.alb-fig')];return f.length?f:[p]});
  const pad=n=>String(n).padStart(2,'0');
  const go=i=>{const y=parts[i].getBoundingClientRect().top+scrollY-(hdr?hdr.offsetHeight:72)-40;window.lenis?lenis.scrollTo(y):scrollTo({top:y,behavior:'smooth'})};
  tabs.forEach((b,i)=>b.onclick=()=>go(i));
  const tick=()=>{const h=hdr?hdr.getBoundingClientRect().bottom:72;nav.style.setProperty('--pnt',Math.max(0,h)+'px');
-  const vh=innerHeight,line=h+64;nav.classList.toggle('on',spot.getBoundingClientRect().top<line&&parts[3].getBoundingClientRect().bottom>line);
+  const vh=innerHeight,line=h+nav.offsetHeight;nav.classList.toggle('on',spot.getBoundingClientRect().top<line&&parts[3].getBoundingClientRect().bottom>line);
   let cur=0;parts.forEach((p,i)=>{if(p.getBoundingClientRect().top<vh*.5)cur=i});
-  items.forEach((f,i)=>{const seen=f.filter(e=>e.getBoundingClientRect().top<vh*.85).length;tabs[i].querySelector('b').style.setProperty('--p',i<cur?1:i>cur?0:Math.max(seen,1)/f.length);
-   if(i===cur)c.textContent=pad(Math.max(seen,1))+' / '+pad(f.length)});
+  const f=items[cur],seen=f.filter(e=>e.getBoundingClientRect().top<vh*.85).length;bar.style.setProperty('--p',Math.max(seen,1)/f.length);
+  if(innerWidth>900)nav.style.setProperty('--bw',tw.offsetWidth+'px');
   tabs.forEach((b,i)=>b.classList.toggle('on',i===cur))};
  addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);tick();
  (function raf(){tick();requestAnimationFrame(raf)})();})();
@@ -297,7 +297,7 @@ def build(L, src, out):
   <div class="alb-sp"></div>
 </section>
 {review}
-<nav class="pnav" id="pnav" aria-label="{t["nav_l"]}"><div class="pnav__tabs">{''.join(f'<button type="button" class="pnav__t" data-i="{i}"><span>{n}</span><i class="pnav__bar"><b></b></i></button>' for i,n in enumerate(t["tabs"]))}</div><span class="pnav__c" id="pnavC">01 / 13</span></nav>
+<nav class="pnav" id="pnav" aria-label="{t["nav_l"]}"><div class="pnav__tabs">{''.join(f'<button type="button" class="pnav__t" data-i="{i}"><span>{n}</span></button>' for i,n in enumerate(t["tabs"]))}</div><i class="pnav__bar"><b></b></i></nav>
 <div class="pf-stub" hidden aria-hidden="true">{stub}</div>
 '''
     s = s[:start] + top + s[end:]
