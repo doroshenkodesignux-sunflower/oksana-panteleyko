@@ -257,7 +257,7 @@ PNAV = """<style>
 .apt:hover .apt__img img{transform:scale(1.04)}
 .apt__row{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:16px}
 .apt__n{margin:0;font:400 18px/1.3 var(--sans,inherit);color:var(--ink)}.apt__n b{font-weight:inherit;margin-right:12px}
-.apt__btn{flex:none;min-width:260px}
+.apt__btn{flex:none;min-width:260px;align-items:center!important}.apt .apt__row{align-items:center}.apt .apt__btn{align-items:center!important;padding-top:9px}.apt .apt__btn i{align-self:center;margin:0;top:-2px}
 .apt-lb{position:fixed;inset:0;z-index:300;background:rgba(20,16,14,.94);display:flex;align-items:center;justify-content:center}.apt-lb[hidden]{display:none}
 .apt-lb img{max-width:86vw;max-height:82vh;object-fit:contain}
 .apt-lb button{all:unset;cursor:pointer;color:#fff;font:300 48px/1 var(--serif,serif);padding:16px}
@@ -347,7 +347,7 @@ def build(L, src, out):
   <div class="pnav-part" id="p-cafe" data-tab="1"><h2 class="alb-h2">{t["h_cafe"]}</h2>
   {gallery(CAFE, 0, 5016, t)}</div>
   <div class="pnav-part" id="p-int" data-tab="2"><h2 class="alb-h2 apts-h">{t["h_int"]}</h2><p class="apts-d">{t["apt_d"]}</p>
-  <div class="apts">{''.join(f'<article class="apt" data-imgs="{",".join(im)}"><div class="apt__img"><img src="assets/alberti/{c}.webp" alt="{t["apt"][n]}" loading="lazy"></div><div class="apt__row"><p class="apt__n"><b>{n}</b> {t["apt"][n]}</p><a href="#" role="button" class="lnk apt__btn">{t["view"]} <i></i></a></div></article>' for n,c,im in APTS)}</div>
+  <div class="apts">{''.join(f'<article class="apt" data-imgs="{",".join(im)}"><div class="apt__img"><img src="assets/alberti/{c}.webp" alt="{t["apt"][n]}" loading="lazy"></div><div class="apt__row"><p class="apt__n"><b>№{n}</b> {t["apt"][n]}</p><a href="#" role="button" class="lnk apt__btn">{t["view"]} <i></i></a></div></article>' for n,c,im in APTS)}</div>
   <div class="bk"><h3 class="bk__h">{t["bk_h"]}</h3>
    <div class="bk__vp"><div class="bk__track">{''.join(f'<figure class="bk__c"><span class="bk__q" aria-hidden="true">“</span><blockquote>{q}</blockquote><button type="button" class="bk__more" hidden data-more="{t["bk_more"]}" data-less="{t["bk_less"]}">{t["bk_more"]}</button><figcaption>{n}</figcaption></figure>' for n,q in t["bk"])}</div></div>
    <div class="bk__foot"><button type="button" class="arrow arrow--prev bk__prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><div class="bk__l"><div class="bk__score"><b>9,7</b><span><strong>{t["bk_s"]}</strong>{t["bk_n"]}</span></div><a class="btn btn--dark bk__all" href="{t["bk_url"]}" target="_blank" rel="noopener">{t["bk_all"]} <span class="plus"></span></a></div><button type="button" class="arrow arrow--next bk__next" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div></div>
