@@ -253,13 +253,13 @@ PNAV = """<style>
 .apt:hover .apt__img img{transform:scale(1.04)}
 .apt__row{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:16px}
 .apt__n{margin:0;font:400 18px/1.3 var(--sans,inherit);color:var(--ink)}.apt__n b{font-weight:600;margin-right:8px}
-.apt__btn{all:unset;cursor:pointer;flex:none;padding:14px 22px;font:500 16px/1 var(--sans,inherit);letter-spacing:.03em;text-transform:uppercase;background:#8DB4DA;color:#fff;transition:background .3s}.apt__btn:hover{background:#6E9CC8}
+.apt__btn{flex:none;min-width:260px}
 .apt-lb{position:fixed;inset:0;z-index:300;background:rgba(20,16,14,.94);display:flex;align-items:center;justify-content:center}.apt-lb[hidden]{display:none}
 .apt-lb img{max-width:86vw;max-height:82vh;object-fit:contain}
 .apt-lb button{all:unset;cursor:pointer;color:#fff;font:300 48px/1 var(--serif,serif);padding:16px}
 .apt-lb .apt-lb__x{position:absolute;top:16px;right:24px}.apt-lb .apt-lb__p{position:absolute;left:16px}.apt-lb .apt-lb__n{position:absolute;right:16px}
 .apt-lb__c{position:absolute;bottom:24px;left:0;right:0;text-align:center;color:#fff;font:400 18px/1.3 var(--sans,inherit);margin:0}
-@media(max-width:900px){.apts{grid-template-columns:1fr;gap:40px;padding:0 16px}.apt__row{flex-direction:column;align-items:stretch}.apt__btn{text-align:center}}
+@media(max-width:900px){.apts{grid-template-columns:1fr;gap:40px;padding:0 16px}.apt__row{flex-direction:column;align-items:stretch}.apt__btn{min-width:0}}
 </style>
 <script>
 (()=>{const tr=document.querySelector('.bk__track');if(!tr)return;const cs=[...tr.children],P=document.querySelector('.bk__prev'),N=document.querySelector('.bk__next');let i=0;
@@ -268,7 +268,7 @@ PNAV = """<style>
 (()=>{const lb=document.getElementById('aptLb');if(!lb)return;document.body.appendChild(lb);const im=lb.querySelector('img'),cap=lb.querySelector('.apt-lb__c');let L=[],k=0,name='';
  const show=()=>{im.src='assets/alberti/'+L[k]+'.webp';cap.textContent=name+'  ·  '+(k+1)+' / '+L.length};
  document.querySelectorAll('.apt').forEach(a=>{const open=()=>{L=a.dataset.imgs.split(',');k=0;name=a.querySelector('.apt__n').textContent;show();lb.hidden=false;window.lenis&&lenis.stop()};
-  a.querySelector('.apt__btn').onclick=open;a.querySelector('.apt__img').onclick=open});
+  a.querySelector('.apt__btn').onclick=e=>{e.preventDefault();open()};a.querySelector('.apt__img').onclick=open});
  const close=()=>{lb.hidden=true;window.lenis&&lenis.start()};
  lb.querySelector('.apt-lb__x').onclick=close;lb.onclick=e=>{if(e.target===lb)close()};
  lb.querySelector('.apt-lb__p').onclick=()=>{k=(k+L.length-1)%L.length;show()};lb.querySelector('.apt-lb__n').onclick=()=>{k=(k+1)%L.length;show()};
@@ -336,10 +336,10 @@ def build(L, src, out):
   <div class="pnav-part" id="p-cafe" data-tab="1"><h2 class="alb-h2">{t["h_cafe"]}</h2>
   {gallery(CAFE, 0, 5016, t)}</div>
   <div class="pnav-part" id="p-int" data-tab="2"><h2 class="alb-h2 apts-h">{t["h_int"]}</h2><p class="apts-d">{t["apt_d"]}</p>
-  <div class="apts">{''.join(f'<article class="apt" data-imgs="{",".join(im)}"><div class="apt__img"><img src="assets/alberti/{c}.webp" alt="{t["apt"][n]}" loading="lazy"></div><div class="apt__row"><p class="apt__n"><b>{n}</b> {t["apt"][n]}</p><button type="button" class="apt__btn">{t["view"]}</button></div></article>' for n,c,im in APTS)}</div>
+  <div class="apts">{''.join(f'<article class="apt" data-imgs="{",".join(im)}"><div class="apt__img"><img src="assets/alberti/{c}.webp" alt="{t["apt"][n]}" loading="lazy"></div><div class="apt__row"><p class="apt__n"><b>{n}</b> {t["apt"][n]}</p><a href="#" role="button" class="lnk apt__btn">{t["view"]} <i></i></a></div></article>' for n,c,im in APTS)}</div>
   <div class="bk"><h3 class="bk__h">{t["bk_h"]}</h3>
    <div class="bk__vp"><div class="bk__track">{''.join(f'<figure class="bk__c"><span class="bk__q" aria-hidden="true">“</span><blockquote>{q}</blockquote><figcaption>{n}</figcaption></figure>' for n,q in t["bk"])}</div></div>
-   <div class="bk__foot"><div class="bk__l"><div class="bk__score"><b>9,7</b><span><strong>{t["bk_s"]}</strong>{t["bk_n"]}</span></div><a class="apt__btn bk__all" href="{t["bk_url"]}" target="_blank" rel="noopener">{t["bk_all"]}</a></div>
+   <div class="bk__foot"><div class="bk__l"><div class="bk__score"><b>9,7</b><span><strong>{t["bk_s"]}</strong>{t["bk_n"]}</span></div><a class="btn btn--dark bk__all" href="{t["bk_url"]}" target="_blank" rel="noopener">{t["bk_all"]} <span class="plus"></span></a></div>
    <div class="bk__nav"><button type="button" class="bk__a bk__prev" aria-label="prev">←</button><button type="button" class="bk__a bk__next" aria-label="next">→</button></div></div></div></div>
   <div class="apt-lb" id="aptLb" hidden><button class="apt-lb__x" aria-label="{t["close"]}">×</button><button class="apt-lb__a apt-lb__p" aria-label="prev">‹</button><img alt=""><button class="apt-lb__a apt-lb__n" aria-label="next">›</button><p class="apt-lb__c"></p></div>
   <div class="alb-sp"></div>
