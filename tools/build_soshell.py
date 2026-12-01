@@ -157,7 +157,8 @@ CSS = '''
   .alb-info>div:nth-child(2n){border-left:0;padding-left:0}
   .alb-info>div+div{border-top:1px solid #D7E6F2}
   .alb-k{margin-bottom:16px}
-  .alb-stats{gap:24px 48px}
+  .alb-stats{gap:24px 32px;grid-template-columns:repeat(2,minmax(0,1fr))}   /* labels wrap inside the screen */
+  .alb-stats>div>span{white-space:normal;line-height:1.35}
   .alb-stats b{font-size:64px}
   .alb-h2{padding:72px 16px 32px}
   .alb-gal{height:auto;display:flex;flex-direction:column;gap:16px!important;padding:0 16px}
