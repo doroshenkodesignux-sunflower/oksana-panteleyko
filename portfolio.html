@@ -42,7 +42,7 @@ img{display:block;max-width:100%}
 .header__logo{transition:filter .4s}
 .header.dark .header__loc{color:#fff}
 .header.light .header__loc{color:var(--ink)}
-.header.light .header__logo{filter:brightness(0) saturate(100%) invert(10%) sepia(14%) saturate(1450%) hue-rotate(323deg) brightness(95%)}
+.header.light .header__logo{filter:none}
 .header.dark .header__logo{filter:brightness(0) invert(1)}
 .header.dark.glass{background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.06));box-shadow:inset 0 -1px 0 rgba(255,255,255,.25),inset 1px 1px 0 rgba(255,255,255,.3)}
 .header .btn--light,.header .burger{transition:background .4s,color .4s}
@@ -677,7 +677,7 @@ html[lang^="uk"] .appr__script{-webkit-mask-image:var(--m-approach-script-ua);ma
 
 .header .header__loc,.header .lang a,.header .lang i,.header .menu-btn{color:var(--ink)}
 .header.dark .header__loc,.header.dark .lang a,.header.dark .lang i,.header.dark .menu-btn{color:#E9EEF2}
-.header .header__logo{filter:brightness(0) saturate(100%) invert(10%) sepia(14%) saturate(1450%) hue-rotate(323deg) brightness(95%)}
+.header .header__logo{filter:none}   /* logo file is already in the heading brown #4B2F2E */
 .header.dark .header__logo{filter:brightness(0) invert(93%) sepia(9%) saturate(520%) hue-rotate(327deg) brightness(97%)}
 
 /* ---------- type system: every descriptive paragraph is 16px; small headings use Cormorant ---------- */
@@ -1485,7 +1485,7 @@ form.cta__card .cta__svc,form.cta__card .cta__svc~.cta__btn{margin-top:0!importa
 /* awards pagination ends before the back-to-top button and sits on its centre line */
 @media (min-width:901px){.awx__foot{right:calc(clamp(16px,2.6vw,40px) + clamp(48px,3.75vw,64px) + 32px)!important;bottom:calc(clamp(16px,2.6vw,40px) + clamp(48px,3.75vw,64px) / 2 - 6px)!important}}
 /* header logo: pure black on light blocks, white on dark ones (matches the preloader hand-off) */
-.header:not(.dark) .header__logo{filter:brightness(0) invert(8%) sepia(16%) saturate(1200%) hue-rotate(315deg) brightness(92%)!important}
+.header:not(.dark) .header__logo{filter:none!important}   /* brown logo file (#4B2F2E), same as the headings */
 .header.dark .header__logo{filter:brightness(0) invert(1)!important}
 /* chocolate: Awards, Locations (globe) and footer */
 .awx,.loc,.ftr{background:#2D221E!important}
@@ -1918,6 +1918,12 @@ a.header__loc{text-decoration:none;color:inherit}
 /* ---------- Awards on phones: one horizontal swipe row ---------- */
 .awm{display:none}
 .awm__h{display:none}
+/* desktop hero: the photo sits further right, Oksana in the right half of the screen */
+@media (min-width:901px){.hero__bg{width:122%!important;max-width:none;object-position:0 30%!important}}
+/* a soft light glow behind UA | EN and MENU so they stay crisp over the photo */
+@media (min-width:901px){.header__right{position:relative;isolation:isolate}.header__right::before{content:"";position:absolute;z-index:-1;left:-70px;right:-60px;top:-34px;bottom:-34px;background:radial-gradient(closest-side,rgba(255,255,255,.82),rgba(255,255,255,.55) 45%,rgba(255,255,255,0));pointer-events:none;transition:opacity .4s}
+.header.light .header__right::before,.header.dark .header__right::before{opacity:0}}
+
 @media (max-width:900px){#projects .pcard__head>.ln:last-child{margin-top:44px!important}}   /* phones: double space between the description and Explore project */
 .prj__allm{display:none!important}
 @media (max-width:900px){.prj__screen--intro .prj__allm{display:flex!important;width:100%!important;margin:72px 0 0}}   /* phones: a filled View all projects button under the Portfolio script */
@@ -2236,7 +2242,7 @@ m-840 -361 c0 -5 -111 -81 -140 -96 l-25 -13 25 28 c36 40 100 85 122 85 10 0
 <!-- ============ 1. HERO ============ -->
 <header class="header">
     <a class="header__loc load" style="--d:.3s" href="index.html" data-home>Based in Nice, France</a>
-    <a href="index.html" data-home aria-label="Home"><img class="header__logo" style="--d:.4s" src="assets/logo.svg" alt="Panteleyko"></a>
+    <a href="index.html" data-home aria-label="Home"><img class="header__logo" style="--d:.4s" src="assets/logo-brown.svg" alt="Panteleyko"></a>
     <div class="header__right load" style="--d:.5s">
       <div class="lang" role="group" aria-label="Language"><a href="portfolio-ua.html" class="lang__on" lang="uk">UA</a><i></i><a href="portfolio.html" lang="en" aria-current="true">EN</a></div>
       <button class="menu-btn" aria-label="Menu" aria-expanded="false"><span class="menu-btn__t"><b>Menu</b><b>Close</b></span></button>
