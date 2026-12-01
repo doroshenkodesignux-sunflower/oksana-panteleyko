@@ -69,7 +69,7 @@ def gallery(items, top, end, t, extra=''):
     figs = []
     for f, x, y, w, h in items:
         figs.append(f'<figure class="alb-fig" style="--x:{x};--y:{y - top};--w:{w};--h:{h}">'
-                    f'<div class="alb-fig__img"><img src="assets/soshell/{f}.webp" alt="{t["alt"]}" loading="lazy"></div></figure>')
+                    f'<div class="alb-fig__img"><img src="assets/soshell/{f}.webp?v=2" alt="{t["alt"]}" loading="lazy"></div></figure>')
     return f'<div class="alb-gal" style="--H:{end - top}">' + ''.join(figs) + extra + '</div>'
 
 
@@ -222,7 +222,7 @@ def build(L, src, out):
 
     top = f'''{hdr}
 <section class="alb" id="top">
-  <div class="alb-hero"><p class="alb-hero__big" aria-hidden="true">{t["big"]}</p><img class="alb-hero__img" src="assets/soshell/hero.webp" alt="{t["t1"]}"></div>
+  <div class="alb-hero"><p class="alb-hero__big" aria-hidden="true">{t["big"]}</p><img class="alb-hero__img" src="assets/soshell/hero.webp?v=2" alt="{t["t1"]}"></div>
   <div class="alb-head">
     <h1>{t["t1"]}<br>{t["t2"]}</h1>
     <span class="alb-head__script" role="img" aria-label="Interior Design"></span>
