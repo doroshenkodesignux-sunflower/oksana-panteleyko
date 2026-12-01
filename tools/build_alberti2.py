@@ -18,13 +18,13 @@ T = {
     'en': dict(
         title='Aparthotel “Alberti” — Oksana Panteleyko, Interior Architect',
         big='Alberti', t1='“Alberti”', t2='Apart hotel',
-        desc='A boutique aparthotel in the vibrant heart of Nice on the French Riviera: eight unique apartments in a historic 1876 building, a five-minute walk from Place Masséna and ten minutes from the Old Town and the sea.',
+        desc='A boutique aparthotel in the vibrant heart of Nice on the French Riviera: eight unique apartments in a historic 1876 building, a five-minute walk from Place Masséna and ten minutes from the Old Town and the sea. The project covers the interiors and the hotel’s full branding.',
         place='Nice, France',
         role_k='My role', role='Interior Designer<br>Art Director',
         task_k='Task', res_k='Result',
         task='Turn a historic 19th-century building into a modern, comfortable aparthotel with a touch of luxurious elegance, where every apartment has its own character, its own colour palette and a fully equipped kitchen.',
         res='Eight apartments, each unique in its decoration and mood, united by one calm, elegant style that answers the light of the Côte d’Azur. The project is an SBID Awards 2025 finalist in Hotel Bedroom & Suites Design.',
-        area='Total area', rooms='Rooms', year='Year',
+        area='Total area', rooms='Apartments', cafe='Café', entr='Entrance hall', year='Year',
         h_int='Interior design', h_br='Branding',
         cap={'ek': 'Entrance + Kitchen', 'k': 'Kitchen', 'b1': 'Bedroom 1', 'b2': 'Bedroom 2', 'lr': 'Living room', 'lr2': 'Living room 2',
              'r1': 'Room 1', 'cu': 'Close-up', 'mask': 'Eye mask for sleeping', 'keys': 'Room keys', 'logo': 'Logo',
@@ -36,13 +36,13 @@ T = {
     'ua': dict(
         title='Апартготель «Alberti» — Оксана Пантелейко, архітектор інтер’єрів',
         big='Alberti', t1='«Alberti»', t2='Апарт-готель',
-        desc='Бутік-апартготель у самому серці Ніцци на Лазурному березі: вісім унікальних апартаментів в історичній будівлі 1876 року, за п’ять хвилин пішки від площі Массена й за десять — від Старого міста та моря.',
+        desc='Бутік-апартготель у самому серці Ніцци на Лазурному березі: вісім унікальних апартаментів в історичній будівлі 1876 року, за п’ять хвилин пішки від площі Массена й за десять — від Старого міста та моря. Проєкт охоплює інтер’єри й повний брендинг готелю.',
         place='Ніцца, Франція',
         role_k='Моя роль', role='Дизайнер інтер’єру<br>Арт-директор',
         task_k='Завдання', res_k='Результат',
         task='Перетворити історичну будівлю XIX століття на сучасний, комфортний апартготель із ноткою розкішної елегантності, де кожні апартаменти мають власний характер, власну колірну палітру й повністю обладнану кухню.',
         res='Вісім апартаментів, кожні унікальні за оформленням і настроєм, об’єднані одним спокійним, елегантним стилем, що відповідає світлу Лазурного берега. Проєкт — фіналіст SBID Awards 2025 у категорії Hotel Bedroom & Suites Design.',
-        area='Загальна площа', rooms='Кімнат', year='Рік',
+        area='Загальна площа', rooms='Апартаментів', cafe='Кафе', entr='Вхідна група', year='Рік',
         h_int='Дизайн інтер’єру', h_br='Брендинг',
         cap={'ek': 'Передпокій + кухня', 'k': 'Кухня', 'b1': 'Спальня 1', 'b2': 'Спальня 2', 'lr': 'Вітальня', 'lr2': 'Вітальня 2',
              'r1': 'Кімната 1', 'cu': 'Деталі', 'mask': 'Маска для сну', 'keys': 'Ключі від номера', 'logo': 'Логотип',
@@ -250,7 +250,7 @@ def build(L, src, out):
   <div class="alb-info">
     <div><p class="alb-k">{t["role_k"]}</p><p class="alb-v">{t["role"]}</p></div>
     <div><p class="alb-k">{t["task_k"]}</p><p class="alb-v">{t["task"]}</p></div>
-    <div><div class="alb-stats"><div><b><span data-n="328">328</span>m<sup>2</sup></b><span>{t["area"]}</span></div><div><b><span data-n="8">8</span></b><span>{t["rooms"]}</span></div><div><b><span data-n="2024" data-from="2000">2024</span></b><span>{t["year"]}</span></div></div></div>
+    <div><div class="alb-stats"><div><b><span data-n="8">8</span></b><span>{t["rooms"]}</span></div><div><b><span data-n="1">1</span></b><span>{t["cafe"]}</span></div><div><b><span data-n="1">1</span></b><span>{t["entr"]}</span></div><div><b><span data-n="2024" data-from="2000">2024</span></b><span>{t["year"]}</span></div></div></div>
     <div><p class="alb-k">{t["res_k"]}</p><p class="alb-v">{t["res"]}</p></div>
   </div>
   <h2 class="alb-h2">{t["h_int"]}</h2>
