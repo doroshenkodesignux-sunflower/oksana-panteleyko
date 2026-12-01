@@ -246,12 +246,12 @@ PNAV = """<style>
 .bk__more{all:unset;cursor:pointer;align-self:flex-start;margin-top:12px;font:500 16px/1.2 var(--sans,inherit);letter-spacing:.03em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:4px}.bk__more[hidden]{display:none}
 .bk__c figcaption{margin-top:auto;padding-top:24px}
 .bk__c figcaption{font:500 20px/1.2 var(--serif);color:var(--ink)}
-.bk__foot{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;margin-top:32px}.bk .bk__nav{margin:0!important}
+.bk__foot{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:32px}.bk__l{justify-content:center}.bk .bk__nav{margin:0!important}
 .bk__l{display:flex;align-items:center;gap:32px;flex-wrap:wrap}
 .bk__score{display:flex;align-items:center;gap:16px}.bk__score b{display:grid;place-items:center;width:64px;height:64px;background:#2F4F8F;color:#fff;font:600 24px/1 var(--sans,inherit);border-radius:10px}
 .bk__score span{display:flex;flex-direction:column;font:400 16px/1.3 var(--sans,inherit);color:var(--ink);opacity:.9}.bk__score strong{font-size:20px;font-weight:500}
 
-@media(max-width:900px){.bk__foot{grid-template-columns:1fr;justify-items:center}.bk__foot>span{display:none}.bk__l{justify-content:center}.bk{padding:72px 16px 0}.bk__h{margin-bottom:32px}.bk__c{flex-basis:100%;padding:24px}}
+@media(max-width:900px){.bk__foot{flex-wrap:wrap}.bk__l{order:-1;width:100%}.bk__l{justify-content:center}.bk{padding:72px 16px 0}.bk__h{margin-bottom:32px}.bk__c{flex-basis:100%;padding:24px}}
 .apts{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*64) calc(var(--u)*8);padding:0 calc(var(--u)*48)}
 .apt__img{aspect-ratio:1/1.08;overflow:hidden;cursor:pointer}.apt__img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .apt:hover .apt__img img{transform:scale(1.04)}
@@ -350,8 +350,7 @@ def build(L, src, out):
   <div class="apts">{''.join(f'<article class="apt" data-imgs="{",".join(im)}"><div class="apt__img"><img src="assets/alberti/{c}.webp" alt="{t["apt"][n]}" loading="lazy"></div><div class="apt__row"><p class="apt__n"><b>{n}</b> {t["apt"][n]}</p><a href="#" role="button" class="lnk apt__btn">{t["view"]} <i></i></a></div></article>' for n,c,im in APTS)}</div>
   <div class="bk"><h3 class="bk__h">{t["bk_h"]}</h3>
    <div class="bk__vp"><div class="bk__track">{''.join(f'<figure class="bk__c"><span class="bk__q" aria-hidden="true">“</span><blockquote>{q}</blockquote><button type="button" class="bk__more" hidden data-more="{t["bk_more"]}" data-less="{t["bk_less"]}">{t["bk_more"]}</button><figcaption>{n}</figcaption></figure>' for n,q in t["bk"])}</div></div>
-   <div class="bk__foot"><div class="bk__l"><div class="bk__score"><b>9,7</b><span><strong>{t["bk_s"]}</strong>{t["bk_n"]}</span></div><a class="btn btn--dark bk__all" href="{t["bk_url"]}" target="_blank" rel="noopener">{t["bk_all"]} <span class="plus"></span></a></div>
-   <div class="arrows bk__nav"><button type="button" class="arrow arrow--prev bk__prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button type="button" class="arrow arrow--next bk__next" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div><span></span></div></div></div>
+   <div class="bk__foot"><button type="button" class="arrow arrow--prev bk__prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><div class="bk__l"><div class="bk__score"><b>9,7</b><span><strong>{t["bk_s"]}</strong>{t["bk_n"]}</span></div><a class="btn btn--dark bk__all" href="{t["bk_url"]}" target="_blank" rel="noopener">{t["bk_all"]} <span class="plus"></span></a></div><button type="button" class="arrow arrow--next bk__next" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div></div>
   <div class="apt-lb" id="aptLb" hidden><button class="apt-lb__x" aria-label="{t["close"]}">×</button><button class="apt-lb__a apt-lb__p" aria-label="prev">‹</button><img alt=""><button class="apt-lb__a apt-lb__n" aria-label="next">›</button><p class="apt-lb__c"></p></div>
   <div class="alb-sp"></div>
 </section>
