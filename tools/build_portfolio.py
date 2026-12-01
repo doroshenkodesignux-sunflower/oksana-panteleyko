@@ -17,7 +17,7 @@ SBID = {1: '2025', 2: '2025', 6: '2022', 7: '2022'}   # SBID finalists: Alberti 
 PROJECTS = [
     # (EN name, UA name, EN place, UA place, tags)
     ('Aparthotel “Alberti”', 'Апартготель «Alberti»', 'Nice, France', 'Ніцца, Франція', ['id', 'br']),
-    ('Beauty Salon “So. Shell”', 'Б’юті-салон «So. Shell»', 'London, United Kingdom', 'Лондон, Велика Британія', ['id']),
+    ('Beauty Salon “So. Shell”', 'Б’юті-салон «So. Shell»', 'Carnaby, London, UK', 'Карнабі, Лондон, Велика Британія', ['id']),
     ('Cafe “Avec toi”', 'Кафе «Avec toi»', 'Nice, France', 'Ніцца, Франція', ['id', 'br']),
     ('Apartment “Azur Cap d’Ail”', 'Апартаменти «Azur Cap d’Ail»', 'Monaco', 'Монако', ['id']),
     ('Seaside residence “Villa Promenade”', 'Резиденція біля моря «Villa Promenade»', 'Nice, France', 'Ніцца, Франція', ['id']),
