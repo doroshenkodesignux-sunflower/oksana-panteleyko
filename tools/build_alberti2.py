@@ -256,7 +256,7 @@ PNAV = """<style>
 .apt__img{aspect-ratio:1/1.08;overflow:hidden;cursor:pointer}.apt__img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .apt:hover .apt__img img{transform:scale(1.04)}
 .apt__row{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:16px}
-.apt__n{margin:0;font:400 18px/1.3 var(--sans,inherit);color:var(--ink)}.apt__n b{font-weight:600;margin-right:8px}
+.apt__n{margin:0;font:400 18px/1.3 var(--sans,inherit);color:var(--ink)}.apt__n b{font-weight:inherit;margin-right:12px}
 .apt__btn{flex:none;min-width:260px}
 .apt-lb{position:fixed;inset:0;z-index:300;background:rgba(20,16,14,.94);display:flex;align-items:center;justify-content:center}.apt-lb[hidden]{display:none}
 .apt-lb img{max-width:86vw;max-height:82vh;object-fit:contain}
