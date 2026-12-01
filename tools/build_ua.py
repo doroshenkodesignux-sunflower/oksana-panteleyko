@@ -78,7 +78,8 @@ T = [
  ('>View CV <span class="plus"></span>', '>Переглянути CV <span class="plus"></span>', 1),
  ('>Download CV <span class="plus"></span>', '>Завантажити CV <span class="plus"></span>', 1),
  ('class="cvm__x" aria-label="Close"', 'class="cvm__x" aria-label="Закрити"', 1),
- ('alt="CV, page 1"><img data-src="assets/cv-2.webp" alt="CV, page 2"><img data-src="assets/cv-3.webp" alt="CV, page 3"', 'alt="CV, сторінка 1"><img data-src="assets/cv-2.webp" alt="CV, сторінка 2"><img data-src="assets/cv-3.webp" alt="CV, сторінка 3"', 1),
+ ('<img alt="CV, page 1"><img alt="CV, page 2"><img alt="CV, page 3">', '<img alt="CV, сторінка 1"><img alt="CV, сторінка 2"><img alt="CV, сторінка 3">', 1),
+ ('aria-label="CV language"', 'aria-label="Мова CV"', 1),
  ('>Download CV<', '>Завантажити CV<', 1),
 
  # ---------- projects ----------
