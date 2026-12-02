@@ -16,7 +16,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 T = {
     'en': dict(
         title='Café “Avec Toi” — Oksana Panteleyko, Interior Architect',
-        big='Avec Toi', t1='Café “Avec Toi”', t2='Bakery &amp; brunch',
+        big='Avec Toi', t1='Café “Avec Toi”', t2='Bakery &amp; brunch at Alberti',
         desc='Café Avec Toi — a bakery &amp; brunch café at the heart of the 9 Alberti aparthotel in Nice. Mediterranean elegance, in its most sincere form.',
         place='Nice, France',
         role_k='My role', role='Interior Designer<br>Art Director',
@@ -30,7 +30,7 @@ T = {
     ),
     'ua': dict(
         title='Кафе «Avec Toi» — Оксана Пантелейко, архітектор інтер’єрів',
-        big='Avec Toi', t1='Кафе «Avec Toi»', t2='Пекарня та бранчі',
+        big='Avec Toi', t1='Кафе «Avec Toi»', t2='Пекарня й бранчі в Alberti',
         desc='Café Avec Toi — пекарня й бранч-кафе в самому серці апартготелю 9 Alberti у Ніцці. Середземноморська елегантність у її найщирішій формі.',
         place='Ніцца, Франція',
         role_k='Моя роль', role='Дизайнер інтер’єру<br>Арт-директор',
@@ -65,6 +65,8 @@ CSS = '''
 <style>/* the header sits outside the page blocks so nothing scrolls over it; it keeps the hero's scale unit */
 .header{--u:min(calc(100vw / 1920),calc(100vh / 1080));z-index:60!important}</style>
 <style id="alb-css">
+.alb-rel{display:flex;justify-content:center;margin:48px 0 0}.alb-rel .lnk{width:auto!important;min-width:min(100%,360px);gap:32px}
+
 .alb-sign{display:flex;align-items:center}.alb-sign img{width:min(100%,360px);height:auto}
 
 /* ===== Alberti project page — 1920 Figma frame, scaled by --u on desktop ===== */
@@ -214,6 +216,7 @@ def build(L, src, out):
     <span class="alb-head__script" role="img" aria-label="Interior Design"></span>
     <p class="alb-head__desc">{t["desc"]}</p>
     <p class="alb-head__place">{t["place"]}</p>
+    <p class="alb-rel"><a class="lnk" href="{"alberti.html" if L=="en" else "alberti-ua.html"}">{"Part of Aparthotel “Alberti”" if L=="en" else "Частина апартготелю «Alberti»"} <i></i></a></p>
   </div>
   <div class="alb-widewrap"><img class="alb-wide" src="assets/avectoi/wide.webp?v=2" alt="{t["t1"]}"></div>
   <div class="alb-info">

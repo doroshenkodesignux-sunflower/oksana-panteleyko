@@ -102,6 +102,8 @@ CSS = '''
 <style>/* the header sits outside the page blocks so nothing scrolls over it; it keeps the hero's scale unit */
 .header{--u:min(calc(100vw / 1920),calc(100vh / 1080));z-index:60!important}</style>
 <style id="alb-css">
+.alb-rel{display:flex;justify-content:center;margin:48px 0 0}.alb-rel .lnk{width:auto!important;min-width:min(100%,360px);gap:32px}
+
 /* ===== Alberti project page — 1920 Figma frame, scaled by --u on desktop ===== */
 .alb{--u:calc(100vw / 1920);background:#fff;color:var(--ink);position:relative;z-index:2}
 .alb-hero{position:relative;height:calc(var(--u) * 1080);overflow:hidden}
@@ -334,6 +336,7 @@ def build(L, src, out):
     <span class="alb-head__script" role="img" aria-label="Interior Design"></span>
     <p class="alb-head__desc">{t["desc"]}</p>
     <p class="alb-head__place">{t["place"]}</p>
+    <p class="alb-rel"><a class="lnk" href="{"avectoi.html" if L=="en" else "avectoi-ua.html"}">{"Café “Avec Toi” on the ground floor" if L=="en" else "Кафе «Avec Toi» на першому поверсі"} <i></i></a></p>
   </div>
   <div class="alb-widewrap"><img class="alb-wide" src="assets/alberti/wide.webp" alt="{t["t1"]}"></div>
   <div class="alb-info">
