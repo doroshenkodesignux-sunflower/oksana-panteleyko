@@ -67,7 +67,7 @@ CSS = '''
 <style>/* the header sits outside the page blocks so nothing scrolls over it; it keeps the hero's scale unit */
 .header{--u:min(calc(100vw / 1920),calc(100vh / 1080));z-index:60!important}</style>
 <style id="alb-css">
-.alb-at{max-width:900px;margin:calc(var(--u)*160) auto 0;padding:0 16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:40px}.alb-at p{margin:0;font:400 clamp(18px,1.25vw,24px)/1.5 var(--sans);color:var(--ink);text-wrap:balance}.alb-at .lnk{width:auto!important;min-width:min(100%,360px);gap:32px}@media(max-width:900px){.alb-at{margin-top:72px;gap:28px}}
+.alb-at{max-width:900px;margin:calc(var(--u)*160) auto 0;padding:0 16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:40px}.alb-at p{margin:0;font:400 clamp(18px,1.25vw,24px)/1.5 var(--sans);color:var(--ink);text-wrap:balance}.alb-at{max-width:none!important;padding:0 calc(var(--u)*48)!important}.alb-at p{max-width:900px}.alb-at__ph{display:flex;gap:20px;width:100%}.alb-at__ph img{min-width:0;width:100%;height:auto;aspect-ratio:auto;display:block}.alb-at .lnk{width:auto!important;min-width:min(100%,360px);gap:32px}@media(max-width:900px){.alb-at{margin-top:72px;gap:28px;padding:0 16px!important}.alb-at__ph{gap:8px}}
 
 .alb-rel{display:flex;justify-content:center;margin:48px 0 0}.alb-rel .lnk{width:auto!important;min-width:min(100%,360px);gap:32px}
 
@@ -234,7 +234,7 @@ def build(L, src, out):
 <section class="alb alb--br">
   <h2 class="alb-h2">{t["h_br"]}</h2>
   {gallery(INTERIOR, INT_TOP, INT_END, t)}
-  <div class="alb-at"><p>{t["at"]}</p><a class="lnk" href="{"alberti.html" if L=="en" else "alberti-ua.html"}">{t["at_l"]} <i></i></a></div>
+  <div class="alb-at"><p>{t["at"]}</p><a class="alb-at__ph" href="{"alberti.html" if L=="en" else "alberti-ua.html"}" aria-hidden="true" tabindex="-1"><img src="assets/avectoi/alb-apt.webp" alt="" loading="lazy" style="flex:1.828 1 0"><img src="assets/avectoi/alb-facade.webp" alt="" loading="lazy" style="flex:.8 1 0"></a><a class="lnk" href="{"alberti.html" if L=="en" else "alberti-ua.html"}">{t["at_l"]} <i></i></a></div>
   <div class="alb-sp"></div>
 </section>
 <div class="pf-stub" hidden aria-hidden="true">{stub}</div>
