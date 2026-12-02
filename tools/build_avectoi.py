@@ -16,7 +16,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 T = {
     'en': dict(
         title='Café “Avec Toi” — Oksana Panteleyko, Interior Architect',
-        big='Avec Toi', t1='Café “Avec Toi”', t2='Bakery &amp; brunch at Alberti',
+        big='Avec Toi', t1='Café “Avec Toi”', t2='Bakery &amp; brunch',
         desc='Café Avec Toi — a bakery &amp; brunch café at the heart of the 9 Alberti aparthotel in Nice. Mediterranean elegance, in its most sincere form.',
         place='Nice, France',
         role_k='My role', role='Interior Designer<br>Art Director',
@@ -31,7 +31,7 @@ T = {
     ),
     'ua': dict(
         title='Кафе «Avec Toi» — Оксана Пантелейко, архітектор інтер’єрів',
-        big='Avec Toi', t1='Кафе «Avec Toi»', t2='Пекарня й бранчі в Alberti',
+        big='Avec Toi', t1='Кафе «Avec Toi»', t2='Пекарня та бранчі',
         desc='Café Avec Toi — пекарня й бранч-кафе в самому серці апартготелю 9 Alberti у Ніцці. Середземноморська елегантність у її найщирішій формі.',
         place='Ніцца, Франція',
         role_k='Моя роль', role='Дизайнер інтер’єру<br>Арт-директор',
