@@ -2954,7 +2954,7 @@ function onPrj(){placeIntro();if(innerWidth<=900){prjRow.style.transform='';prjM
   dark.style.bottom='auto';dark.style.top='0px';dark.style.top=(hl.top-dark.getBoundingClientRect().top)+'px';
   const r=prjTrack.getBoundingClientRect(), max=prjTrack.offsetHeight-innerHeight;
   const p=Math.min(1,Math.max(0,-r.top/max));
-  const tx=-p*(prjRow.offsetWidth-innerWidth);
+  const tx=-p*(prjRow.lastElementChild.offsetLeft-document.documentElement.clientWidth/2);
   prjRow.style.transform=`translate3d(${tx}px,0,0)`;
   pcards.forEach(c=>{const l=c.offsetLeft+tx, w=c.offsetWidth;
     if(l<innerWidth*.85&&r.top<innerHeight*.5)c.classList.add('in');
