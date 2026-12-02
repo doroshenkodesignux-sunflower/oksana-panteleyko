@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /alberti2.html
+Disallow: /alberti2-ua.html
+Disallow: /index-brown.html
+
+Sitemap: https://panteleyko.com/sitemap.xml
