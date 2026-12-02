@@ -18,7 +18,7 @@ SBID = {1: '2025', 2: '2025', 6: '2022', 7: '2022'}   # SBID finalists: Alberti 
 GAL = {1: [f'assets/alberti/{k}.webp' for k in ('wide', 'hero', 'i04', 'i02', 'i08', 'i11', 'i12', 'i13')],
        2: [f'assets/soshell/{k}.webp?v=3' for k in ('wide', 'hero', 'i02', 'e05', 'e02', 'i01', 'i03', 'i05')],
        3: [f'assets/avectoi/{k}.webp?v=2' for k in ('hero', 'r08', 'r01', 'r05', 'r04', 'r07', 'r06', 'r03')],
-       12: [f'assets/atmosphere/{k}' for k in ('a01.webp', 'a03.webp', 'a05.webp', 'a08.webp', 'a10.webp', 'a13.webp', 'a14.webp', 'a16.webp', 'a20.webp')],
+       12: [f'assets/atmosphere/{k}' for k in ('a01.webp', 'a03.webp', 'a08.webp', 'a10.webp', 'a13.webp', 'a14.webp', 'a16.webp', 'a20.webp')],
        6: [f'assets/frenchhouse/{k}.webp?v=3' for k in ('f506', 'f501', 'f516', 'f505', 'pf1', 'pf2', 'pf3', 'pf5', 'pf4')]}
 
 PROJECTS = [

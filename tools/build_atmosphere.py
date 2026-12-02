@@ -252,8 +252,6 @@ def build(L, src, out):
 </section>
 {contact}
 <section class="alb alb--br">
-  <h2 class="alb-h2">{t["h1s"]}</h2><div class="alb-lead">{t["x1"]}</div>
-  {stack(["a05.webp", "a06.webp"], t)}
   <h2 class="alb-h2">{t["h2s"]}</h2><div class="alb-lead">{t["x2"]}</div>
   {stack(["a08.webp", "a03.webp"], t)}
   <h2 class="alb-h2">{t["h3s"]}</h2><div class="alb-lead">{t["x3"]}</div>
