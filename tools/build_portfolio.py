@@ -327,7 +327,7 @@ def build(L, src, out):
 @media(min-width:901px){.pfp{padding:clamp(40px,3.6vw,64px) 0 clamp(32px,3vw,56px)}
 .pfp__desc{margin-top:clamp(14px,1.2vw,22px)}.pfp__bar{margin-top:clamp(14px,1.2vw,22px)}.pfp__gal{margin-top:clamp(16px,1.4vw,26px)}
 .pfp__track img{height:min(33.5vw,calc(100svh - 470px));min-height:260px}
-.pfp .lnk{margin-top:clamp(16px,1.4vw,26px)}}</style>''' + '</head>', 1)
+.pfp .lnk{margin-top:clamp(16px,1.4vw,26px)}}</style><style>/* Atmosphere: first photo square, second keeps its own wide proportions */@media(min-width:901px){#p12 .pfp__track img:first-child{width:auto;aspect-ratio:3840/3547}#p12 .pfp__track img:nth-child(2){width:auto;aspect-ratio:2/1}}</style>''' + '</head>', 1)
     s = s.replace('</body>', JS + '</body>', 1)
     (ROOT / out).write_text(s, encoding='utf-8')
     print(out, 'written')
