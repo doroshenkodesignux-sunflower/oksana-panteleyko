@@ -100,7 +100,7 @@ CSS = '''
 @media(min-width:901px){.alb .alb-hero__big{font-size:calc(var(--u) * 266);top:calc(var(--u) * 457)}}
 @media(max-width:900px){.alb .alb-hero__big{font-size:14vw!important}}
 
-.fh-band{margin:0 0 calc(var(--u)*144);padding:clamp(48px,calc(var(--u)*100),100px) 16px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.fh-band{margin:0 0 calc(var(--u)*144);padding:0 16px;display:flex;flex-direction:column;align-items:center;gap:16px}
 .fh-band .fh-band__k{margin:0;text-align:center;font:600 clamp(16px,calc(100vw / 1920 * 20),20px)/1.4 var(--serif);letter-spacing:.01em;text-transform:uppercase;color:var(--ink)}
 .fh-dn{position:relative;width:min(100%,1200px,calc((100svh - 300px) * 1.34))}
 .fh-dn__img{position:relative;aspect-ratio:1.34;overflow:hidden}.fh-dn__img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
