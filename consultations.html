@@ -1919,6 +1919,7 @@ a.header__loc{text-decoration:none;color:inherit}
 .awm{display:none}
 .awm__h{display:none}
 .appr .appr__media::after{display:none!important}
+@media(min-width:901px){.loc .loc__h br{display:none}.loc .loc__h{white-space:nowrap}}
 @media(max-width:900px){.certs.all .certs__row{display:grid!important;grid-template-columns:1fr 1fr;gap:12px;align-content:center;height:auto;overflow:visible;padding:0 16px}.certs.all figure{height:auto;max-height:none;flex:none;justify-content:center}.certs.all img{width:100%;max-width:100%!important;max-height:38vh!important;object-fit:contain}}
 button.totop.dark,button.totop.dark:not(:hover){background:transparent!important;border:1px solid #fff!important;color:#fff!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}button.totop.dark:hover{background:#fff!important;color:#221613!important}
 @media(min-width:901px){section.appr{grid-template-columns:1fr 1fr!important}section.appr .appr__media{position:relative;z-index:5}}
@@ -2873,7 +2874,7 @@ l80 76 19 -25 c64 -86 200 -69 361 45 l80 57 0 -48 c0 -39 5 -53 28 -75 25
       <canvas id="locCanvas" aria-label="Globe with project locations"></canvas>
       <div class="loc__pins" id="locPins"></div>
       <div class="loc__head">
-        <h2 class="loc__h">Project<br>Locations</h2>
+        <h2 class="loc__h">Project <br>Locations</h2>
         <ul class="loc__list" id="locList"></ul>
       </div>
       <div class="loc__globe" id="locGlobe"></div>
