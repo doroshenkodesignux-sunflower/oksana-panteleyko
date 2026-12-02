@@ -134,6 +134,7 @@ a.fam__img:hover>img:first-child{scale:1.03}
 .fam__c .lnk{margin-top:auto;align-self:flex-start}
 .fam .lnk{font-size:12px!important;font-weight:600!important;line-height:1.5!important;padding:0 0 9px!important;width:clamp(170px,12vw,230px)!important}@media(max-width:900px){.fam .lnk{font-size:14px!important}}.fam__c .fam__d{margin-bottom:24px}
 .fam__here{color:var(--ink);opacity:.55}
+.fam__seen{margin:auto 0 0;align-self:flex-start;width:clamp(170px,12vw,230px);padding:0 0 9px;border-bottom:1px solid currentColor;font:600 12px/1.5 var(--sans);text-transform:uppercase;letter-spacing:.02em;color:var(--ink);opacity:.45;zoom:1.3}@media(max-width:900px){.fam__seen{zoom:1;width:100%;font-size:14px}}
 .fam__c--here .fam__img>img:first-child{opacity:.45;filter:grayscale(.3)}
 .fam__c--here h3,.fam__c--here .fam__d{opacity:.5}
 .alb-fam{display:inline-block;margin:28px 0 0;font:600 14px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.04em;color:#5B8DB8;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:4px}
@@ -153,6 +154,7 @@ def family(s, L, current):
     lead = ('A historic building in the heart of Nice: an aparthotel, a café and a restaurant — designed as one whole.' if en
             else 'Історична будівля в центрі Ніцци: апартготель, кафе й ресторан — спроєктовані як одне ціле.')
     here = 'You are here' if en else 'Ви тут'
+    seen = 'Viewed ✓' if en else 'Переглянуто ✓'
     cards = ''
     for n, (key, page, img, sbid, ten, tua, nen, nua, den, dua) in enumerate(FAMILY, 1):
         name, typ, desc = (nen, ten, den) if en else (nua, tua, dua)
@@ -161,7 +163,7 @@ def family(s, L, current):
         badge = f'<img class="fam__badge" src="assets/sbid-finalist-{sbid}.png" alt="{t["fin"].format(y=sbid)}" loading="lazy">' if sbid else ''
         if key == current:
             cards += (f'<div class="fam__c fam__c--here"><div class="fam__img"><img src="{img}" alt="" loading="lazy">{badge}</div>'
-                      f'<p class="fam__t"><span>{n:02d} · {typ}</span><span class="fam__here">{here}</span></p><h3>{name}</h3><p class="fam__d">{desc}</p></div>')
+                      f'<p class="fam__t"><span>{n:02d} · {typ}</span><span class="fam__here">{here}</span></p><h3>{name}</h3><p class="fam__d">{desc}</p><p class="fam__seen">{seen}</p></div>')
         else:
             cards += (f'<div class="fam__c"><a class="fam__img" href="{href}" tabindex="-1" aria-hidden="true"><img src="{img}" alt="" loading="lazy">{badge}</a>'
                       f'<p class="fam__t"><span>{n:02d} · {typ}</span></p><h3>{name}</h3><p class="fam__d">{desc}</p>'
