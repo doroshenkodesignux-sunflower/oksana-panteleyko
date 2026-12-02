@@ -2190,26 +2190,11 @@ section.appr .appr__photo{object-position:50% 30%!important}
 @media (prefers-reduced-motion:reduce){.alb-info{background:none!important;border-color:#D7E6F2!important}.alb *{transition:none!important;animation:none!important;opacity:1!important;translate:none!important;clip-path:none!important;filter:none!important;transform:none!important}}
 </style>
 <style id="mp-css">
-.mp{--u:calc(100vw / 1920);background:#fff;color:var(--ink);padding:150px 0;position:relative;z-index:3;overflow:hidden;margin-top:-100vh;margin-top:-100svh;box-shadow:0 -30px 80px rgba(0,0,0,.12)}
-.mp + .cts{margin-top:0!important;box-shadow:none}
-.mp__h{margin:0 0 64px;text-align:center;font:400 var(--h2,clamp(40px,4.2vw,80px))/1.1 var(--serif);text-transform:uppercase;letter-spacing:-.01em}
-.mp__row{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:0 var(--pad,48px);scroll-padding:0 var(--pad,48px);scrollbar-width:none;overscroll-behavior-x:contain}
-.mp__row::-webkit-scrollbar{display:none}
-.mp__c{flex:0 0 calc((100% - 2 * var(--pad,48px) - 40px) / 3);scroll-snap-align:start;display:flex;flex-direction:column;color:inherit;text-decoration:none}
-.mp__img{aspect-ratio:4/5;overflow:hidden;background:#EEF2F5}
-.mp__img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-.mp__c:hover .mp__img img{transform:scale(1.04)}
-.mp__c h3{margin:24px 0 0;font:400 clamp(24px,1.9vw,36px)/1.15 var(--serif);text-wrap:balance}
-.mp__loc{display:flex;align-items:center;gap:8px;margin:12px 0 0;font:600 16px/1.2 var(--sans);text-transform:uppercase;letter-spacing:.02em;color:#5B8DB8}
-.mp__loc img{width:16px;height:16px}
-.mp__c p{margin:12px 0 0;font:400 16px/1.5 var(--sans);opacity:.8;text-wrap:pretty}
-.mp__c .lnk{margin-top:auto;padding-top:24px;width:100%!important}
-.mp__c .mp__txt{display:flex;flex-direction:column;flex:1}
-.mp__all{justify-content:center;align-items:center;text-align:center;background:#EEF2F5;aspect-ratio:4/5;padding:32px;gap:32px}
-.mp__all h3{margin:0}
-.mp .arrow{width:clamp(52px,calc(100vw / 1920 * 72),72px)!important;height:auto;aspect-ratio:1}
-.mp__nav{display:flex;justify-content:center;gap:8px;margin-top:48px}
-@media(max-width:900px){.mp{padding:100px 0 80px}.mp__h{margin-bottom:40px}.mp__row{gap:12px;padding:0 16px;scroll-padding:0 16px}.mp__c{flex-basis:82vw}.mp__nav{margin-top:32px}}
+/* the pinned Selected Projects section sits after the final CTA; it takes over the
+   «slide over the CTA» role from Contacts, which then simply follows it */
+.cta2 + .prj{position:relative;z-index:3;margin-top:-100vh;margin-top:-100svh;background:#fff;box-shadow:0 -30px 80px rgba(0,0,0,.12)}
+.cta2 + .prj + .cts{margin-top:0!important}
+@media(min-width:901px){.cta2 + .prj .prj__track{height:calc(100vh + var(--w) * 4800)}.cta2 + .prj .prj__row{width:calc(var(--w) * 6720)}}
 </style></head>
 <body>
 <script>window.__noPre=true;</script>
@@ -2505,31 +2490,7 @@ l80 76 19 -25 c64 -86 200 -69 361 45 l80 57 0 -48 c0 -39 5 -53 28 -75 25
 
 
 <!-- ============ 4. SELECTED PROJECTS (horizontal scroll) ============ -->
-<section class="prj" id="projects">
-  <div class="prj__track">
-    <div class="prj__stick">
-      <div class="prj__row" id="prjRow">
-      <div class="prj__screen prj__screen--intro"><div class="prj__title prj__title--sel"><h2>Selected<br>Projects</h2><span class="prj__pf" role="img" aria-label="Portfolio"></span></div><a class="btn btn--glass prj__allm" href="portfolio.html" data-pf>View all projects <span class="plus"></span></a><a class="lnk prj__all" href="portfolio.html" data-pf>View all projects <i></i></a></div>
-      <article class="pcard">
-        <div class="pcard__img"><img alt="Aparthotel “Alberti”" loading="lazy"><img class="pcard__badge" alt="SBID International Design Awards 2025 Finalist" loading="lazy"></div>
-        <div class="pcard__head"><span class="ln" style="--d:.35s"><h3>Aparthotel “Alberti”</h3></span><span class="ln" style="--d:.5s"><a class="lnk" href="alberti.html" data-alb>Explore project <i></i></a></span></div>
-        <div class="pcard__meta"><span class="ln" style="--d:.6s"><span class="pcard__loc"><img alt="">Nice, France</span></span><span class="ln" style="--d:.72s"><p class="pcard__desc">Interior concept, space planning, FF&amp;E, renovation supervision and full branding. SBID&nbsp;Awards&nbsp;2025&nbsp;Finalist (Hotel&nbsp;Bedroom&nbsp;&amp;&nbsp;Suites&nbsp;Design).</p></span></div>
-      </article>
-      <article class="pcard">
-        <div class="pcard__img"><img alt="Cafe “Avec toi”" loading="lazy"></div>
-        <div class="pcard__head"><span class="ln" style="--d:.35s"><h3>Cafe “Avec toi”</h3></span><span class="ln" style="--d:.5s"><a class="lnk" href="avectoi.html" data-avt>Explore project <i></i></a></span></div>
-        <div class="pcard__meta"><span class="ln" style="--d:.6s"><span class="pcard__loc"><img alt="">Nice, France</span></span><span class="ln" style="--d:.72s"><p>A bakery &amp; brunch café at the heart of the 9 Alberti aparthotel: natural materials, soft light and a calm atmosphere that invites you to slow down.</p></span></div>
-      </article>
-      <article class="pcard">
-        <div class="pcard__img"><img alt="Apartment “Azur Cap d’Ail”" loading="lazy" style="object-position:center 65%"></div>
-        <div class="pcard__head"><span class="ln" style="--d:.35s"><h3>Apartment “Azur Cap d’Ail”</h3></span><span class="ln" style="--d:.5s"><a class="lnk" href="#">Explore project <i></i></a></span></div>
-        <div class="pcard__meta"><span class="ln" style="--d:.6s"><span class="pcard__loc"><img alt="">Nice, France</span></span><span class="ln" style="--d:.72s"><p>Each apartment is designed in a unique color palette and carries its own philosophy. Every space invites you to experience a different emotion.</p></span></div>
-      </article>
-      <div class="prj__screen prj__screen--dark prj__screen--end"><div class="prj__title prj__title--sel"><h2>Selected<br>Projects</h2><span class="prj__pf" role="img" aria-label="Portfolio"></span></div><a class="lnk prj__all" href="portfolio.html" data-pf>View all projects <i></i></a></div>
-      </div>
-    </div>
-  </div>
-</section>
+
 
 <!-- ============ 2. WHO I WORK WITH ============ -->
 <section class="who" id="who">
@@ -2657,7 +2618,41 @@ l80 76 19 -25 c64 -86 200 -69 361 45 l80 57 0 -48 c0 -39 5 -53 28 -75 25
 </section>
 
 <!-- ============ 12. CONTACTS ============ -->
-<section class="mp" id="more-projects"><h2 class="mp__h">Other projects</h2><div class="mp__row"><a class="mp__c" href="alberti.html"><div class="mp__img"><img src="assets/proj-alberti.jpg" alt="Aparthotel “Alberti”" loading="lazy"></div><div class="mp__txt"><h3>Aparthotel “Alberti”</h3><p class="mp__loc"><img src="assets/icon-pin.svg" alt="">Nice, France</p><p>Interior concept, space planning, FF&amp;E and full branding. SBID Awards 2025 Finalist.</p><span class="lnk">Explore project <i></i></span></div></a><a class="mp__c" href="soshell.html"><div class="mp__img"><img src="assets/soshell/hero.webp?v=3" alt="Beauty Salon “So. Shell”" loading="lazy"></div><div class="mp__txt"><h3>Beauty Salon “So. Shell”</h3><p class="mp__loc"><img src="assets/icon-pin.svg" alt="">London, United Kingdom</p><p>A luxury, fashion-led nail &amp; brow salon in Carnaby. SBID Awards 2025 Finalist.</p><span class="lnk">Explore project <i></i></span></div></a><a class="mp__c" href="portfolio.html#p04"><div class="mp__img"><img src="assets/proj-azur.jpg" alt="Apartment “Azur Cap d’Ail”" loading="lazy"></div><div class="mp__txt"><h3>Apartment “Azur Cap d’Ail”</h3><p class="mp__loc"><img src="assets/icon-pin.svg" alt="">Monaco</p><p>Interior design of a private apartment on the Riviera.</p><span class="lnk">Explore project <i></i></span></div></a><a class="mp__c" href="portfolio.html#p05"><div class="mp__img"><img src="assets/pf/05a.webp" alt="Seaside residence “Villa Promenade”" loading="lazy"></div><div class="mp__txt"><h3>Seaside residence “Villa Promenade”</h3><p class="mp__loc"><img src="assets/icon-pin.svg" alt="">Nice, France</p><p>Interior design of a seaside residence.</p><span class="lnk">Explore project <i></i></span></div></a><a class="mp__c mp__all" href="portfolio.html"><h3>See the full portfolio</h3><span class="btn btn--dark">View all projects <span class="plus"></span></span></a></div><div class="arrows mp__nav"><button type="button" class="arrow arrow--prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button type="button" class="arrow arrow--next" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></section>
+<section class="prj" id="projects">
+  <div class="prj__track">
+    <div class="prj__stick">
+      <div class="prj__row" id="prjRow">
+      <div class="prj__screen prj__screen--intro"><div class="prj__title prj__title--sel"><h2>Selected<br>Projects</h2><span class="prj__pf" role="img" aria-label="Portfolio"></span></div><a class="btn btn--glass prj__allm" href="portfolio.html" data-pf>View all projects <span class="plus"></span></a><a class="lnk prj__all" href="portfolio.html" data-pf>View all projects <i></i></a></div>
+      <article class="pcard">
+        <div class="pcard__img"><img src="assets/proj-alberti.jpg" alt="Aparthotel “Alberti”" loading="lazy"><img class="pcard__badge" src="assets/sbid-finalist-2025.png" alt="SBID International Design Awards 2025 Finalist" loading="lazy"></div>
+        <div class="pcard__head"><span class="ln" style="--d:.35s"><h3>Aparthotel “Alberti”</h3></span><span class="ln" style="--d:.5s"><a class="lnk" href="alberti.html">Explore project <i></i></a></span></div>
+        <div class="pcard__meta"><span class="ln" style="--d:.6s"><span class="pcard__loc"><img src="assets/icon-pin.svg" alt="">Nice, France</span></span><span class="ln" style="--d:.72s"><p class="pcard__desc">Interior concept, space planning, FF&amp;E, renovation supervision and full branding. SBID&nbsp;Awards&nbsp;2025&nbsp;Finalist.</p></span></div>
+      </article>
+      <article class="pcard">
+        <div class="pcard__img"><img src="assets/soshell/hero.webp?v=3" alt="Beauty Salon “So. Shell”" loading="lazy"><img class="pcard__badge" src="assets/sbid-finalist-2025.png" alt="SBID International Design Awards 2025 Finalist" loading="lazy"></div>
+        <div class="pcard__head"><span class="ln" style="--d:.35s"><h3>Beauty Salon “So. Shell”</h3></span><span class="ln" style="--d:.5s"><a class="lnk" href="soshell.html">Explore project <i></i></a></span></div>
+        <div class="pcard__meta"><span class="ln" style="--d:.6s"><span class="pcard__loc"><img src="assets/icon-pin.svg" alt="">London, United Kingdom</span></span><span class="ln" style="--d:.72s"><p class="pcard__desc">A luxury, fashion-led nail &amp; brow salon in Carnaby, London. SBID&nbsp;Awards&nbsp;2025&nbsp;Finalist.</p></span></div>
+      </article>
+      <article class="pcard">
+        <div class="pcard__img"><img src="assets/proj-azur.jpg" alt="Apartment “Azur Cap d’Ail”" loading="lazy"></div>
+        <div class="pcard__head"><span class="ln" style="--d:.35s"><h3>Apartment “Azur Cap d’Ail”</h3></span><span class="ln" style="--d:.5s"><a class="lnk" href="portfolio.html#p04">Explore project <i></i></a></span></div>
+        <div class="pcard__meta"><span class="ln" style="--d:.6s"><span class="pcard__loc"><img src="assets/icon-pin.svg" alt="">Monaco</span></span><span class="ln" style="--d:.72s"><p class="pcard__desc">Interior design of a private apartment on the Riviera.</p></span></div>
+      </article>
+      <article class="pcard">
+        <div class="pcard__img"><img src="assets/pf/05a.webp" alt="Seaside residence “Villa Promenade”" loading="lazy"></div>
+        <div class="pcard__head"><span class="ln" style="--d:.35s"><h3>Seaside residence “Villa Promenade”</h3></span><span class="ln" style="--d:.5s"><a class="lnk" href="portfolio.html#p05">Explore project <i></i></a></span></div>
+        <div class="pcard__meta"><span class="ln" style="--d:.6s"><span class="pcard__loc"><img src="assets/icon-pin.svg" alt="">Nice, France</span></span><span class="ln" style="--d:.72s"><p class="pcard__desc">Interior design of a seaside residence.</p></span></div>
+      </article>
+      <article class="pcard">
+        <div class="pcard__img"><img src="assets/pf/06a.webp" alt="Residence “French House”" loading="lazy"><img class="pcard__badge" src="assets/sbid-finalist-2022.png" alt="SBID International Design Awards 2022 Finalist" loading="lazy"></div>
+        <div class="pcard__head"><span class="ln" style="--d:.35s"><h3>Residence “French House”</h3></span><span class="ln" style="--d:.5s"><a class="lnk" href="portfolio.html#p06">Explore project <i></i></a></span></div>
+        <div class="pcard__meta"><span class="ln" style="--d:.6s"><span class="pcard__loc"><img src="assets/icon-pin.svg" alt="">Nice, France</span></span><span class="ln" style="--d:.72s"><p class="pcard__desc">Interior design of a private residence. SBID&nbsp;Awards&nbsp;2022&nbsp;Finalist.</p></span></div>
+      </article>
+      <div class="prj__screen prj__screen--dark prj__screen--end"><div class="prj__title prj__title--sel"><h2>Selected<br>Projects</h2><span class="prj__pf" role="img" aria-label="Portfolio"></span></div><a class="lnk prj__all" href="portfolio.html" data-pf>View all projects <i></i></a></div>
+      </div>
+    </div>
+  </div>
+</section>
 <section class="cts" id="contacts">
   <div class="cts__left">
     <div class="cts__intro">
@@ -3349,12 +3344,5 @@ body.cv-open{overflow:hidden}
   if(reduce)return;
   })();
 </script>
-<script>
-(()=>{const r=document.querySelector('.mp__row');if(!r)return;const p=document.querySelector('.mp .arrow--prev'),n=document.querySelector('.mp .arrow--next');
- const step=()=>{const c=r.querySelector('.mp__c');return c?c.getBoundingClientRect().width+parseFloat(getComputedStyle(r).columnGap||20):r.clientWidth};
- const upd=()=>{p.disabled=r.scrollLeft<4;n.disabled=r.scrollLeft+r.clientWidth>=r.scrollWidth-4};
- p.onclick=()=>r.scrollBy({left:-step(),behavior:'smooth'});n.onclick=()=>r.scrollBy({left:step(),behavior:'smooth'});
- r.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
- r.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY))e.stopPropagation()},{passive:true});})();
-</script></body>
+</body>
 </html>
