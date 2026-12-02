@@ -58,7 +58,7 @@ def cards(L, current):
         badge = f'<img class="pcard__badge" src="assets/sbid-finalist-{sbid}.png" alt="{t["fin"].format(y=sbid)}" loading="lazy">' if sbid else ''
         out.append(f'''      <article class="pcard">
         <div class="pcard__img"><img src="{img}" alt="{name}" loading="lazy">{badge}</div>
-        <div class="pcard__head"><span class="ln" style="--d:.35s"><h3>{name}</h3></span><span class="ln" style="--d:.5s"><a class="lnk" href="{href}">{t["explore"]} <i></i></a></span></div>
+        <div class="pcard__head"><span class="ln" style="--d:.35s"><h3>{name.replace(" “", "<br>“").replace(" «", "<br>«") if key == "french" else name}</h3></span><span class="ln" style="--d:.5s"><a class="lnk" href="{href}">{t["explore"]} <i></i></a></span></div>
         <div class="pcard__meta"><span class="ln" style="--d:.6s"><span class="pcard__loc"><img src="assets/icon-pin.svg" alt="">{place}</span></span><span class="ln" style="--d:.72s"><p class="pcard__desc">{desc}</p></span></div>
       </article>
 ''')

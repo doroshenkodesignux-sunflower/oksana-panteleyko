@@ -95,7 +95,7 @@ T = [
     ('href="soshell.html">', 'href="soshell-ua.html">', 0),
     ('London, United Kingdom</span>', 'Лондон, Велика Британія</span>', 0),
     ('A luxury, fashion-led nail &amp; brow salon in Carnaby, London. SBID Awards&nbsp;2025 Finalist.', 'Розкішний fashion-салон nail &amp; brow у Carnaby, Лондон. Фіналіст SBID Awards&nbsp;2025.', 1),
-    ('<h3>Private Residence “French House”</h3>', '<h3>Приватна резиденція «French House»</h3>', 1),
+    ('<h3>Private Residence<br>“French House”</h3>', '<h3>Приватна резиденція<br>«French House»</h3>', 1),
     ('alt="Private Residence “French House”"', 'alt="Приватна резиденція «French House»"', 1),
     ('href="frenchhouse.html"', 'href="frenchhouse-ua.html"', 0),
  ('<h3>Apartment “Azur Cap d’Ail”</h3>', '<h3>Апартаменти «Azur Cap d’Ail»</h3>', 1),
