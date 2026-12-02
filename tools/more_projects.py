@@ -133,6 +133,7 @@ a.fam__img:hover>img:first-child{scale:1.03}
 .fam__d{margin:12px 0 0;font:400 16px/1.5 var(--sans);opacity:.75;text-wrap:balance}
 .fam__c .lnk{margin-top:auto;align-self:flex-start}
 .fam .lnk{font-size:12px!important;font-weight:600!important;line-height:1.5!important;padding:0 0 9px!important;width:clamp(170px,12vw,230px)!important}@media(max-width:900px){.fam .lnk{font-size:14px!important}}.fam__c .fam__d{margin-bottom:24px}
+.fam__tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}.fam__tags span{padding:10px 16px;border-radius:300px;background:#F6F6F6;font:500 clamp(13px,.9vw,16px)/1.2 var(--sans);white-space:nowrap}.fam__c--here .fam__tags{opacity:.6}
 .fam__here{color:var(--ink);opacity:.55}
 .fam__seen{margin:auto 0 0;align-self:flex-start;width:clamp(170px,12vw,230px);padding:0 0 9px;border-bottom:1px solid currentColor;font:600 12px/1.5 var(--sans);text-transform:uppercase;letter-spacing:.02em;color:var(--ink);opacity:.45;zoom:1.3}@media(max-width:900px){.fam__seen{zoom:1;width:100%;font-size:14px}}
 .fam__c--here .fam__img>img:first-child{opacity:.45;filter:grayscale(.3)}
@@ -155,17 +156,20 @@ def family(s, L, current):
             else 'Історична будівля в центрі Ніцци: апартготель, кафе й ресторан — спроєктовані як одне ціле.')
     here = 'You are here' if en else 'Ви тут'
     seen = 'Viewed ✓' if en else 'Переглянуто ✓'
+    TAGN = {'id': 'Interior Design' if en else 'Дизайн інтер’єру', 'br': 'Branding' if en else 'Брендинг'}
+    TAGS = {'alberti': ['id', 'br'], 'avectoi': ['id'], 'atmosphere': ['br']}
     cards = ''
     for n, (key, page, img, sbid, ten, tua, nen, nua, den, dua) in enumerate(FAMILY, 1):
         name, typ, desc = (nen, ten, den) if en else (nua, tua, dua)
         href = page + ('.html' if en else '-ua.html')
+        tags = '<div class="fam__tags">' + ''.join(f'<span>{TAGN[x]}</span>' for x in TAGS[key]) + '</div>'
         badge = f'<img class="fam__badge" src="assets/sbid-finalist-{sbid}.png" alt="{t["fin"].format(y=sbid)}" loading="lazy">' if sbid else ''
         if key == current:
             cards += (f'<div class="fam__c fam__c--here"><div class="fam__img"><img src="{img}" alt="" loading="lazy">{badge}</div>'
-                      f'<p class="fam__t"><span>{n:02d} · {typ}</span></p><h3>{name}</h3><p class="fam__d">{desc}</p><p class="fam__seen">{seen}</p></div>')
+                      f'<p class="fam__t"><span>{n:02d} · {typ}</span></p><h3>{name}</h3><p class="fam__d">{desc}</p>{tags}<p class="fam__seen">{seen}</p></div>')
         else:
             cards += (f'<div class="fam__c"><a class="fam__img" href="{href}" tabindex="-1" aria-hidden="true"><img src="{img}" alt="" loading="lazy">{badge}</a>'
-                      f'<p class="fam__t"><span>{n:02d} · {typ}</span></p><h3>{name}</h3><p class="fam__d">{desc}</p>'
+                      f'<p class="fam__t"><span>{n:02d} · {typ}</span></p><h3>{name}</h3><p class="fam__d">{desc}</p>{tags}'
                       f'<a class="lnk" href="{href}">{t["explore"]} <i></i></a></div>')
     alt = 'The 9 Alberti building in Nice: line drawing of the façade' if en else 'Будинок 9 Alberti у Ніцці: лінійний малюнок фасаду'
     block = (f'<section class="fam" id="alberti-family"><p class="fam__k">{k}</p><h2 class="fam__h">{h}</h2><p class="fam__lead">{lead}</p>'
