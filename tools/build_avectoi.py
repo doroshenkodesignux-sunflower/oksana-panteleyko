@@ -240,7 +240,8 @@ def build(L, src, out):
 <section class="alb alb--br">
   <h2 class="alb-h2">{t["h_br"]}</h2>
   {gallery(INTERIOR, INT_TOP, INT_END, t)}
-  <div class="alb-at"><p>{t["at"]}</p><a class="alb-at__ph" href="{"alberti.html" if L=="en" else "alberti-ua.html"}" aria-hidden="true" tabindex="-1"><img src="assets/avectoi/alb-apt.webp" alt="" loading="lazy" style="flex:1.828 1 0"></a><a class="lnk" href="{"alberti.html" if L=="en" else "alberti-ua.html"}">{t["at_l"]} <i></i></a></div>
+  <h2 class="alb-h2">{"Aparthotel “Alberti”" if L=="en" else "Апартготель «Alberti»"}</h2>
+  <div class="alb-at" style="margin-top:0"><p>{t["at"]}</p><a class="alb-at__ph" href="{"alberti.html" if L=="en" else "alberti-ua.html"}" aria-hidden="true" tabindex="-1"><img src="assets/avectoi/alb-apt.webp" alt="" loading="lazy" style="flex:1.828 1 0"></a><a class="lnk" href="{"alberti.html" if L=="en" else "alberti-ua.html"}">{t["at_l"]} <i></i></a></div>
   <div class="alb-sp"></div>
 </section>
 <div class="pf-stub" hidden aria-hidden="true">{stub}</div>
