@@ -2202,21 +2202,27 @@ section.appr .appr__photo{object-position:50% 30%!important}
 .cta2 + .prj + .cts{margin-top:0!important}
 @media(min-width:901px){.cta2 + .prj .prj__track{height:calc(100vh + var(--w) * 4800)}.cta2 + .prj .prj__row{width:calc(var(--w) * 6720)}}
 </style><style id="fam-css">
-.fam{background:#fff;padding:clamp(72px,calc(100vw / 1920 * 160),160px) var(--pad) clamp(72px,calc(100vw / 1920 * 160),160px);position:relative;z-index:2}
+.fam{background:#fff;padding:clamp(72px,calc(100vw / 1920 * 160),160px) var(--pad);position:relative;z-index:2;scroll-margin-top:60px}
 .fam__k{margin:0 0 16px;text-align:center;font:600 16px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.04em;color:#5B8DB8}
-.fam__h{margin:0 auto clamp(40px,calc(100vw / 1920 * 80),80px);max-width:22em;text-align:center;font:400 var(--h2)/1.1 var(--serif);text-transform:uppercase;letter-spacing:-.01em;text-wrap:balance}
-.fam__row{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,calc(100vw / 1920 * 48),48px)}
-.fam__c{display:flex;flex-direction:column;color:inherit;text-decoration:none}
-.fam__img{position:relative;aspect-ratio:3/2;overflow:hidden;background:#F2F2F2}
+.fam__h{margin:0 auto;text-align:center;font:400 var(--h2)/1.1 var(--serif);text-transform:uppercase;letter-spacing:-.01em}
+.fam__lead{margin:24px auto 0;max-width:34em;text-align:center;font:400 clamp(16px,1.15vw,22px)/1.55 var(--sans);text-wrap:balance}
+.fam__facade{display:block;width:min(100%,920px);height:auto;margin:clamp(40px,calc(100vw / 1920 * 72),72px) auto clamp(48px,calc(100vw / 1920 * 96),96px);opacity:.9}
+.fam__row{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,calc(100vw / 1920 * 40),40px);border-top:1px solid var(--line);padding-top:clamp(32px,calc(100vw / 1920 * 56),56px)}
+.fam__c{display:flex;flex-direction:column}
+.fam__img{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:#F2F2F2}
 .fam__img>img:first-child{width:100%;height:100%;object-fit:cover;display:block;transition:scale 1.2s var(--ease)}
-.fam__c:hover .fam__img>img:first-child{scale:1.03}
-.fam__badge{position:absolute;top:0;right:0;width:clamp(76px,7vw,116px);height:auto;padding:8px;background:#fff;box-shadow:inset 0 0 0 1px rgba(34,22,19,.18)}
-.fam__t{margin:24px 0 0;font:600 14px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.04em;color:#5B8DB8}
-.fam__head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-top:10px}
-.fam__head h3{margin:0;font:400 clamp(24px,calc(100vw / 1920 * 40),40px)/1.15 var(--serif);text-transform:uppercase;letter-spacing:-.01em}
-.fam__head .lnk{flex:none}
-.fam__d{margin:16px 0 0;max-width:34em;font:400 16px/1.5 var(--sans);opacity:.75;text-wrap:balance}
-@media(max-width:900px){.fam__row{grid-template-columns:1fr;gap:48px}.fam__head{flex-direction:column;gap:14px}}
+a.fam__img:hover>img:first-child{scale:1.03}
+.fam__badge{position:absolute;top:0;right:0;width:clamp(64px,5.4vw,100px);height:auto;padding:6px;background:#fff;box-shadow:inset 0 0 0 1px rgba(34,22,19,.18)}
+.fam__t{display:flex;justify-content:space-between;gap:12px;margin:20px 0 0;font:600 14px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.04em;color:#5B8DB8}
+.fam__c h3{margin:10px 0 0;font:400 clamp(22px,calc(100vw / 1920 * 34),34px)/1.15 var(--serif);text-transform:uppercase;letter-spacing:-.01em}
+.fam__d{margin:12px 0 0;font:400 16px/1.5 var(--sans);opacity:.75;text-wrap:balance}
+.fam__c .lnk{margin-top:auto;align-self:flex-start}.fam__c .fam__d{margin-bottom:24px}
+.fam__here{color:var(--ink);opacity:.55}
+.fam__c--here .fam__img>img:first-child{opacity:.45;filter:grayscale(.3)}
+.fam__c--here h3,.fam__c--here .fam__d{opacity:.5}
+.alb-fam{display:inline-block;margin:28px 0 0;font:600 14px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.04em;color:#5B8DB8;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:4px}
+.alb-fam:hover{opacity:.7}
+@media(max-width:900px){.fam__row{grid-template-columns:1fr;gap:48px}.fam__facade{margin:32px auto 40px}}
 </style></head>
 <body>
 <script>window.__noPre=true;</script>
@@ -2301,6 +2307,7 @@ m-840 -361 c0 -5 -111 -81 -140 -96 l-25 -13 25 28 c36 40 100 85 122 85 10 0
     <span class="alb-head__script" role="img" aria-label="Interior Design"></span>
     <p class="alb-head__desc">Café Avec Toi — пекарня й бранч-кафе в самому серці апартготелю 9 Alberti у Ніцці. Середземноморська елегантність у її найщирішій формі.</p>
     <p class="alb-head__place">Ніцца, Франція</p>
+    <a class="alb-fam" href="#alberti-family">Частина проєкту 9 Alberti ↓</a>
   </div>
   <div class="alb-widewrap"><img class="alb-wide" src="assets/avectoi/wide.webp?v=2" alt="Кафе «Avec Toi»"></div>
   <div class="alb-info">
@@ -2615,7 +2622,7 @@ l80 76 19 -25 c64 -86 200 -69 361 45 l80 57 0 -48 c0 -39 5 -53 28 -75 25
 
 <!-- ============ 11. CTA (again, before contacts) ============ -->
 </div>
-<section class="fam"><p class="fam__k">Дивіться також</p><h2 class="fam__h">Продовження проєкту Alberti: готель і ресторан</h2><div class="fam__row"><div class="fam__c"><a class="fam__img" href="alberti-ua.html" tabindex="-1" aria-hidden="true"><img src="assets/proj-alberti.jpg" alt="" loading="lazy"><img class="fam__badge" src="assets/sbid-finalist-2025.png" alt="Фіналіст SBID International Design Awards 2025" loading="lazy"></a><p class="fam__t">Готель</p><div class="fam__head"><h3>Апартготель «Alberti»</h3><a class="lnk" href="alberti-ua.html">Дивитись проєкт <i></i></a></div><p class="fam__d">Вісім апартаментів в історичній будівлі в серці Ніцци: інтер’єр, супровід реновації й повний брендинг.</p></div><div class="fam__c"><a class="fam__img" href="atmosphere-ua.html" tabindex="-1" aria-hidden="true"><img src="assets/atmosphere/a08.webp" alt="" loading="lazy"></a><p class="fam__t">Ресторан</p><div class="fam__head"><h3>Ресторан «Atmosphere»</h3><a class="lnk" href="atmosphere-ua.html">Дивитись проєкт <i></i></a></div><p class="fam__d">Айдентика ресторану: архітектурна ілюстрація, вишукана типографіка й ботанічні елементи.</p></div></div></section>
+<section class="fam" id="alberti-family"><p class="fam__k">Один будинок · три проєкти</p><h2 class="fam__h">9 Alberti, Ніцца</h2><p class="fam__lead">Історична будівля в центрі Ніцци: апартготель, кафе й ресторан — спроєктовані як одне ціле.</p><img class="fam__facade" src="assets/alberti/facade-line.png" alt="Будинок 9 Alberti у Ніцці: лінійний малюнок фасаду" loading="lazy"><div class="fam__row"><div class="fam__c"><a class="fam__img" href="alberti-ua.html" tabindex="-1" aria-hidden="true"><img src="assets/proj-alberti.jpg" alt="" loading="lazy"><img class="fam__badge" src="assets/sbid-finalist-2025.png" alt="Фіналіст SBID International Design Awards 2025" loading="lazy"></a><p class="fam__t"><span>01 · Готель</span></p><h3>Апартготель<br>«Alberti»</h3><p class="fam__d">Вісім апартаментів в історичній будівлі в серці Ніцци: інтер’єр, супровід реновації й повний брендинг.</p><a class="lnk" href="alberti-ua.html">Дивитись проєкт <i></i></a></div><div class="fam__c fam__c--here"><div class="fam__img"><img src="assets/avectoi/hero.webp?v=2" alt="" loading="lazy"></div><p class="fam__t"><span>02 · Кафе</span><span class="fam__here">Ви тут</span></p><h3>Кафе<br>«Avec Toi»</h3><p class="fam__d">Пекарня й бранч-кафе на першому поверсі: натуральні матеріали, м’яке світло й спокійна атмосфера.</p></div><div class="fam__c"><a class="fam__img" href="atmosphere-ua.html" tabindex="-1" aria-hidden="true"><img src="assets/atmosphere/a08.webp" alt="" loading="lazy"></a><p class="fam__t"><span>03 · Ресторан</span></p><h3>Ресторан<br>«Atmosphere»</h3><p class="fam__d">Айдентика ресторану: архітектурна ілюстрація, вишукана типографіка й ботанічні елементи.</p><a class="lnk" href="atmosphere-ua.html">Дивитись проєкт <i></i></a></div></div></section>
 <section class="cta cta2" id="request">
   <div class="cta__media"><img src="assets/avectoi/wide.webp?v=2" alt="" id="cta2Img"></div>
   <div class="cta__wrap">

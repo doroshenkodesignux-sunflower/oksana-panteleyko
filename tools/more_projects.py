@@ -116,44 +116,63 @@ FAMILY = [
      'Айдентика ресторану: архітектурна ілюстрація, вишукана типографіка й ботанічні елементи.'),
 ]
 
-FAM_CSS = '''<style id="fam-css">
-.fam{background:#fff;padding:clamp(72px,calc(100vw / 1920 * 160),160px) var(--pad) clamp(72px,calc(100vw / 1920 * 160),160px);position:relative;z-index:2}
+FAM_CSS = """<style id="fam-css">
+.fam{background:#fff;padding:clamp(72px,calc(100vw / 1920 * 160),160px) var(--pad);position:relative;z-index:2;scroll-margin-top:60px}
 .fam__k{margin:0 0 16px;text-align:center;font:600 16px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.04em;color:#5B8DB8}
-.fam__h{margin:0 auto clamp(40px,calc(100vw / 1920 * 80),80px);max-width:22em;text-align:center;font:400 var(--h2)/1.1 var(--serif);text-transform:uppercase;letter-spacing:-.01em;text-wrap:balance}
-.fam__row{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,calc(100vw / 1920 * 48),48px)}
-.fam__c{display:flex;flex-direction:column;color:inherit;text-decoration:none}
-.fam__img{position:relative;aspect-ratio:3/2;overflow:hidden;background:#F2F2F2}
+.fam__h{margin:0 auto;text-align:center;font:400 var(--h2)/1.1 var(--serif);text-transform:uppercase;letter-spacing:-.01em}
+.fam__lead{margin:24px auto 0;max-width:34em;text-align:center;font:400 clamp(16px,1.15vw,22px)/1.55 var(--sans);text-wrap:balance}
+.fam__facade{display:block;width:min(100%,920px);height:auto;margin:clamp(40px,calc(100vw / 1920 * 72),72px) auto clamp(48px,calc(100vw / 1920 * 96),96px);opacity:.9}
+.fam__row{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,calc(100vw / 1920 * 40),40px);border-top:1px solid var(--line);padding-top:clamp(32px,calc(100vw / 1920 * 56),56px)}
+.fam__c{display:flex;flex-direction:column}
+.fam__img{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:#F2F2F2}
 .fam__img>img:first-child{width:100%;height:100%;object-fit:cover;display:block;transition:scale 1.2s var(--ease)}
-.fam__c:hover .fam__img>img:first-child{scale:1.03}
-.fam__badge{position:absolute;top:0;right:0;width:clamp(76px,7vw,116px);height:auto;padding:8px;background:#fff;box-shadow:inset 0 0 0 1px rgba(34,22,19,.18)}
-.fam__t{margin:24px 0 0;font:600 14px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.04em;color:#5B8DB8}
-.fam__head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-top:10px}
-.fam__head h3{margin:0;font:400 clamp(24px,calc(100vw / 1920 * 40),40px)/1.15 var(--serif);text-transform:uppercase;letter-spacing:-.01em}
-.fam__head .lnk{flex:none}
-.fam__d{margin:16px 0 0;max-width:34em;font:400 16px/1.5 var(--sans);opacity:.75;text-wrap:balance}
-@media(max-width:900px){.fam__row{grid-template-columns:1fr;gap:48px}.fam__head{flex-direction:column;gap:14px}}
-</style>'''
+a.fam__img:hover>img:first-child{scale:1.03}
+.fam__badge{position:absolute;top:0;right:0;width:clamp(64px,5.4vw,100px);height:auto;padding:6px;background:#fff;box-shadow:inset 0 0 0 1px rgba(34,22,19,.18)}
+.fam__t{display:flex;justify-content:space-between;gap:12px;margin:20px 0 0;font:600 14px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.04em;color:#5B8DB8}
+.fam__c h3{margin:10px 0 0;font:400 clamp(22px,calc(100vw / 1920 * 34),34px)/1.15 var(--serif);text-transform:uppercase;letter-spacing:-.01em}
+.fam__d{margin:12px 0 0;font:400 16px/1.5 var(--sans);opacity:.75;text-wrap:balance}
+.fam__c .lnk{margin-top:auto;align-self:flex-start}.fam__c .fam__d{margin-bottom:24px}
+.fam__here{color:var(--ink);opacity:.55}
+.fam__c--here .fam__img>img:first-child{opacity:.45;filter:grayscale(.3)}
+.fam__c--here h3,.fam__c--here .fam__d{opacity:.5}
+.alb-fam{display:inline-block;margin:28px 0 0;font:600 14px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.04em;color:#5B8DB8;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:4px}
+.alb-fam:hover{opacity:.7}
+@media(max-width:900px){.fam__row{grid-template-columns:1fr;gap:48px}.fam__facade{margin:32px auto 40px}}
+</style>"""
 
 
 def family(s, L, current):
-    """'See also' block on the three Alberti-building pages: the other two parts of the project, side by side."""
+    """'9 Alberti' block on the three pages of the one building: the facade, then all three parts (this one marked)."""
     if current not in [f[0] for f in FAMILY]:
         return s
-    others = [f for f in FAMILY if f[0] != current]
     t = TXT[L]
-    k = 'See also' if L == 'en' else 'Дивіться також'
-    parts = ' and '.join(('the ' + f[4].lower()) for f in others) if L == 'en' else ' і '.join(f[5].lower() for f in others)
-    h = (f'The Alberti project continues: {parts}' if L == 'en' else f'Продовження проєкту Alberti: {parts}')
+    en = L == 'en'
+    k = 'One building · three projects' if en else 'Один будинок · три проєкти'
+    h = '9 Alberti, Nice' if en else '9 Alberti, Ніцца'
+    lead = ('A historic building in the heart of Nice: an aparthotel, a café and a restaurant — designed as one whole.' if en
+            else 'Історична будівля в центрі Ніцци: апартготель, кафе й ресторан — спроєктовані як одне ціле.')
+    here = 'You are here' if en else 'Ви тут'
     cards = ''
-    for key, page, img, sbid, ten, tua, en, ua, den, dua in others:
-        name, typ, desc = (en, ten, den) if L == 'en' else (ua, tua, dua)
-        href = page + ('.html' if L == 'en' else '-ua.html')
+    for n, (key, page, img, sbid, ten, tua, nen, nua, den, dua) in enumerate(FAMILY, 1):
+        name, typ, desc = (nen, ten, den) if en else (nua, tua, dua)
+        name = name.replace(' “', '<br>“').replace(' «', '<br>«')
+        href = page + ('.html' if en else '-ua.html')
         badge = f'<img class="fam__badge" src="assets/sbid-finalist-{sbid}.png" alt="{t["fin"].format(y=sbid)}" loading="lazy">' if sbid else ''
-        cards += (f'<div class="fam__c"><a class="fam__img" href="{href}" tabindex="-1" aria-hidden="true"><img src="{img}" alt="" loading="lazy">{badge}</a>'
-                  f'<p class="fam__t">{typ}</p><div class="fam__head"><h3>{name}</h3><a class="lnk" href="{href}">{t["explore"]} <i></i></a></div>'
-                  f'<p class="fam__d">{desc}</p></div>')
-    block = f'<section class="fam"><p class="fam__k">{k}</p><h2 class="fam__h">{h}</h2><div class="fam__row">{cards}</div></section>\n'
+        if key == current:
+            cards += (f'<div class="fam__c fam__c--here"><div class="fam__img"><img src="{img}" alt="" loading="lazy">{badge}</div>'
+                      f'<p class="fam__t"><span>{n:02d} · {typ}</span><span class="fam__here">{here}</span></p><h3>{name}</h3><p class="fam__d">{desc}</p></div>')
+        else:
+            cards += (f'<div class="fam__c"><a class="fam__img" href="{href}" tabindex="-1" aria-hidden="true"><img src="{img}" alt="" loading="lazy">{badge}</a>'
+                      f'<p class="fam__t"><span>{n:02d} · {typ}</span></p><h3>{name}</h3><p class="fam__d">{desc}</p>'
+                      f'<a class="lnk" href="{href}">{t["explore"]} <i></i></a></div>')
+    alt = 'The 9 Alberti building in Nice: line drawing of the façade' if en else 'Будинок 9 Alberti у Ніцці: лінійний малюнок фасаду'
+    block = (f'<section class="fam" id="alberti-family"><p class="fam__k">{k}</p><h2 class="fam__h">{h}</h2><p class="fam__lead">{lead}</p>'
+             f'<img class="fam__facade" src="assets/alberti/facade-line.png" alt="{alt}" loading="lazy"><div class="fam__row">{cards}</div></section>\n')
     mark = '<section class="cta cta2" id="request">'
     assert s.count(mark) == 1
     s = s.replace(mark, block + mark, 1)
+    # an early hint under the title, pointing down to this block
+    tag = f'<a class="alb-fam" href="#alberti-family">{"Part of the 9 Alberti project ↓" if en else "Частина проєкту 9 Alberti ↓"}</a>'
+    s, n = re.subn(r'(<p class="alb-head__place">[^<]*</p>)', lambda m: m.group(1) + '\n    ' + tag, s, count=1)
+    assert n == 1
     return s.replace('</head>', FAM_CSS + '</head>', 1)
