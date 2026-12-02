@@ -18,7 +18,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 T = {
     'en': dict(
         title='Atmosphere — Restaurant &amp; Café Brand Identity — Oksana Panteleyko',
-        big='Atmosphere', t1='Brand Identity “Atmosphere”', t2='Restaurant &amp; Café',
+        big='Atmosphere', t1='Lounge Café', t2='Atmosphere',
         desc='Atmosphere is a hospitality brand uniting a restaurant, café and hotel within a single historic building in Nice. The identity is built around the idea of time and mood — from light breakfasts to intimate evening dining.',
         place='Nice, France',
         role_k='Scope', role='Brand identity<br>Print &amp; packaging',
@@ -37,7 +37,7 @@ T = {
     ),
     'ua': dict(
         title='Atmosphere — айдентика ресторану й кафе — Оксана Пантелейко',
-        big='Atmosphere', t1='Айдентика «Atmosphere»', t2='Ресторан і кафе',
+        big='Atmosphere', t1='Lounge Café', t2='Atmosphere',
         desc='Atmosphere — бренд гостинності, що об’єднує ресторан, кафе й готель в одній історичній будівлі в Ніцці. Айдентика побудована навколо ідеї часу й настрою — від легких сніданків до камерної вечері.',
         place='Ніцца, Франція',
         role_k='Обсяг робіт', role='Айдентика бренду<br>Поліграфія й пакування',
@@ -92,6 +92,7 @@ CSS = '''
 .alb-rel{display:flex;justify-content:center;margin:48px 0 0}.alb-rel .lnk{width:auto!important;min-width:min(100%,360px);gap:32px}
 
 .alb-lead{max-width:900px;margin:0 auto calc(var(--u) * 100);padding:0 16px;text-align:center}.alb-lead p{margin:0;font:400 clamp(16px,1.15vw,22px)/1.55 var(--sans);color:var(--ink);text-wrap:balance}.alb-lead p+p{margin-top:1.2em}.alb-lead--about{margin-top:clamp(64px,calc(var(--u) * 120),120px);margin-bottom:0}@media(max-width:900px){.alb-lead{margin-bottom:36px}}
+.alb .alb-head .alb-head__script--br{aspect-ratio:1877/553;-webkit-mask-image:url(assets/atmosphere/script-branding.png?v=3);mask-image:url(assets/atmosphere/script-branding.png?v=3);width:calc(var(--u) * 760)}@media(max-width:900px){.alb .alb-head .alb-head__script--br{width:min(80vw,380px)}}
 .alb-sign{display:flex;align-items:center}.alb-sign img{width:min(100%,320px);height:auto;aspect-ratio:auto}
 
 /* ===== Alberti project page — 1920 Figma frame, scaled by --u on desktop ===== */
@@ -238,6 +239,7 @@ def build(L, src, out):
   <div class="alb-hero"><p class="alb-hero__big" aria-hidden="true">{t["big"]}</p><img class="alb-hero__img" src="assets/atmosphere/a13.webp" alt="{t["t1"]}" style="object-position:82% 50%"></div>
   <div class="alb-head">
     <h1>{t["t1"]}<br>{t["t2"]}</h1>
+    <span class="alb-head__script alb-head__script--br" role="img" aria-label="Branding"></span>
     <p class="alb-head__desc">{t["desc"]}</p>
     <p class="alb-head__place">{t["place"]}</p>
   </div>
