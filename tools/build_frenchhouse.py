@@ -58,10 +58,13 @@ C_ = [
     ('f524', 48, 944, 1216, 800), ('f523', 1272, 944, 600, 800),
     ('f525', 48, 1888, 908, 640), ('f536', 964, 1888, 908, 640),
     ('f538', 48, 2672, 908, 640), ('f537', 964, 2672, 908, 640),
-    ('f534', 48, 3456, 908, 640), ('f535', 964, 3456, 908, 640),
-    ('f515', 48, 4240, 1824, 1200),
 ]
-C_END = 5440
+C_END = 3312
+C2_ = [
+    ('f534', 48, 0, 908, 640), ('f535', 964, 0, 908, 640),
+    ('f515', 48, 784, 1824, 1200),
+]
+C2_END = 1984
 B_ = [
     ('f510', 48, 0, 908, 1200), ('f526', 964, 0, 908, 1200),
 ]
@@ -305,6 +308,8 @@ def build(L, src, out):
 </section>
 {contact2}
 <section class="alb alb--br">
+  <div class="alb-sp"></div>
+  {gallery(C2_, 0, C2_END, t)}
   <h2 class="alb-h2">{t["h_b"]}</h2>
   <div class="fh-band"><div class="fh-dn"><div class="fh-dn__img"><img src="assets/frenchhouse/f508.webp" alt="{t["alt"]}" loading="lazy"><img class="fh-dn__n" src="assets/frenchhouse/f507.webp" alt="" loading="lazy"><div class="fh-dn__bars" aria-hidden="true"><i><b></b></i><i><b></b></i></div></div></div><p class="alb-k fh-band__k">{t["anim"]}</p></div>
   {gallery(B_, 0, B_END, t)}
