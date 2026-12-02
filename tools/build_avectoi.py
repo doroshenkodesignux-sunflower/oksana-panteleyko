@@ -46,11 +46,11 @@ T = {
 
 INT_TOP = 0
 INTERIOR = [
-    ('c01', 48, 0, 600, 808), ('c05', 656, 0, 1216, 808),
-    ('c07', 48, 952, 1216, 808), ('c02', 1272, 952, 600, 808),
-    ('c06', 48, 1904, 600, 808), ('c08', 656, 1904, 1216, 808),
+    ('r01', 48, 0, 600, 760), ('r08', 656, 0, 1216, 760),
+    ('r05', 48, 904, 1216, 1520), ('r07', 1272, 904, 600, 750), ('r03', 1272, 1674, 600, 750),
+    ('r06', 48, 2568, 600, 750), ('r02', 656, 2568, 1216, 750),
 ]
-INT_END = 2712
+INT_END = 3318
 
 
 def gallery(items, top, end, t, extra=''):
@@ -196,7 +196,7 @@ def build(L, src, out):
     end = s.index('<section class="cta cta2" id="request">')
     mid = s[start:end]
     contact = re.search(r'<section class="cta" id="contact">.*?</section>', mid, re.S).group(0)
-    contact = re.sub(r'(<img src=")[^"]*(" alt="" id="ctaImg">)', r'\1assets/avectoi/wide.webp\2', contact)
+    contact = re.sub(r'(<img src=")[^"]*(" alt="" id="ctaImg">)', r'\1assets/avectoi/wide.webp?v=2\2', contact)
     tst = re.search(r'<section class="tst" id="testimonials">.*?</section>', mid, re.S).group(0)
     m = re.search(r"\['([^']*So\. Shell[^']*)','([^']*)'\]", s)
     who, quote = m.group(1).replace('\\n', ' '), m.group(2)
@@ -206,14 +206,14 @@ def build(L, src, out):
 
     top = f'''{hdr}
 <section class="alb" id="top">
-  <div class="alb-hero"><p class="alb-hero__big" aria-hidden="true">{t["big"]}</p><img class="alb-hero__img" src="assets/avectoi/hero.webp" alt="{t["t1"]}"></div>
+  <div class="alb-hero"><p class="alb-hero__big" aria-hidden="true">{t["big"]}</p><img class="alb-hero__img" src="assets/avectoi/hero.webp?v=2" alt="{t["t1"]}"></div>
   <div class="alb-head">
     <h1>{t["t1"]}<br>{t["t2"]}</h1>
     <span class="alb-head__script" role="img" aria-label="Interior Design"></span>
     <p class="alb-head__desc">{t["desc"]}</p>
     <p class="alb-head__place">{t["place"]}</p>
   </div>
-  <div class="alb-widewrap"><img class="alb-wide" src="assets/avectoi/wide.webp" alt="{t["t1"]}"></div>
+  <div class="alb-widewrap"><img class="alb-wide" src="assets/avectoi/wide.webp?v=2" alt="{t["t1"]}"></div>
   <div class="alb-info">
     <div><p class="alb-k">{t["role_k"]}</p><p class="alb-v">{t["role"]}</p></div>
     <div><p class="alb-k">{t["task_k"]}</p><p class="alb-v">{t["task"]}</p></div>
@@ -231,7 +231,7 @@ def build(L, src, out):
 '''
     s = s[:start] + top + s[end:]
     # both request blocks use the same project photo
-    s = re.sub(r'(<img src=")[^"]*(" alt="" id="cta2Img">)', r'\1assets/avectoi/wide.webp\2', s, count=1)
+    s = re.sub(r'(<img src=")[^"]*(" alt="" id="cta2Img">)', r'\1assets/avectoi/wide.webp?v=2\2', s, count=1)
     s = re.sub(r'<script type="module">\s*/\* Project locations:.*?</script>', '', s, count=1, flags=re.S)
     s = re.sub(r'<a href="(ua\.html|index\.html)"( class="lang__on")? lang="uk"', lambda m: f'<a href="avectoi-ua.html"{m.group(2) or ""} lang="uk"', s)
     s = re.sub(r'<a href="(ua\.html|index\.html)"( class="lang__on")? lang="en"', lambda m: f'<a href="avectoi.html"{m.group(2) or ""} lang="en"', s)
