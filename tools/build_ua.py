@@ -32,6 +32,8 @@ T = [
  ('href="index.html" data-home', 'href="ua.html" data-home', 0),
  ('href="portfolio.html" data-pf', 'href="portfolio-ua.html" data-pf', 0),
  ('href="alberti.html" data-alb', 'href="alberti-ua.html" data-alb', 0),
+ ('href="avectoi.html" data-avt', 'href="avectoi-ua.html" data-avt', 0),
+ ('A bakery &amp; brunch café at the heart of the 9 Alberti aparthotel: natural materials, soft light and a calm atmosphere that invites you to slow down.', 'Пекарня й бранч-кафе в серці апартготелю 9 Alberti: натуральні матеріали, м’яке світло й спокійна атмосфера, що запрошує сповільнитися.', 1),
  ('href="consultations.html" data-cns', 'href="consultations-ua.html" data-cns', 0),
  ('aria-label="Home"', 'aria-label="Головна"', 0),
 
