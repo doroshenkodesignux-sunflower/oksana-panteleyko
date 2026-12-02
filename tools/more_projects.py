@@ -17,7 +17,7 @@ PROJ = [
      'Nice, France', 'Ніцца, Франція',
      'A family residence with a double-height living hall, arched French windows and a fireplace lounge. SBID&nbsp;Awards&nbsp;2022&nbsp;Finalist.',
      'Резиденція для родини з вітальнею у два поверхи, арочними французькими вікнами й камінною зоною. Фіналіст SBID&nbsp;Awards&nbsp;2022.'),
-    ('soshell', 'soshell', 'assets/soshell/hero.webp?v=3', '2025', 'Beauty Salon “So. Shell”', 'Б’юті-салон «So. Shell»',
+    ('soshell', 'soshell', 'assets/proj-soshell.webp', '2025', 'Beauty Salon “So. Shell”', 'Б’юті-салон «So. Shell»',
      'London, United Kingdom', 'Лондон, Велика Британія',
      'A luxury, fashion-led nail &amp; brow salon in Carnaby, London. SBID&nbsp;Awards&nbsp;2025&nbsp;Finalist.',
      'Розкішний fashion-салон nail &amp; brow у Carnaby, Лондон. Фіналіст SBID&nbsp;Awards&nbsp;2025.'),
