@@ -34,7 +34,7 @@ PROJECTS = [
     ('House for a large family', 'Будинок для великої родини', 'Riviera Village, Kyiv, Ukraine', 'Riviera Village, Київ, Україна', ['id']),
     ('Villa Botanica', 'Villa Botanica', 'Riviera Village, Kyiv, Ukraine', 'Riviera Village, Київ, Україна', ['br']),
     ('Framingham Dermatology', 'Framingham Dermatology', 'United States', 'США', ['br']),
-    ('Atmosphere', 'Atmosphere', 'Nice, France', 'Ніцца, Франція', ['br']),
+    ('Lounge Café “Atmosphere”', 'Lounge Café «Atmosphere»', 'Nice, France', 'Ніцца, Франція', ['br']),
 ]
 
 T = {
