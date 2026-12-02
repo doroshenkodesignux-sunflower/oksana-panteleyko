@@ -25,6 +25,7 @@ T = {
         res='A luminous interlude where every detail is designed to awaken the senses: natural materials, soft lighting and a soothing atmosphere invite guests to slow down and savour the moment. A hidden gem where the taste of beauty meets the taste of goodness.',
         s1='Café at the heart of the aparthotel', s2='Apartments upstairs',
         h_br='Interior',
+        at='Café Avec Toi is located on the ground floor of Aparthotel “Alberti” in the heart of Nice — designed as one project with the hotel’s eight apartments and its branding.', at_l='Explore Aparthotel “Alberti”',
         alt='Café Avec Toi',
         me='avectoi.html', other='avectoi-ua.html', home='index.html',
     ),
@@ -39,6 +40,7 @@ T = {
         res='Світла пауза, де кожна деталь створена, щоб пробудити відчуття: натуральні матеріали, м’яке світло й спокійна атмосфера запрошують сповільнитися й насолодитися моментом. Приховане місце, де смак краси зустрічається зі смаком добра.',
         s1='Кафе в серці апартготелю', s2='Апартаментів поверхом вище',
         h_br='Інтер’єр',
+        at='Кафе Avec Toi розташоване на першому поверсі апартготелю «Alberti» в самому серці Ніцци — це один проєкт разом із вісьмома апартаментами готелю та його брендингом.', at_l='Дивитись апартготель «Alberti»',
         alt='Кафе Avec Toi',
         me='avectoi-ua.html', other='avectoi.html', home='ua.html',
     ),
@@ -65,6 +67,8 @@ CSS = '''
 <style>/* the header sits outside the page blocks so nothing scrolls over it; it keeps the hero's scale unit */
 .header{--u:min(calc(100vw / 1920),calc(100vh / 1080));z-index:60!important}</style>
 <style id="alb-css">
+.alb-at{max-width:900px;margin:calc(var(--u)*160) auto 0;padding:0 16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:40px}.alb-at p{margin:0;font:400 clamp(18px,1.25vw,24px)/1.5 var(--sans);color:var(--ink);text-wrap:balance}.alb-at .lnk{width:auto!important;min-width:min(100%,360px);gap:32px}@media(max-width:900px){.alb-at{margin-top:72px;gap:28px}}
+
 .alb-rel{display:flex;justify-content:center;margin:48px 0 0}.alb-rel .lnk{width:auto!important;min-width:min(100%,360px);gap:32px}
 
 .alb-sign{display:flex;align-items:center}.alb-sign img{width:min(100%,360px);height:auto}
@@ -230,6 +234,7 @@ def build(L, src, out):
 <section class="alb alb--br">
   <h2 class="alb-h2">{t["h_br"]}</h2>
   {gallery(INTERIOR, INT_TOP, INT_END, t)}
+  <div class="alb-at"><p>{t["at"]}</p><a class="lnk" href="{"alberti.html" if L=="en" else "alberti-ua.html"}">{t["at_l"]} <i></i></a></div>
   <div class="alb-sp"></div>
 </section>
 <div class="pf-stub" hidden aria-hidden="true">{stub}</div>
