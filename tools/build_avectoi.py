@@ -63,7 +63,7 @@ def gallery(items, top, end, t, extra=''):
     figs = []
     for f, x, y, w, h in items:
         figs.append(f'<figure class="alb-fig" style="--x:{x};--y:{y - top};--w:{w};--h:{h}">'
-                    f'<div class="alb-fig__img"><img src="assets/avectoi/{f}.webp" alt="{t["alt"]}" loading="lazy"></div></figure>')
+                    f'<div class="alb-fig__img"><img src="assets/avectoi/{f}.webp?v=2" alt="{t["alt"]}" loading="lazy"></div></figure>')
     return f'<div class="alb-gal" style="--H:{end - top}">' + ''.join(figs) + extra + '</div>'
 
 
