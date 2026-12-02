@@ -323,7 +323,11 @@ def build(L, src, out):
 </script>
 </body>""", 1)
     s = re.sub(r'<title>.*?</title>', f'<title>{t["title"]}</title>', s, count=1, flags=re.S)
-    s = s.replace('</head>', CSS + '</head>', 1)
+    s = s.replace('</head>', CSS + '''<style>/* desktop: one project fits one screen */
+@media(min-width:901px){.pfp{padding:clamp(40px,3.6vw,64px) 0 clamp(32px,3vw,56px)}
+.pfp__desc{margin-top:clamp(14px,1.2vw,22px)}.pfp__bar{margin-top:clamp(14px,1.2vw,22px)}.pfp__gal{margin-top:clamp(16px,1.4vw,26px)}
+.pfp__track img{height:min(33.5vw,calc(100svh - 470px));min-height:260px}
+.pfp .lnk{margin-top:clamp(16px,1.4vw,26px)}}</style>''' + '</head>', 1)
     s = s.replace('</body>', JS + '</body>', 1)
     (ROOT / out).write_text(s, encoding='utf-8')
     print(out, 'written')
