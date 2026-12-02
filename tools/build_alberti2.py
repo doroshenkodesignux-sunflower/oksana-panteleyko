@@ -392,6 +392,7 @@ def build(L, src, out):
     s = re.sub(r'<title>.*?</title>', f'<title>{t["title"]}</title>', s, count=1, flags=re.S)
     s = s.replace('</head>', CSS + '</head>', 1)
     s = s.replace('</body>', JS + PNAV + '</body>', 1)
+    s = more_projects.sbid_badge(s, '2025')
     s = more_projects.insert(s, L, 'alberti')
     (ROOT / out).write_text(s, encoding='utf-8')
     print(out, 'written')

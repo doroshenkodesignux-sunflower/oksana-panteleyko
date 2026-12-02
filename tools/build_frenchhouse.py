@@ -92,6 +92,9 @@ CSS = '''
 <style>/* the header sits outside the page blocks so nothing scrolls over it; it keeps the hero's scale unit */
 .header{--u:min(calc(100vw / 1920),calc(100vh / 1080));z-index:60!important}</style>
 <style id="alb-css">
+@media(min-width:901px){.alb .alb-hero__big{font-size:calc(var(--u) * 240);top:calc(var(--u) * 470)}}
+@media(max-width:900px){.alb .alb-hero__big{font-size:12.5vw!important}}
+
 .fh-band{background:#EEF2F5;margin:0 0 calc(var(--u)*144);padding:clamp(48px,calc(var(--u)*100),100px) 16px;display:flex;flex-direction:column;align-items:center;gap:32px}
 .fh-band__k{margin:0;text-align:center}
 .fh-dn{position:relative;width:min(100%,1200px,calc((100svh - 300px) * 1.34))}
@@ -305,6 +308,7 @@ def build(L, src, out):
     s = re.sub(r'<title>.*?</title>', f'<title>{t["title"]}</title>', s, count=1, flags=re.S)
     s = s.replace('</head>', CSS + '</head>', 1)
     s = s.replace('</body>', JS + '</body>', 1)
+    s = more_projects.sbid_badge(s, '2022')
     s = more_projects.insert(s, L, 'french')
     (ROOT / out).write_text(s, encoding='utf-8')
     print(out, 'written')

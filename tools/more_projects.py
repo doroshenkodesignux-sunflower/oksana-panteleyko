@@ -78,3 +78,13 @@ def insert(s, L, current):
     s = s.replace(mark, sec + '\n' + mark, 1)
     s = s.replace('</head>', CSS + '</head>', 1)
     return s
+
+
+def sbid_badge(s, year):
+    """SBID finalist badge at the top of the project title block."""
+    mark = '<div class="alb-head">'
+    assert s.count(mark) == 1
+    alt = f'SBID International Design Awards {year} Finalist'
+    s = s.replace(mark, mark + f'<img class="alb-sbid" src="assets/sbid-finalist-{year}.png" alt="{alt}">', 1)
+    css = '<style>.alb-head .alb-sbid{display:block;width:clamp(110px,calc(100vw / 1920 * 170),170px);height:auto;margin:0 auto clamp(32px,calc(100vw / 1920 * 56),56px)}</style>'
+    return s.replace('</head>', css + '</head>', 1)
