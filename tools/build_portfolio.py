@@ -17,7 +17,8 @@ SBID = {1: '2025', 2: '2025', 6: '2022', 7: '2022'}   # SBID finalists: Alberti 
 # projects with a longer photo strip (the arrows scroll through it)
 GAL = {1: [f'assets/alberti/{k}.webp' for k in ('wide', 'hero', 'i04', 'i02', 'i08', 'i11', 'i12', 'i13')],
        2: [f'assets/soshell/{k}.webp?v=3' for k in ('wide', 'hero', 'i02', 'e05', 'e02', 'i01', 'i03', 'i05')],
-       3: [f'assets/avectoi/{k}.webp?v=2' for k in ('hero', 'r08', 'r01', 'r05', 'r04', 'r07', 'r06', 'r03')]}
+       3: [f'assets/avectoi/{k}.webp?v=2' for k in ('hero', 'r08', 'r01', 'r05', 'r04', 'r07', 'r06', 'r03')],
+       6: [f'assets/frenchhouse/{k}.webp' for k in ('hero', 'f516', 'f501', 'f514', 'f504', 'f515', 'f505', 'f508')]}
 
 PROJECTS = [
     # (EN name, UA name, EN place, UA place, tags)
@@ -231,7 +232,7 @@ def project(n, p, L):
       <p class="pfp__desc">{t["desc"]}</p>
       <div class="pfp__bar"><div class="pfp__tags">{tags}</div><div class="pfp__arr"><button type="button" aria-label="{t["prev"]}">{ARROW.format(a="13 8H3M7 4L3 8l4 4")}</button><button type="button" aria-label="{t["next"]}">{ARROW.format(a="3 8h10M9 4l4 4-4 4")}</button></div></div>
       <div class="pfp__gal">{badge}<div class="pfp__track">{imgs}</div></div>
-      <a class="lnk" href="{({1:"alberti",2:"soshell",3:"avectoi"}.get(n) and {1:"alberti",2:"soshell",3:"avectoi"}[n]+(".html" if L=="en" else "-ua.html")) or "#"}">{t["explore"]} <i></i></a>
+      <a class="lnk" href="{({1:"alberti",2:"soshell",3:"avectoi",6:"frenchhouse"}.get(n) and {1:"alberti",2:"soshell",3:"avectoi",6:"frenchhouse"}[n]+(".html" if L=="en" else "-ua.html")) or "#"}">{t["explore"]} <i></i></a>
     </div>
   </article>'''
 

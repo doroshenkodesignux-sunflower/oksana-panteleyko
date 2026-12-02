@@ -29,10 +29,10 @@ PROJ = [
      'Nice, France', 'Ніцца, Франція',
      'Interior design of a seaside residence.',
      'Дизайн інтер’єру резиденції біля моря.'),
-    ('french', '#p06', 'assets/pf/06a.webp', '2022', 'Residence “French House”', 'Резиденція «French House»',
+    ('french', 'frenchhouse', 'assets/frenchhouse/hero.webp', '2022', 'Residence “French House”', 'Резиденція «French House»',
      'Nice, France', 'Ніцца, Франція',
-     'Interior design of a private residence. SBID&nbsp;Awards&nbsp;2022&nbsp;Finalist.',
-     'Дизайн інтер’єру приватної резиденції. Фіналіст SBID&nbsp;Awards&nbsp;2022.'),
+     'A family residence with a double-height living hall, arched French windows and a fireplace lounge. SBID&nbsp;Awards&nbsp;2022&nbsp;Finalist.',
+     'Резиденція для родини з вітальнею у два поверхи, арочними французькими вікнами й камінною зоною. Фіналіст SBID&nbsp;Awards&nbsp;2022.'),
 ]
 
 TXT = {'en': dict(explore='Explore project', pf='portfolio.html', fin='SBID International Design Awards {y} Finalist'),
