@@ -239,7 +239,7 @@ def build(L, src, out):
 
     top = f'''{hdr}
 <section class="alb" id="top">
-  <div class="alb-hero"><p class="alb-hero__big" aria-hidden="true">{t["big"]}</p><video class="alb-hero__img" src="assets/soshell/hero.mp4?v=1" muted playsinline preload="auto" aria-label="{t["t1"]}"></video></div>
+  <div class="alb-hero"><p class="alb-hero__big" aria-hidden="true">{t["big"]}</p><video class="alb-hero__img" src="assets/soshell/hero.mp4?v=2" muted playsinline preload="auto" aria-label="{t["t1"]}"></video></div>
   <div class="alb-head">
     <h1>{t["t1"]}<br>{t["t2"]}</h1>
     <span class="alb-head__script" role="img" aria-label="Interior Design"></span>
