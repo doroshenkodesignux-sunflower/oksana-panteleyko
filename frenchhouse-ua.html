@@ -3404,7 +3404,12 @@ body.cv-open{overflow:hidden}
   if(reduce)return;
   })();
 </script>
-<style>.alb-hero__img,.alb-in .alb-hero__img{scale:1!important;transition:opacity .7s cubic-bezier(.25,.1,.25,1) .7s!important}</style><script>
+<style>/* title block: quick, subtle staggered rise */
+.alb-head .alb-sbid,.alb-head h1,.alb-head .alb-head__script,.alb-head .alb-head__desc,.alb-head .alb-head__place{opacity:0;translate:0 14px;transition:opacity .6s cubic-bezier(.22,.61,.36,1),translate .7s cubic-bezier(.22,.61,.36,1)}
+.alb-head.in .alb-sbid,.alb-head.in h1,.alb-head.in .alb-head__script,.alb-head.in .alb-head__desc,.alb-head.in .alb-head__place{opacity:1;translate:0 0}
+.alb-head.in h1{transition-delay:.08s}.alb-head.in .alb-head__script{transition-delay:.18s}.alb-head.in .alb-head__desc{transition-delay:.26s}.alb-head.in .alb-head__place{transition-delay:.32s}
+@media(prefers-reduced-motion:reduce){.alb-head *{translate:none!important;transition:none!important;opacity:1!important}}
+</style><style>.alb-hero__img,.alb-in .alb-hero__img{scale:1!important;transition:opacity .7s cubic-bezier(.25,.1,.25,1) .7s!important}</style><script>
 /* hero video: plays from the moment it starts fading in; its first 0.7s is a still frame,
    so the motion begins exactly when the video is fully visible. Loops skip that still part. */
 (()=>{const v=document.querySelector('.alb-hero__img');if(!v)return;let go=false;
