@@ -71,7 +71,7 @@ CSS = '''
 
 .alb-rel{display:flex;justify-content:center;margin:48px 0 0}.alb-rel .lnk{width:auto!important;min-width:min(100%,360px);gap:32px}
 
-.alb-sign{display:flex;align-items:center}.alb-sign img{width:min(100%,360px);height:auto}
+.alb-sign{display:flex;align-items:center}.alb-sign img{width:min(100%,320px);height:auto;aspect-ratio:auto}
 
 /* ===== Alberti project page — 1920 Figma frame, scaled by --u on desktop ===== */
 .alb{--u:calc(100vw / 1920);background:#fff;color:var(--ink);position:relative;z-index:2}
@@ -226,7 +226,7 @@ def build(L, src, out):
   <div class="alb-info">
     <div><p class="alb-k">{t["role_k"]}</p><p class="alb-v">{t["role"]}</p></div>
     <div><p class="alb-k">{t["task_k"]}</p><p class="alb-v">{t["task"]}</p></div>
-    <div class="alb-sign"><img src="assets/about-signature.png" alt="Oksana Panteleyko"></div>
+    <div class="alb-sign"><img src="assets/logo-brown.svg" alt="Oksana Panteleyko"></div>
     <div><p class="alb-k">{t["res_k"]}</p><p class="alb-v">{t["res"]}</p></div>
   </div>
 </section>
