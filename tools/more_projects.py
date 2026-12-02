@@ -13,6 +13,10 @@ PROJ = [
      'Nice, France', 'Ніцца, Франція',
      'Interior concept, space planning, FF&amp;E, renovation supervision and full branding. SBID&nbsp;Awards&nbsp;2025&nbsp;Finalist.',
      'Концепція інтер’єру, планування, комплектація, супровід реновації й повний брендинг. Фіналіст SBID&nbsp;Awards&nbsp;2025.'),
+    ('french', 'frenchhouse', 'assets/frenchhouse/f506.webp?v=2', '2022', 'Private Residence “French House”', 'Приватна резиденція «French House»',
+     'Nice, France', 'Ніцца, Франція',
+     'A family residence with a double-height living hall, arched French windows and a fireplace lounge. SBID&nbsp;Awards&nbsp;2022&nbsp;Finalist.',
+     'Резиденція для родини з вітальнею у два поверхи, арочними французькими вікнами й камінною зоною. Фіналіст SBID&nbsp;Awards&nbsp;2022.'),
     ('soshell', 'soshell', 'assets/soshell/hero.webp?v=3', '2025', 'Beauty Salon “So. Shell”', 'Б’юті-салон «So. Shell»',
      'London, United Kingdom', 'Лондон, Велика Британія',
      'A luxury, fashion-led nail &amp; brow salon in Carnaby, London. SBID&nbsp;Awards&nbsp;2025&nbsp;Finalist.',
@@ -29,10 +33,6 @@ PROJ = [
      'Nice, France', 'Ніцца, Франція',
      'Interior design of a seaside residence.',
      'Дизайн інтер’єру резиденції біля моря.'),
-    ('french', 'frenchhouse', 'assets/frenchhouse/hero.webp', '2022', 'Private Residence “French House”', 'Приватна резиденція «French House»',
-     'Nice, France', 'Ніцца, Франція',
-     'A family residence with a double-height living hall, arched French windows and a fireplace lounge. SBID&nbsp;Awards&nbsp;2022&nbsp;Finalist.',
-     'Резиденція для родини з вітальнею у два поверхи, арочними французькими вікнами й камінною зоною. Фіналіст SBID&nbsp;Awards&nbsp;2022.'),
 ]
 
 TXT = {'en': dict(explore='Explore project', pf='portfolio.html', fin='SBID International Design Awards {y} Finalist'),
