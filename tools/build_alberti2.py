@@ -11,7 +11,9 @@ positions below are the frame's own pixel coordinates, scaled with --u on deskto
 and stacked on phones. The page reuses the main page's request blocks,
 testimonials, contacts and footer.
 """
-import re, pathlib
+import re, pathlib, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import more_projects
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -390,6 +392,7 @@ def build(L, src, out):
     s = re.sub(r'<title>.*?</title>', f'<title>{t["title"]}</title>', s, count=1, flags=re.S)
     s = s.replace('</head>', CSS + '</head>', 1)
     s = s.replace('</body>', JS + PNAV + '</body>', 1)
+    s = more_projects.insert(s, L, 'alberti')
     (ROOT / out).write_text(s, encoding='utf-8')
     print(out, 'written')
 
