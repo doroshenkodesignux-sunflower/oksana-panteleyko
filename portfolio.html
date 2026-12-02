@@ -3438,7 +3438,9 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add(
 document.querySelectorAll('.pfp').forEach(p=>{const t=p.querySelector('.pfp__track'),[pv,nx]=p.querySelectorAll('.pfp__arr button');let i=0;
   const go=k=>{const im=[...t.children],max=Math.max(0,im.length-1);i=Math.max(0,Math.min(max,k));
     const off=i?im[i].offsetLeft-0:0;const lim=Math.max(0,t.scrollWidth-t.parentElement.clientWidth);t.style.transform=`translateX(${-Math.min(off,lim)}px)`;pv.disabled=i===0;nx.disabled=Math.min(off,lim)>=lim&&i>0||lim===0};
-  pv.addEventListener('click',()=>go(i-1));nx.addEventListener('click',()=>go(i+1));addEventListener('resize',()=>go(i));go(0)});
+  pv.addEventListener('click',()=>go(i-1));nx.addEventListener('click',()=>go(i+1));addEventListener('resize',()=>go(i));
+  /* lazy photos have no width until loaded: load them all and re-measure, so the arrows reach the last one */
+  t.querySelectorAll('img').forEach(im=>{im.loading='eager';if(!im.complete)im.addEventListener('load',()=>go(i))});go(0)});
 </script>
 </body>
 </html>
