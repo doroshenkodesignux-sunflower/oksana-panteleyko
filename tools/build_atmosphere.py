@@ -17,8 +17,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 T = {
     'en': dict(
-        title='Atmosphere — Restaurant &amp; Café Brand Identity — Oksana Panteleyko',
-        big='Atmosphere', t1='Lounge Café', t2='“Atmosphere”',
+        title='Restaurant “Atmosphere” — Brand Identity — Oksana Panteleyko',
+        big='Atmosphere', t1='Restaurant', t2='“Atmosphere”',
         desc='Atmosphere is a hospitality brand uniting a restaurant, café and hotel within a single historic building in Nice. The identity is built around the idea of time and mood — from light breakfasts to intimate evening dining.',
         place='Nice, France',
         role_k='Scope', role='Brand identity<br>Print &amp; packaging',
@@ -36,8 +36,8 @@ T = {
         me='atmosphere.html', other='atmosphere-ua.html', home='index.html',
     ),
     'ua': dict(
-        title='Atmosphere — айдентика ресторану й кафе — Оксана Пантелейко',
-        big='Atmosphere', t1='Lounge Café', t2='«Atmosphere»',
+        title='Ресторан «Atmosphere» — айдентика — Оксана Пантелейко',
+        big='Atmosphere', t1='Ресторан', t2='«Atmosphere»',
         desc='Atmosphere — бренд гостинності, що об’єднує ресторан, кафе й готель в одній історичній будівлі в Ніцці. Айдентика побудована навколо ідеї часу й настрою — від легких сніданків до камерної вечері.',
         place='Ніцца, Франція',
         role_k='Обсяг робіт', role='Айдентика бренду<br>Поліграфія й пакування',

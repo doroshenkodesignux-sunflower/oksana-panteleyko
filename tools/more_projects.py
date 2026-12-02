@@ -99,7 +99,7 @@ def sbid_badge(s, year):
     return s.replace('</head>', css + '</head>', 1)
 
 
-# ---- one building, three projects: Aparthotel Alberti, Café Avec Toi, Lounge Café Atmosphere ----
+# ---- one building, three projects: Aparthotel Alberti, Café Avec Toi, Restaurant Atmosphere ----
 FAMILY = [
     # key, page, image, SBID year, EN type, UA type, EN name, UA name, EN text, UA text
     ('alberti', 'alberti', 'assets/proj-alberti.jpg', '2025', 'Hotel', 'Готель',
@@ -110,10 +110,10 @@ FAMILY = [
      'Café “Avec Toi”', 'Кафе «Avec Toi»',
      'A bakery &amp; brunch café on the ground floor: natural materials, soft light and a calm atmosphere.',
      'Пекарня й бранч-кафе на першому поверсі: натуральні матеріали, м’яке світло й спокійна атмосфера.'),
-    ('atmosphere', 'atmosphere', 'assets/atmosphere/a08.webp', '', 'Lounge café', 'Лаунж-кафе',
-     'Lounge Café “Atmosphere”', 'Lounge Café «Atmosphere»',
-     'The brand identity of the lounge café: architectural illustration, refined typography and botanical elements.',
-     'Айдентика лаунж-кафе: архітектурна ілюстрація, вишукана типографіка й ботанічні елементи.'),
+    ('atmosphere', 'atmosphere', 'assets/atmosphere/a08.webp', '', 'Restaurant', 'Ресторан',
+     'Restaurant “Atmosphere”', 'Ресторан «Atmosphere»',
+     'The brand identity of the restaurant: architectural illustration, refined typography and botanical elements.',
+     'Айдентика ресторану: архітектурна ілюстрація, вишукана типографіка й ботанічні елементи.'),
 ]
 
 FAM_CSS = '''<style id="fam-css">
