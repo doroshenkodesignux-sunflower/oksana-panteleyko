@@ -62,7 +62,7 @@ def cards(L, current):
         <div class="pcard__meta"><span class="ln" style="--d:.6s"><span class="pcard__loc"><img src="assets/icon-pin.svg" alt="">{place}</span></span><span class="ln" style="--d:.72s"><p class="pcard__desc">{desc}</p></span></div>
       </article>
 ''')
-    return ''.join(out)
+    return ''.join(out[:5])   # always five cards, also on pages whose project is not in the list
 
 
 def insert(s, L, current):

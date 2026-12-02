@@ -18,6 +18,7 @@ SBID = {1: '2025', 2: '2025', 6: '2022', 7: '2022'}   # SBID finalists: Alberti 
 GAL = {1: [f'assets/alberti/{k}.webp' for k in ('wide', 'hero', 'i04', 'i02', 'i08', 'i11', 'i12', 'i13')],
        2: [f'assets/soshell/{k}.webp?v=3' for k in ('wide', 'hero', 'i02', 'e05', 'e02', 'i01', 'i03', 'i05')],
        3: [f'assets/avectoi/{k}.webp?v=2' for k in ('hero', 'r08', 'r01', 'r05', 'r04', 'r07', 'r06', 'r03')],
+       12: [f'assets/atmosphere/{k}' for k in ('a01.webp', 'a03.webp', 'a05.webp', 'a08.webp', 'a10.webp', 'a13.webp', 'a14.webp', 'a16.webp', 'a20.webp')],
        6: [f'assets/frenchhouse/{k}.webp?v=3' for k in ('f506', 'f501', 'f516', 'f505', 'pf1', 'pf2', 'pf3', 'pf5', 'pf4')]}
 
 PROJECTS = [
@@ -33,7 +34,7 @@ PROJECTS = [
     ('House for a large family', 'Будинок для великої родини', 'Riviera Village, Kyiv, Ukraine', 'Riviera Village, Київ, Україна', ['id']),
     ('Villa Botanica', 'Villa Botanica', 'Riviera Village, Kyiv, Ukraine', 'Riviera Village, Київ, Україна', ['br']),
     ('Framingham Dermatology', 'Framingham Dermatology', 'United States', 'США', ['br']),
-    ('Atmosphere', 'Atmosphere', 'United States', 'США', ['br']),
+    ('Atmosphere', 'Atmosphere', 'Nice, France', 'Ніцца, Франція', ['br']),
 ]
 
 T = {
@@ -241,8 +242,8 @@ DESC = {
          'Брендинг Villa Botanica в Riviera Village, Київ: айдентика, натхненна природою й спокоєм приватного саду.'),
     11: ('Branding for a dermatology clinic in the United States: a clean, trustworthy identity that feels calm and caring.',
          'Брендинг дерматологічної клініки у США: чиста айдентика, що викликає довіру й відчуття турботи.'),
-    12: ('Branding for Atmosphere in the United States: a light, modern visual identity built around mood and feeling.',
-         'Брендинг Atmosphere у США: легка сучасна айдентика, побудована навколо настрою й відчуттів.'),
+    12: ('A hospitality brand uniting a restaurant, café and hotel in one historic building in Nice: architectural illustration, refined typography and botanical elements across print and packaging.',
+         'Бренд гостинності, що об’єднує ресторан, кафе й готель в одній історичній будівлі в Ніцці: архітектурна ілюстрація, вишукана типографіка й ботанічні елементи в поліграфії та пакуванні.'),
 }
 
 # display order by project id (ids keep anchors #pNN and asset names stable)
@@ -266,7 +267,7 @@ def project(n, p, L, pos):
       <p class="pfp__desc">{DESC[n][0 if L == "en" else 1]}</p>
       <div class="pfp__bar"><div class="pfp__tags">{tags}</div><div class="pfp__arr"><button type="button" aria-label="{t["prev"]}">{ARROW.format(a="13 8H3M7 4L3 8l4 4")}</button><button type="button" aria-label="{t["next"]}">{ARROW.format(a="3 8h10M9 4l4 4-4 4")}</button></div></div>
       <div class="pfp__gal">{badge}<div class="pfp__track">{imgs}</div></div>
-      <a class="lnk" href="{({1:"alberti",2:"soshell",3:"avectoi",6:"frenchhouse"}.get(n) and {1:"alberti",2:"soshell",3:"avectoi",6:"frenchhouse"}[n]+(".html" if L=="en" else "-ua.html")) or "#"}">{t["explore"]} <i></i></a>
+      <a class="lnk" href="{({1:"alberti",2:"soshell",3:"avectoi",6:"frenchhouse",12:"atmosphere"}.get(n) and {1:"alberti",2:"soshell",3:"avectoi",6:"frenchhouse",12:"atmosphere"}[n]+(".html" if L=="en" else "-ua.html")) or "#"}">{t["explore"]} <i></i></a>
     </div>
   </article>'''
 
