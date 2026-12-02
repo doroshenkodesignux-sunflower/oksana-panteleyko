@@ -260,7 +260,7 @@ def build(L, src, out):
 
     top = f'''{hdr}
 <section class="alb" id="top">
-  <div class="alb-hero"><p class="alb-hero__big" aria-hidden="true">{t["big"]}</p><video class="alb-hero__img" src="assets/atmosphere/hero.mp4?v=7" muted playsinline preload="auto" aria-label="{t["t2"]}"></video></div>
+  <div class="alb-hero"><p class="alb-hero__big" aria-hidden="true">{t["big"]}</p><video class="alb-hero__img" src="assets/atmosphere/hero.mp4?v=8" muted playsinline preload="auto" aria-label="{t["t2"]}"></video></div>
   <div class="alb-head">
     <h1><span class="alb-h1-sm">{t["t1"]}</span><br>{t["t2"]}</h1>
     <span class="alb-head__script alb-head__script--br" role="img" aria-label="Branding"></span>
