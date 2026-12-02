@@ -25,7 +25,7 @@ T = {
         task_k='Task', res_k='Result',
         task='Design a calm, light-filled home for everyday family life and for receiving guests, where one large open space works as living room, dining room and fireplace lounge.',
         res='A bright, quiet interior in soft grey and warm brown tones: natural light from the garden, sculptural furniture, large-format art and layered evening lighting. The project was shortlisted as an SBID Awards 2022 finalist.',
-        sbid='Finalist SBID Awards 2022',
+        sbid='Finalist SBID Awards 2022', year='Year',
         h_a='Living &amp; dining', h_c='Lounge, spa room &amp; bedroom', h_b='Bathroom with backlighting and washbasin', h_d='Plunge tub with backlighting', h_e='Bathhouse', day='Day', night='Night', anim='Animation · day &amp; night',
         alt='Residence French House',
         me='frenchhouse.html', other='frenchhouse-ua.html', home='index.html',
@@ -39,7 +39,7 @@ T = {
         task_k='Завдання', res_k='Результат',
         task='Створити спокійний, наповнений світлом дім для щоденного життя родини й прийому гостей, де один великий відкритий простір працює як вітальня, їдальня й камінна зона.',
         res='Світлий, тихий інтер’єр у м’яких сірих і теплих коричневих тонах: природне світло із саду, скульптурні меблі, великоформатне мистецтво й багатошарове вечірнє освітлення. Проєкт — фіналіст SBID Awards 2022.',
-        sbid='Фіналіст SBID Awards 2022',
+        sbid='Фіналіст SBID Awards 2022', year='Рік',
         h_a='Вітальня та їдальня', h_c='Лаунж, спа-кімната й спальня', h_b='Санвузол з підсвіткою та умивальником', h_d='Купіль з підсвіткою', h_e='Лазня', day='День', night='Ніч', anim='Анімація · день і ніч',
         alt='Резиденція French House',
         me='frenchhouse-ua.html', other='frenchhouse.html', home='ua.html',
@@ -291,7 +291,7 @@ def build(L, src, out):
   <div class="alb-info">
     <div><p class="alb-k">{t["role_k"]}</p><p class="alb-v">{t["role"]}</p></div>
     <div><p class="alb-k">{t["task_k"]}</p><p class="alb-v">{t["task"]}</p></div>
-    <div><div class="alb-stats"><div><b><span data-n="2022" data-from="2000">2022</span></b><span>{t["sbid"]}</span></div></div></div>
+    <div><div class="alb-stats"><div><b><span data-n="2022" data-from="2000">2022</span></b><span>{t["year"]}</span></div><div><b>SBID</b><span>{t["sbid"]}</span></div></div></div>
     <div><p class="alb-k">{t["res_k"]}</p><p class="alb-v">{t["res"]}</p></div>
   </div>
 </section>
