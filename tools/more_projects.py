@@ -158,12 +158,11 @@ def family(s, L, current):
     cards = ''
     for n, (key, page, img, sbid, ten, tua, nen, nua, den, dua) in enumerate(FAMILY, 1):
         name, typ, desc = (nen, ten, den) if en else (nua, tua, dua)
-        name = name.replace(' “', '<br>“').replace(' «', '<br>«')
         href = page + ('.html' if en else '-ua.html')
         badge = f'<img class="fam__badge" src="assets/sbid-finalist-{sbid}.png" alt="{t["fin"].format(y=sbid)}" loading="lazy">' if sbid else ''
         if key == current:
             cards += (f'<div class="fam__c fam__c--here"><div class="fam__img"><img src="{img}" alt="" loading="lazy">{badge}</div>'
-                      f'<p class="fam__t"><span>{n:02d} · {typ}</span><span class="fam__here">{here}</span></p><h3>{name}</h3><p class="fam__d">{desc}</p><p class="fam__seen">{seen}</p></div>')
+                      f'<p class="fam__t"><span>{n:02d} · {typ}</span></p><h3>{name}</h3><p class="fam__d">{desc}</p><p class="fam__seen">{seen}</p></div>')
         else:
             cards += (f'<div class="fam__c"><a class="fam__img" href="{href}" tabindex="-1" aria-hidden="true"><img src="{img}" alt="" loading="lazy">{badge}</a>'
                       f'<p class="fam__t"><span>{n:02d} · {typ}</span></p><h3>{name}</h3><p class="fam__d">{desc}</p>'
