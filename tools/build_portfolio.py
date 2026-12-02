@@ -215,7 +215,11 @@ document.querySelectorAll('.pfp').forEach(p=>{const t=p.querySelector('.pfp__tra
 ARROW = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M{a}"/></svg>'
 
 
-def project(n, p, L):
+# display order by project id (ids keep anchors #pNN and asset names stable)
+ORDER = [1, 6, 2, 3, 4, 5] + list(range(7, 13))
+
+
+def project(n, p, L, pos):
     t = T[L]
     name = p[0] if L == 'en' else p[1]
     place = p[2] if L == 'en' else p[3]
@@ -226,7 +230,7 @@ def project(n, p, L):
     badge = f'<img class="pfp__badge" src="assets/sbid-finalist-{SBID[n]}.png" alt="SBID International Design Awards {SBID[n]} Finalist">' if n in SBID else ''
     return f'''
   <article class="pfp" id="p{n:02d}">
-    <div class="pfp__n">{n:02d}</div>
+    <div class="pfp__n">{pos:02d}</div>
     <div class="pfp__body">
       <div class="pfp__top"><h2>{name}</h2><span class="pfp__loc"><img src="assets/icon-pin.svg" alt="">{place}</span></div>
       <p class="pfp__desc">{t["desc"]}</p>
@@ -246,8 +250,8 @@ def build(L, src, out):
     end = s.index('<section class="cta cta2" id="request">')
     # keep a comment marker so the CSS/JS stay in place
     lockup = re.search(r'<div class="prj__title prj__title--sel">.*?</span></div>', s, re.S).group(0)
-    orbit = ''.join(f'<a href="#p{i+1:02d}" tabindex="-1"><img src="assets/pf/o{i+1:02d}.webp?v=3" alt=""><span>{html.escape(p[0] if L=="en" else p[1])}</span></a>' for i, p in enumerate(PROJECTS))
-    marq = ''.join(f'<span>{html.escape(p[0] if L=="en" else p[1])} <i>{html.escape(p[2] if L=="en" else p[3])}</i><b>·</b></span>' for p in PROJECTS)
+    orbit = ''.join(f'<a href="#p{i+1:02d}" tabindex="-1"><img src="assets/pf/o{i+1:02d}.webp?v=3" alt=""><span>{html.escape(p[0] if L=="en" else p[1])}</span></a>' for i, p in ((k - 1, PROJECTS[k - 1]) for k in ORDER))
+    marq = ''.join(f'<span>{html.escape(p[0] if L=="en" else p[1])} <i>{html.escape(p[2] if L=="en" else p[3])}</i><b>·</b></span>' for p in (PROJECTS[k - 1] for k in ORDER))
     body = f'''{hdr}
 <section class="pfx" id="top">
   <div class="pfi" id="portfolio">
@@ -256,7 +260,7 @@ def build(L, src, out):
     <div class="pfo" aria-hidden="true">{orbit}</div>
     <div class="pfm" aria-hidden="true"><div class="pfm__t">{marq}{marq}</div></div>
   </div>
-  <div class="pfl">{''.join(project(i + 1, p, L) for i, p in enumerate(PROJECTS))}
+  <div class="pfl">{''.join(project(k, PROJECTS[k - 1], L, pos + 1) for pos, k in enumerate(ORDER))}
   </div>
 </section>
 
