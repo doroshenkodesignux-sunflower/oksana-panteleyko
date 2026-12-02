@@ -26,7 +26,7 @@ T = {
         task='Design a calm, light-filled home for everyday family life and for receiving guests, where one large open space works as living room, dining room and fireplace lounge.',
         res='A bright, quiet interior in soft grey and warm brown tones: natural light from the garden, sculptural furniture, large-format art and layered evening lighting. The project was shortlisted as an SBID Awards 2022 finalist.',
         sbid='Finalist SBID Awards 2022',
-        h_a='Living &amp; dining', h_c='Lounge, spa room &amp; bedroom', h_b='Bathroom with backlighting and washbasin', h_d='Plunge tub with backlighting', h_e='Bathhouse', day='Day', night='Night',
+        h_a='Living &amp; dining', h_c='Lounge, spa room &amp; bedroom', h_b='Bathroom with backlighting and washbasin', h_d='Plunge tub with backlighting', h_e='Bathhouse', day='Day', night='Night', anim='Animation · day &amp; night',
         alt='Residence French House',
         me='frenchhouse.html', other='frenchhouse-ua.html', home='index.html',
     ),
@@ -40,7 +40,7 @@ T = {
         task='Створити спокійний, наповнений світлом дім для щоденного життя родини й прийому гостей, де один великий відкритий простір працює як вітальня, їдальня й камінна зона.',
         res='Світлий, тихий інтер’єр у м’яких сірих і теплих коричневих тонах: природне світло із саду, скульптурні меблі, великоформатне мистецтво й багатошарове вечірнє освітлення. Проєкт — фіналіст SBID Awards 2022.',
         sbid='Фіналіст SBID Awards 2022',
-        h_a='Вітальня та їдальня', h_c='Лаунж, спа-кімната й спальня', h_b='Санвузол з підсвіткою та умивальником', h_d='Купіль з підсвіткою', h_e='Лазня', day='День', night='Ніч',
+        h_a='Вітальня та їдальня', h_c='Лаунж, спа-кімната й спальня', h_b='Санвузол з підсвіткою та умивальником', h_d='Купіль з підсвіткою', h_e='Лазня', day='День', night='Ніч', anim='Анімація · день і ніч',
         alt='Резиденція French House',
         me='frenchhouse-ua.html', other='frenchhouse.html', home='ua.html',
     ),
@@ -62,10 +62,9 @@ C_ = [
 ]
 C_END = 4096
 B_ = [
-    ('dn', 48, 0, 1824, 1362),
-    ('f510', 48, 1506, 904, 1200), ('f526', 968, 1506, 904, 1200),
+    ('f510', 48, 0, 904, 1200), ('f526', 968, 0, 904, 1200),
 ]
-B_END = 2706
+B_END = 1200
 D_ = [('f528', 48, 0, 600, 800), ('f529', 656, 0, 600, 800), ('f527', 1264, 0, 608, 800)]
 D_END = 800
 E_ = [
@@ -93,14 +92,16 @@ CSS = '''
 <style>/* the header sits outside the page blocks so nothing scrolls over it; it keeps the hero's scale unit */
 .header{--u:min(calc(100vw / 1920),calc(100vh / 1080));z-index:60!important}</style>
 <style id="alb-css">
-.fh-dn .alb-fig__img{position:relative}.fh-dn .alb-fig__img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fh-band{background:#EEF2F5;margin:0 0 calc(var(--u)*144);padding:clamp(48px,calc(var(--u)*100),100px) 16px;display:flex;flex-direction:column;align-items:center;gap:32px}
+.fh-band__k{margin:0;text-align:center}
+.fh-dn{position:relative;width:min(100%,1200px,calc((100svh - 300px) * 1.34))}
+.fh-dn__img{position:relative;aspect-ratio:1.34;overflow:hidden}.fh-dn__img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .fh-dn .fh-dn__n{animation:fhdn 8s ease-in-out infinite}
 @keyframes fhdn{0%,38%{opacity:0}50%,88%{opacity:1}100%{opacity:0}}
-.alb-fig.fh-dn figcaption.fh-dn__cap{display:flex!important}.alb-fig.fh-dn figcaption.fh-dn__cap{opacity:1!important;translate:none!important}
-.fh-dn__cap{position:absolute;left:24px;bottom:24px;display:flex;gap:12px;font:600 16px/1 var(--sans);text-transform:uppercase;letter-spacing:.06em;color:#fff;background:rgba(34,22,19,.55);padding:12px 16px;z-index:2}
-.fh-dn__d,.fh-dn__nl{transition:opacity .4s}.fh-dn__nl{opacity:.45;animation:fhcap 8s steps(1) infinite}.fh-dn__d{opacity:1;animation:fhcap2 8s steps(1) infinite}
+.fh-dn__cap{position:absolute;left:24px;bottom:24px;margin:0;display:flex;gap:12px;font:600 16px/1 var(--sans);text-transform:uppercase;letter-spacing:.06em;color:#fff;background:rgba(34,22,19,.55);padding:12px 16px}
+.fh-dn__nl{opacity:.45;animation:fhcap 8s steps(1) infinite}.fh-dn__d{opacity:1;animation:fhcap2 8s steps(1) infinite}
 @keyframes fhcap{0%{opacity:.45}44%{opacity:1}94%{opacity:.45}}@keyframes fhcap2{0%{opacity:1}44%{opacity:.45}94%{opacity:1}}
-@media(max-width:900px){.alb-gal .fh-dn{position:relative!important}.fh-dn .alb-fig__img{aspect-ratio:1.34}.fh-dn__cap{left:12px;bottom:12px;padding:10px 12px}}
+@media(max-width:900px){.fh-band{margin-bottom:40px;gap:20px}.fh-dn__cap{left:12px;bottom:12px;padding:10px 12px}}
 @media(prefers-reduced-motion:reduce){.fh-dn .fh-dn__n,.fh-dn__d,.fh-dn__nl{animation:none}}
 
 .alb-at{max-width:900px;margin:calc(var(--u)*160) auto 0;padding:0 16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:40px}.alb-at p{margin:0;font:400 clamp(18px,1.25vw,24px)/1.5 var(--sans);color:var(--ink);text-wrap:balance}.alb-at{max-width:none!important;padding:0 calc(var(--u)*48)!important}.alb-at p{max-width:900px}.alb-at__ph{display:flex;gap:20px;width:100%}.alb-at__ph img{min-width:0;width:100%;height:auto;aspect-ratio:auto;display:block}.alb-at .lnk{width:auto!important;min-width:min(100%,360px);gap:32px}@media(max-width:900px){.alb-at{margin-top:72px;gap:28px;padding:0 16px!important}.alb-at__ph{gap:8px}}
@@ -272,6 +273,7 @@ def build(L, src, out):
   <h2 class="alb-h2">{t["h_c"]}</h2>
   {gallery(C_, 0, C_END, t)}
   <h2 class="alb-h2">{t["h_b"]}</h2>
+  <div class="fh-band"><p class="alb-k fh-band__k">{t["anim"]}</p><div class="fh-dn"><div class="fh-dn__img"><img src="assets/frenchhouse/f508.webp" alt="{t["alt"]}" loading="lazy"><img class="fh-dn__n" src="assets/frenchhouse/f507.webp" alt="" loading="lazy"></div><p class="fh-dn__cap"><span class="fh-dn__d">{t["day"]}</span><span class="fh-dn__nl">{t["night"]}</span></p></div></div>
   {gallery(B_, 0, B_END, t)}
   <h2 class="alb-h2">{t["h_d"]}</h2>
   {gallery(D_, 0, D_END, t)}
