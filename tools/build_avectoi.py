@@ -65,6 +65,8 @@ CSS = '''
 <style>/* the header sits outside the page blocks so nothing scrolls over it; it keeps the hero's scale unit */
 .header{--u:min(calc(100vw / 1920),calc(100vh / 1080));z-index:60!important}</style>
 <style id="alb-css">
+.alb-sign{display:flex;align-items:center}.alb-sign img{width:min(100%,360px);height:auto}
+
 /* ===== Alberti project page — 1920 Figma frame, scaled by --u on desktop ===== */
 .alb{--u:calc(100vw / 1920);background:#fff;color:var(--ink);position:relative;z-index:2}
 .alb-hero{position:relative;height:calc(var(--u) * 1080);overflow:hidden}
@@ -217,7 +219,7 @@ def build(L, src, out):
   <div class="alb-info">
     <div><p class="alb-k">{t["role_k"]}</p><p class="alb-v">{t["role"]}</p></div>
     <div><p class="alb-k">{t["task_k"]}</p><p class="alb-v">{t["task"]}</p></div>
-    <div><div class="alb-stats"><div><b><span data-n="1">1</span></b><span>{t["s1"]}</span></div><div><b><span data-n="8">8</span></b><span>{t["s2"]}</span></div></div></div>
+    <div class="alb-sign"><img src="assets/about-signature.png" alt="Oksana Panteleyko"></div>
     <div><p class="alb-k">{t["res_k"]}</p><p class="alb-v">{t["res"]}</p></div>
   </div>
 </section>
