@@ -1919,6 +1919,7 @@ a.header__loc{text-decoration:none;color:inherit}
 .awm{display:none}
 .awm__h{display:none}
 .appr .appr__media::after{display:none!important}
+button.totop.dark,button.totop.dark:not(:hover){background:transparent!important;border:1px solid #fff!important;color:#fff!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}button.totop.dark:hover{background:#fff!important;color:#221613!important}
 @media(min-width:901px){section.appr{grid-template-columns:1fr 1fr!important}section.appr .appr__media{position:relative;z-index:5}}
 section.appr .appr__photo{object-position:50% 30%!important}
 @media(min-width:901px){section.appr .arrows[data-for="appr"]{transform:translateY(-56px)}}
@@ -3135,7 +3136,7 @@ if(window.__tstOnly){const k=TESTIMONIALS.findIndex(r=>r[0].includes(window.__ts
     if([n,by.getBoundingClientRect(),copy.getBoundingClientRect()].some(x=>x.height&&hit(box,x)))b.style.bottom=Math.max(16,innerHeight-n.top+24)+'px'};
   /* over a dark block (globe, footer) the button turns black with a light outline, like the header */
   const tone=()=>{const r=b.getBoundingClientRect();const hit=document.elementsFromPoint(r.left+r.width/2,r.top+r.height/2).find(el=>el!==b&&!b.contains(el));b.classList.toggle('dark',!!(hit&&hit.closest('[data-dark]')))};
-  addEventListener('scroll',()=>requestAnimationFrame(tone),{passive:true});addEventListener('resize',tone);tone();
+  addEventListener('scroll',()=>requestAnimationFrame(tone),{passive:true});setInterval(tone,250);addEventListener('resize',tone);tone();
   addEventListener('scroll',()=>requestAnimationFrame(on),{passive:true});addEventListener('resize',on);on();
   b.addEventListener('click',()=>{window.lenis?lenis.scrollTo(0,{duration:2,easing:t=>1-Math.pow(1-t,4)}):scrollTo({top:0,behavior:'smooth'})})})();
 </script>
