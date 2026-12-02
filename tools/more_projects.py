@@ -29,7 +29,7 @@ PROJ = [
      'Monaco', 'Монако',
      'Interior design of a private apartment on the Riviera.',
      'Дизайн інтер’єру приватних апартаментів на Рив’єрі.'),
-    ('villa', '#p05', 'assets/pf/05a.webp', '', 'Seaside residence “Villa Promenade”', 'Резиденція біля моря «Villa Promenade»',
+    ('villa', '#p05', 'assets/pf/05a.webp?v=3', '', 'Seaside residence “Villa Promenade”', 'Резиденція біля моря «Villa Promenade»',
      'Nice, France', 'Ніцца, Франція',
      'Interior design of a seaside residence.',
      'Дизайн інтер’єру резиденції біля моря.'),
