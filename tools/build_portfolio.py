@@ -27,7 +27,7 @@ PROJECTS = [
     ('Cafe “Avec toi”', 'Кафе «Avec toi»', 'Nice, France', 'Ніцца, Франція', ['id', 'br']),
     ('Apartment “Azur Cap d’Ail”', 'Апартаменти «Azur Cap d’Ail»', 'Monaco', 'Монако', ['id']),
     ('Seaside residence “Villa Promenade”', 'Резиденція біля моря «Villa Promenade»', 'Nice, France', 'Ніцца, Франція', ['id']),
-    ('Residence “French House”', 'Резиденція «French House»', 'Nice, France', 'Ніцца, Франція', ['id']),
+    ('Private Residence “French House”', 'Приватна резиденція «French House»', 'Nice, France', 'Ніцца, Франція', ['id']),
     ('Beauty Salon “SPA & Beauty”', 'Б’юті-салон «SPA & Beauty»', 'Kharkiv, Ukraine', 'Харків, Україна', ['id', 'br']),
     ('Hotel-Restaurant “Kharkov Palace”', 'Готель-ресторан «Kharkov Palace»', 'Kharkiv, Ukraine', 'Харків, Україна', ['id']),
     ('House for a large family', 'Будинок для великої родини', 'Riviera Village, Kyiv, Ukraine', 'Riviera Village, Київ, Україна', ['id']),

@@ -17,8 +17,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 T = {
     'en': dict(
-        title='Residence “French House” — Oksana Panteleyko, Interior Architect',
-        big='French House', t1='Residence “French House”', t2='Private residence',
+        title='Private Residence “French House” — Oksana Panteleyko, Interior Architect',
+        big='French House', t1='Private Residence', t2='“French House”',
         desc='A private family residence: a double-height living and dining hall under white-washed timber beams, tall arched French windows onto the garden, marble floors and a fireplace at the heart of the house.',
         place='Nice, France',
         role_k='My role', role='Interior Designer<br>Art Director',
@@ -31,8 +31,8 @@ T = {
         me='frenchhouse.html', other='frenchhouse-ua.html', home='index.html',
     ),
     'ua': dict(
-        title='Резиденція «French House» — Оксана Пантелейко, архітектор інтер’єрів',
-        big='French House', t1='Резиденція «French House»', t2='Приватна резиденція',
+        title='Приватна резиденція «French House» — Оксана Пантелейко, архітектор інтер’єрів',
+        big='French House', t1='Приватна резиденція', t2='«French House»',
         desc='Приватна резиденція для родини: вітальня й їдальня заввишки у два поверхи під світлими дерев’яними балками, високі арочні французькі вікна в сад, мармурова підлога й камін у серці дому.',
         place='Ніцца, Франція',
         role_k='Моя роль', role='Дизайнер інтер’єру<br>Арт-директор',

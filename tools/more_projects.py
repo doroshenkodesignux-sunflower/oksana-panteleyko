@@ -29,7 +29,7 @@ PROJ = [
      'Nice, France', 'Ніцца, Франція',
      'Interior design of a seaside residence.',
      'Дизайн інтер’єру резиденції біля моря.'),
-    ('french', 'frenchhouse', 'assets/frenchhouse/hero.webp', '2022', 'Residence “French House”', 'Резиденція «French House»',
+    ('french', 'frenchhouse', 'assets/frenchhouse/hero.webp', '2022', 'Private Residence “French House”', 'Приватна резиденція «French House»',
      'Nice, France', 'Ніцца, Франція',
      'A family residence with a double-height living hall, arched French windows and a fireplace lounge. SBID&nbsp;Awards&nbsp;2022&nbsp;Finalist.',
      'Резиденція для родини з вітальнею у два поверхи, арочними французькими вікнами й камінною зоною. Фіналіст SBID&nbsp;Awards&nbsp;2022.'),

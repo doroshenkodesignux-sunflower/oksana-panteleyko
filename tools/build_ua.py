@@ -193,7 +193,7 @@ T = [
  ("s:'ApartHotel \"Alberti\"'", "s:'Апартготель «Alberti»'", 1),
  ("s:'Beauty Salon \"So. Shell\"'", "s:'Б’юті-салон «So. Shell»'", 1),
  ("s:'Beauty Salon \"SPA & Beauty\"'", "s:'Б’юті-салон «SPA & Beauty»'", 1),
- ("s:'Residence \"French House\"'", "s:'Резиденція «French House»'", 1),
+ ("s:'Private Residence \"French House\"'", "s:'Приватна резиденція «French House»'", 1),
  ("t:'Master of Architecture'", "t:'Магістр архітектури'", 1),
  ("s:'National University O.M. Beketov|Kharkiv, Ukraine'", "s:'ХНУМГ ім. О.М. Бекетова|Харків, Україна'", 1),
  ("t:'SBID Accredited Designer'", "t:'Акредитований дизайнер SBID'", 1),
