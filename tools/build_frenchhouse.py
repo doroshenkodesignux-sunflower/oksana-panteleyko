@@ -252,7 +252,16 @@ JS = '''
 '''
 
 
-JS2 = """<style>/* title block: quick, subtle staggered rise */
+JS2 = """<style>/* info block: each cell rises softly when it actually comes into view */
+.alb-info>div,.alb-info.in>div{opacity:0;translate:0 14px;transition:opacity .7s cubic-bezier(.22,.61,.36,1),translate .8s cubic-bezier(.22,.61,.36,1);transition-delay:0s}
+.alb-info>div.on{opacity:1;translate:0 0}
+.alb-info>div.on>*:nth-child(2){transition-delay:.08s}
+@media(prefers-reduced-motion:reduce){.alb-info>div{opacity:1!important;translate:none!important}}
+</style><script>
+(()=>{const cells=[...document.querySelectorAll('.alb-info>div')];if(!cells.length)return;
+const io=new IntersectionObserver(es=>{let k=0;es.forEach(e=>{if(!e.isIntersecting)return;const c=e.target;c.style.transitionDelay=(k++*0.1)+'s';c.classList.add('on');io.unobserve(c)})},{threshold:.35,rootMargin:'0px 0px -8% 0px'});
+cells.forEach(c=>io.observe(c))})();
+</script><style>/* title block: quick, subtle staggered rise */
 .alb-head .alb-sbid,.alb-head h1,.alb-head .alb-head__script,.alb-head .alb-head__desc,.alb-head .alb-head__place{opacity:0;translate:0 14px;transition:opacity .6s cubic-bezier(.22,.61,.36,1),translate .7s cubic-bezier(.22,.61,.36,1)}
 .alb-head.in .alb-sbid,.alb-head.in h1,.alb-head.in .alb-head__script,.alb-head.in .alb-head__desc,.alb-head.in .alb-head__place{opacity:1;translate:0 0}
 .alb-head.in h1{transition-delay:.08s}.alb-head.in .alb-head__script{transition-delay:.18s}.alb-head.in .alb-head__desc{transition-delay:.26s}.alb-head.in .alb-head__place{transition-delay:.32s}
