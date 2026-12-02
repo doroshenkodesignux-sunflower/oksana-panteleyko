@@ -73,7 +73,7 @@ CSS = '''
 .pfp__top h2{margin:0;font:600 var(--h2)/1.1 var(--serif);letter-spacing:-.01em}
 .pfp__loc{display:flex;align-items:center;gap:8px;flex:none;font:400 clamp(14px,1.05vw,20px)/1.4 var(--sans);white-space:nowrap}
 .pfp__loc img{width:clamp(18px,1.25vw,24px);height:auto}
-.pfp__desc{max-width:900px;margin:clamp(24px,2.6vw,48px) 0 0;font:400 clamp(14px,1.05vw,20px)/1.5 var(--sans);opacity:.7}
+.pfp__desc{max-width:900px;text-wrap:balance;margin:clamp(24px,2.6vw,48px) 0 0;font:400 clamp(14px,1.05vw,20px)/1.5 var(--sans);opacity:.7}
 .pfp__bar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:clamp(20px,2.1vw,40px)}
 .pfp__tags{display:flex;flex-wrap:wrap;gap:8px}
 .pfp__tags span{padding:12px 20px;border-radius:300px;background:#F6F6F6;font:500 clamp(13px,.9vw,16px)/1.2 var(--sans);white-space:nowrap}
@@ -217,6 +217,34 @@ document.querySelectorAll('.pfp').forEach(p=>{const t=p.querySelector('.pfp__tra
 ARROW = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M{a}"/></svg>'
 
 
+# per-project descriptions (EN, UA), by project id
+DESC = {
+    1: ('A boutique aparthotel in the centre of Nice: interior concept, space planning, FF&amp;E, renovation supervision and full branding. Each apartment has its own colour palette and mood. SBID&nbsp;Awards&nbsp;2025 finalist.',
+        'Бутик-апартготель у центрі Ніцци: концепція інтер’єру, планування, комплектація, супровід реновації й повний брендинг. Кожні апартаменти мають власну палітру й настрій. Фіналіст SBID&nbsp;Awards&nbsp;2025.'),
+    2: ('A luxury, fashion-led nail &amp; brow salon in Carnaby, London: soft mint tones, sheer curtains and glass that turn a compact space into a calm, airy studio. SBID&nbsp;Awards&nbsp;2025 finalist.',
+        'Розкішний fashion-салон nail &amp; brow у Carnaby, Лондон: м’які м’ятні відтінки, легкі штори й скло перетворюють компактний простір на спокійну, повітряну студію. Фіналіст SBID&nbsp;Awards&nbsp;2025.'),
+    3: ('A bakery &amp; brunch café on the ground floor of Aparthotel “Alberti”: natural materials, soft light and a calm atmosphere that invites you to slow down. Interior and branding.',
+        'Пекарня й бранч-кафе на першому поверсі апартготелю «Alberti»: натуральні матеріали, м’яке світло й спокійна атмосфера, що запрошує сповільнитися. Інтер’єр і брендинг.'),
+    4: ('Interior design of a private apartment on the Riviera: a light, quiet palette, natural textures and views of the sea at the centre of every room.',
+        'Дизайн інтер’єру приватних апартаментів на Рив’єрі: світла, спокійна палітра, природні фактури й вид на море в центрі кожної кімнати.'),
+    5: ('Interior design of a seaside residence in Nice: arched openings, clean white walls and bold art pieces give every room its own character.',
+        'Дизайн інтер’єру резиденції біля моря в Ніцці: арки, чисті білі стіни й виразне мистецтво надають кожній кімнаті власного характеру.'),
+    6: ('A family residence with a double-height living hall under timber beams, tall arched French windows onto the garden and a fireplace at the heart of the house. SBID&nbsp;Awards&nbsp;2022 finalist.',
+        'Резиденція для родини: вітальня у два поверхи під дерев’яними балками, високі арочні французькі вікна в сад і камін у серці дому. Фіналіст SBID&nbsp;Awards&nbsp;2022.'),
+    7: ('A beauty salon in Kharkiv designed as a place to rest: soft light, warm materials and a calm flow between treatment rooms. Interior and branding. SBID&nbsp;Awards&nbsp;2022 finalist.',
+        'Б’юті-салон у Харкові, створений як місце відпочинку: м’яке світло, теплі матеріали й спокійний перехід між кабінетами. Інтер’єр і брендинг. Фіналіст SBID&nbsp;Awards&nbsp;2022.'),
+    8: ('Interior design for a hotel and restaurant in Kharkiv: classic proportions, rich materials and a welcoming atmosphere for guests.',
+        'Дизайн інтер’єру готелю й ресторану в Харкові: класичні пропорції, багаті матеріали й гостинна атмосфера.'),
+    9: ('A home for a large family in Riviera Village, Kyiv: generous shared spaces for being together and quiet private rooms for everyone.',
+        'Будинок для великої родини в Riviera Village, Київ: просторі спільні зони, щоб бути разом, і тихі приватні кімнати для кожного.'),
+    10: ('Branding for Villa Botanica in Riviera Village, Kyiv: a visual identity inspired by nature and the calm of a private garden.',
+         'Брендинг Villa Botanica в Riviera Village, Київ: айдентика, натхненна природою й спокоєм приватного саду.'),
+    11: ('Branding for a dermatology clinic in the United States: a clean, trustworthy identity that feels calm and caring.',
+         'Брендинг дерматологічної клініки у США: чиста айдентика, що викликає довіру й відчуття турботи.'),
+    12: ('Branding for Atmosphere in the United States: a light, modern visual identity built around mood and feeling.',
+         'Брендинг Atmosphere у США: легка сучасна айдентика, побудована навколо настрою й відчуттів.'),
+}
+
 # display order by project id (ids keep anchors #pNN and asset names stable)
 ORDER = [1, 6, 2, 3, 4, 5] + list(range(7, 13))
 
@@ -235,7 +263,7 @@ def project(n, p, L, pos):
     <div class="pfp__n">{pos:02d}</div>
     <div class="pfp__body">
       <div class="pfp__top"><h2>{name}</h2><span class="pfp__loc"><img src="assets/icon-pin.svg" alt="">{place}</span></div>
-      <p class="pfp__desc">{t["desc"]}</p>
+      <p class="pfp__desc">{DESC[n][0 if L == "en" else 1]}</p>
       <div class="pfp__bar"><div class="pfp__tags">{tags}</div><div class="pfp__arr"><button type="button" aria-label="{t["prev"]}">{ARROW.format(a="13 8H3M7 4L3 8l4 4")}</button><button type="button" aria-label="{t["next"]}">{ARROW.format(a="3 8h10M9 4l4 4-4 4")}</button></div></div>
       <div class="pfp__gal">{badge}<div class="pfp__track">{imgs}</div></div>
       <a class="lnk" href="{({1:"alberti",2:"soshell",3:"avectoi",6:"frenchhouse"}.get(n) and {1:"alberti",2:"soshell",3:"avectoi",6:"frenchhouse"}[n]+(".html" if L=="en" else "-ua.html")) or "#"}">{t["explore"]} <i></i></a>
