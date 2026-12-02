@@ -104,6 +104,9 @@ CSS = '''
 <style>/* the header sits outside the page blocks so nothing scrolls over it; it keeps the hero's scale unit */
 .header{--u:min(calc(100vw / 1920),calc(100vh / 1080));z-index:60!important}</style>
 <style id="alb-css">
+/* section heading: space below = half the space above */
+.alb .alb-h2{padding-bottom:calc(var(--u) * 80)}@media(max-width:900px){.alb .alb-h2{padding-bottom:36px}}
+
 .alb > .alb-info:last-child{margin-bottom:0}section.alb#top{padding-bottom:clamp(64px,calc(var(--u) * 120),120px)}@media(max-width:900px){section.alb#top{padding-bottom:64px}}
 
 .alb-rel{display:flex;justify-content:center;margin:48px 0 0}.alb-rel .lnk{width:auto!important;min-width:min(100%,360px);gap:32px}
