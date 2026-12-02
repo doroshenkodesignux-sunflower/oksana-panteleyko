@@ -220,6 +220,17 @@ JS = '''
 '''
 
 
+HERO_JS = """<style>.alb-hero__img,.alb-in .alb-hero__img{scale:1!important;transition:opacity .7s cubic-bezier(.25,.1,.25,1) .7s!important}</style><script>
+/* hero video: plays from the moment it starts fading in; its first 0.7s is a still frame,
+   so the motion begins exactly when the video is fully visible. Loops skip that still part. */
+(()=>{const v=document.querySelector('.alb-hero__img');if(!v||v.tagName!=='VIDEO')return;let go=false;
+const start=()=>{if(go)return;go=true;v.play().catch(()=>{})};
+v.addEventListener('transitionstart',e=>{if(e.propertyName==='opacity')start()});
+v.addEventListener('ended',()=>{v.currentTime=.7;v.play().catch(()=>{})});
+setTimeout(start,3000)})();
+</script>"""
+
+
 def build(L, src, out):
     t = T[L]
     s = (ROOT / src).read_text(encoding='utf-8')
@@ -238,7 +249,7 @@ def build(L, src, out):
 
     top = f'''{hdr}
 <section class="alb" id="top">
-  <div class="alb-hero"><p class="alb-hero__big" aria-hidden="true">{t["big"]}</p><img class="alb-hero__img" src="assets/atmosphere/a13.webp" alt="{t["t1"]}" style="object-position:82% 50%"></div>
+  <div class="alb-hero"><p class="alb-hero__big" aria-hidden="true">{t["big"]}</p><video class="alb-hero__img" src="assets/atmosphere/hero.mp4?v=1" muted playsinline preload="auto" aria-label="{t["t2"]}"></video></div>
   <div class="alb-head">
     <h1><span class="alb-h1-sm">{t["t1"]}</span><br>{t["t2"]}</h1>
     <span class="alb-head__script alb-head__script--br" role="img" aria-label="Branding"></span>
@@ -291,14 +302,14 @@ def build(L, src, out):
 </body>""", 1)
     s = re.sub(r'<title>.*?</title>', f'<title>{t["title"]}</title>', s, count=1, flags=re.S)
     s = s.replace('</head>', CSS + '</head>', 1)
-    s = s.replace('</body>', JS + '</body>', 1)
+    s = s.replace('</body>', JS + HERO_JS + '</body>', 1)
     s = more_projects.insert(s, L, 'atmosphere')
     (ROOT / out).write_text(s, encoding='utf-8')
     print(out, 'written')
 
 
 from PIL import Image
-for _f in (ROOT / 'assets/atmosphere').iterdir():
+for _f in [f for f in (ROOT / 'assets/atmosphere').iterdir() if f.suffix in ('.webp', '.gif', '.png')]:
     SIZES[_f.name] = Image.open(_f).size
 build('en', 'index.html', 'atmosphere.html')
 build('ua', 'ua.html', 'atmosphere-ua.html')

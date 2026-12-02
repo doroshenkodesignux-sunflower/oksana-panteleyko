@@ -2283,7 +2283,7 @@ m-840 -361 c0 -5 -111 -81 -140 -96 l-25 -13 25 28 c36 40 100 85 122 85 10 0
     </div>
   </header>
 <section class="alb" id="top">
-  <div class="alb-hero"><p class="alb-hero__big" aria-hidden="true">Atmosphere</p><img class="alb-hero__img" src="assets/atmosphere/a13.webp" alt="Lounge Café" style="object-position:82% 50%"></div>
+  <div class="alb-hero"><p class="alb-hero__big" aria-hidden="true">Atmosphere</p><video class="alb-hero__img" src="assets/atmosphere/hero.mp4?v=1" muted playsinline preload="auto" aria-label="«Atmosphere»"></video></div>
   <div class="alb-head">
     <h1><span class="alb-h1-sm">Lounge Café</span><br>«Atmosphere»</h1>
     <span class="alb-head__script alb-head__script--br" role="img" aria-label="Branding"></span>
@@ -3361,5 +3361,13 @@ body.cv-open{overflow:hidden}
   if(reduce)return;
   })();
 </script>
-</body>
+<style>.alb-hero__img,.alb-in .alb-hero__img{scale:1!important;transition:opacity .7s cubic-bezier(.25,.1,.25,1) .7s!important}</style><script>
+/* hero video: plays from the moment it starts fading in; its first 0.7s is a still frame,
+   so the motion begins exactly when the video is fully visible. Loops skip that still part. */
+(()=>{const v=document.querySelector('.alb-hero__img');if(!v||v.tagName!=='VIDEO')return;let go=false;
+const start=()=>{if(go)return;go=true;v.play().catch(()=>{})};
+v.addEventListener('transitionstart',e=>{if(e.propertyName==='opacity')start()});
+v.addEventListener('ended',()=>{v.currentTime=.7;v.play().catch(()=>{})});
+setTimeout(start,3000)})();
+</script></body>
 </html>
