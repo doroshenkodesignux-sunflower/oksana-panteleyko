@@ -248,6 +248,17 @@ JS = '''
 '''
 
 
+JS2 = """<style>#contact2+section{position:relative;z-index:2;margin-top:-100vh;margin-top:-100svh;box-shadow:0 -30px 80px rgba(0,0,0,.12)}</style><script>
+(()=>{const S=document.getElementById('contact2');if(!S)return;const I=S.querySelector('#ctaImg2'),C=S.querySelector('.cta__card'),W=S.querySelector('.cta__wrap');
+const cl=v=>Math.min(1,Math.max(0,v));
+function lay(){const H=innerHeight,h=C.offsetHeight,hd=document.querySelector('.header').offsetHeight;W.style.paddingBottom=(Math.max(40,H-(hd+24)-h)+H)+'px'}
+function on(){const r=S.getBoundingClientRect(),p=cl(-r.top/Math.max(1,r.height-innerHeight));I.style.scale=(1.12-p*.1).toFixed(4);I.style.translate=`0 ${((p-.5)*-4).toFixed(2)}%`;
+const t=Math.max(0,innerHeight-S.nextElementSibling.getBoundingClientRect().top),l=.15*t*t/(t+.4*innerHeight);C.style.transform=l?`translate3d(0,${(-l).toFixed(1)}px,0)`:''}
+lay();on();addEventListener('resize',()=>{lay();on()});addEventListener('scroll',()=>requestAnimationFrame(on),{passive:true});
+S.querySelectorAll('.cta__fields input').forEach(i=>i.addEventListener('input',()=>i.parentNode.classList.toggle('filled',!!i.value)));})();
+</script>"""
+
+
 def build(L, src, out):
     t = T[L]
     s = (ROOT / src).read_text(encoding='utf-8')
@@ -257,6 +268,8 @@ def build(L, src, out):
     mid = s[start:end]
     contact = re.search(r'<section class="cta" id="contact">.*?</section>', mid, re.S).group(0)
     contact = re.sub(r'(<img src=")[^"]*(" alt="" id="ctaImg">)', r'\1assets/frenchhouse/wide.webp\2', contact)
+    contact2 = (contact.replace('id="contact"', 'id="contact2"').replace('id="ctaImg"', 'id="ctaImg2"')
+                .replace('assets/frenchhouse/wide.webp', 'assets/frenchhouse/f514.webp'))
     tst = re.search(r'<section class="tst" id="testimonials">.*?</section>', mid, re.S).group(0)
     m = re.search(r"\['([^']*So\. Shell[^']*)','([^']*)'\]", s)
     who, quote = m.group(1).replace('\\n', ' '), m.group(2)
@@ -287,6 +300,10 @@ def build(L, src, out):
   {gallery(A_, 0, A_END, t)}
   <h2 class="alb-h2">{t["h_c"]}</h2>
   {gallery(C_, 0, C_END, t)}
+  <div class="alb-sp"></div>
+</section>
+{contact2}
+<section class="alb alb--br">
   <h2 class="alb-h2">{t["h_b"]}</h2>
   <div class="fh-band"><div class="fh-dn"><div class="fh-dn__img"><img src="assets/frenchhouse/f508.webp" alt="{t["alt"]}" loading="lazy"><img class="fh-dn__n" src="assets/frenchhouse/f507.webp" alt="" loading="lazy"><div class="fh-dn__bars" aria-hidden="true"><i><b></b></i><i><b></b></i></div></div></div><p class="alb-k fh-band__k">{t["anim"]}</p></div>
   {gallery(B_, 0, B_END, t)}
@@ -319,7 +336,7 @@ def build(L, src, out):
 </body>""", 1)
     s = re.sub(r'<title>.*?</title>', f'<title>{t["title"]}</title>', s, count=1, flags=re.S)
     s = s.replace('</head>', CSS + '</head>', 1)
-    s = s.replace('</body>', JS + '</body>', 1)
+    s = s.replace('</body>', JS + JS2 + '</body>', 1)
     s = more_projects.sbid_badge(s, '2022')
     s = more_projects.insert(s, L, 'french')
     (ROOT / out).write_text(s, encoding='utf-8')
