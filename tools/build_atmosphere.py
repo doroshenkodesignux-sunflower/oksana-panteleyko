@@ -220,7 +220,18 @@ JS = '''
 '''
 
 
-HERO_JS = """<style>.alb-hero__img,.alb-in .alb-hero__img{scale:1!important;transition:opacity .7s cubic-bezier(.25,.1,.25,1) .7s!important}</style><script>
+HERO_JS = """<style>/* title block: quick, subtle staggered rise, started only when the block is really in view */
+.alb-head .alb-sbid,.alb-head h1,.alb-head .alb-head__script,.alb-head .alb-head__desc,.alb-head .alb-head__place{transition:opacity .9s cubic-bezier(.22,.61,.36,1),translate 1s cubic-bezier(.22,.61,.36,1)!important}
+.alb-head:not(.on) .alb-sbid,.alb-head:not(.on) h1,.alb-head:not(.on) .alb-head__script,.alb-head:not(.on) .alb-head__desc,.alb-head:not(.on) .alb-head__place{opacity:0!important;translate:0 26px}
+.alb-head.on .alb-sbid,.alb-head.on h1,.alb-head.on .alb-head__script,.alb-head.on .alb-head__desc,.alb-head.on .alb-head__place{opacity:1!important;translate:0 0}
+.alb-head.on h1{transition-delay:.12s!important}.alb-head.on .alb-head__script{transition-delay:.26s!important}.alb-head.on .alb-head__desc{transition-delay:.38s!important}.alb-head.on .alb-head__place{transition-delay:.48s!important}
+@media(prefers-reduced-motion:reduce){.alb-head *{translate:none!important;transition:none!important;opacity:1!important}}
+</style><script>
+(()=>{const h=document.querySelector('.alb-head');if(!h)return;
+/* fires once the block's top has risen into the upper 60% of the screen */
+const chk=()=>{if(h.getBoundingClientRect().top<innerHeight*.6){h.classList.add('on');removeEventListener('scroll',chk)}};
+const iv=setInterval(()=>{chk();if(h.classList.contains('on'))clearInterval(iv)},80);addEventListener('scroll',chk,{passive:true});chk()})();
+</script><style>.alb-hero__img,.alb-in .alb-hero__img{scale:1!important;transition:opacity .7s cubic-bezier(.25,.1,.25,1) .7s!important}</style><script>
 /* hero video: plays from the moment it starts fading in; its first 0.7s is a still frame,
    so the motion begins exactly when the video is fully visible. Loops skip that still part. */
 (()=>{const v=document.querySelector('.alb-hero__img');if(!v||v.tagName!=='VIDEO')return;let go=false;
