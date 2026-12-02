@@ -26,7 +26,7 @@ T = {
         task='Design a calm, light-filled home for everyday family life and for receiving guests, where one large open space works as living room, dining room and fireplace lounge.',
         res='A bright, quiet interior in soft grey and warm brown tones: natural light from the garden, sculptural furniture, large-format art and layered evening lighting. The project was shortlisted as an SBID Awards 2022 finalist.',
         sbid='Finalist SBID Awards 2022',
-        h_a='Living &amp; dining', h_b='Bathrooms &amp; details',
+        h_a='Living &amp; dining', h_c='Lounge, spa room &amp; bedroom', h_b='Bathroom with backlighting and washbasin', h_d='Plunge tub with backlighting', h_e='Bathhouse',
         alt='Residence French House',
         me='frenchhouse.html', other='frenchhouse-ua.html', home='index.html',
     ),
@@ -40,7 +40,7 @@ T = {
         task='Створити спокійний, наповнений світлом дім для щоденного життя родини й прийому гостей, де один великий відкритий простір працює як вітальня, їдальня й камінна зона.',
         res='Світлий, тихий інтер’єр у м’яких сірих і теплих коричневих тонах: природне світло із саду, скульптурні меблі, великоформатне мистецтво й багатошарове вечірнє освітлення. Проєкт — фіналіст SBID Awards 2022.',
         sbid='Фіналіст SBID Awards 2022',
-        h_a='Вітальня та їдальня', h_b='Ванні кімнати й деталі',
+        h_a='Вітальня та їдальня', h_c='Лаунж, спа-кімната й спальня', h_b='Санвузол з підсвіткою та умивальником', h_d='Купіль з підсвіткою', h_e='Лазня',
         alt='Резиденція French House',
         me='frenchhouse-ua.html', other='frenchhouse.html', home='ua.html',
     ),
@@ -53,11 +53,26 @@ A_ = [
     ('f505', 48, 2832, 600, 800), ('f511', 656, 2832, 600, 800), ('f509', 1264, 2832, 608, 800),
 ]
 A_END = 3632
+C_ = [
+    ('f521', 48, 0, 600, 800), ('f522', 656, 0, 1216, 800),
+    ('f524', 48, 944, 1216, 800), ('f523', 1272, 944, 600, 800),
+    ('f525', 48, 1888, 904, 640), ('f537', 968, 1888, 904, 640),
+    ('f534', 48, 2672, 904, 640), ('f535', 968, 2672, 904, 640),
+    ('f538', 48, 3456, 904, 640), ('f536', 968, 3456, 904, 640),
+]
+C_END = 4096
 B_ = [
     ('f510', 48, 0, 600, 800), ('f508', 656, 0, 1216, 800),
-    ('f507', 48, 944, 1824, 1362),
+    ('f507', 48, 944, 1216, 800), ('f526', 1272, 944, 600, 800),
 ]
-B_END = 2306
+B_END = 1744
+D_ = [('f528', 48, 0, 600, 800), ('f529', 656, 0, 600, 800), ('f527', 1264, 0, 608, 800)]
+D_END = 800
+E_ = [
+    ('f512', 48, 0, 600, 800), ('f530', 656, 0, 1216, 800),
+    ('f513', 48, 944, 444, 444), ('f531', 508, 944, 444, 444), ('f532', 968, 944, 444, 444), ('f533', 1428, 944, 444, 444),
+]
+E_END = 1388
 
 
 def gallery(items, top, end, t, extra=''):
@@ -238,8 +253,14 @@ def build(L, src, out):
 <section class="alb alb--br">
   <h2 class="alb-h2">{t["h_a"]}</h2>
   {gallery(A_, 0, A_END, t)}
+  <h2 class="alb-h2">{t["h_c"]}</h2>
+  {gallery(C_, 0, C_END, t)}
   <h2 class="alb-h2">{t["h_b"]}</h2>
   {gallery(B_, 0, B_END, t)}
+  <h2 class="alb-h2">{t["h_d"]}</h2>
+  {gallery(D_, 0, D_END, t)}
+  <h2 class="alb-h2">{t["h_e"]}</h2>
+  {gallery(E_, 0, E_END, t)}
   <div class="alb-sp"></div>
 </section>
 <div class="pf-stub" hidden aria-hidden="true">{stub}</div>
