@@ -261,12 +261,17 @@ JS2 = """<style>/* info block: each cell rises softly when it actually comes int
 (()=>{const cells=[...document.querySelectorAll('.alb-info>div')];if(!cells.length)return;
 const io=new IntersectionObserver(es=>{let k=0;es.forEach(e=>{if(!e.isIntersecting)return;const c=e.target;c.style.transitionDelay=(k++*0.1)+'s';c.classList.add('on');io.unobserve(c)})},{threshold:.35,rootMargin:'0px 0px -8% 0px'});
 cells.forEach(c=>io.observe(c))})();
-</script><style>/* title block: quick, subtle staggered rise */
-.alb-head .alb-sbid,.alb-head h1,.alb-head .alb-head__script,.alb-head .alb-head__desc,.alb-head .alb-head__place{opacity:0;translate:0 14px;transition:opacity .6s cubic-bezier(.22,.61,.36,1),translate .7s cubic-bezier(.22,.61,.36,1)}
-.alb-head.in .alb-sbid,.alb-head.in h1,.alb-head.in .alb-head__script,.alb-head.in .alb-head__desc,.alb-head.in .alb-head__place{opacity:1;translate:0 0}
-.alb-head.in h1{transition-delay:.08s}.alb-head.in .alb-head__script{transition-delay:.18s}.alb-head.in .alb-head__desc{transition-delay:.26s}.alb-head.in .alb-head__place{transition-delay:.32s}
+</script><style>/* title block: quick, subtle staggered rise, started only when the block is really in view */
+.alb-head .alb-sbid,.alb-head h1,.alb-head .alb-head__script,.alb-head .alb-head__desc,.alb-head .alb-head__place{transition:opacity .6s cubic-bezier(.22,.61,.36,1),translate .7s cubic-bezier(.22,.61,.36,1)!important}
+.alb-head:not(.on) .alb-sbid,.alb-head:not(.on) h1,.alb-head:not(.on) .alb-head__script,.alb-head:not(.on) .alb-head__desc,.alb-head:not(.on) .alb-head__place{opacity:0!important;translate:0 14px}
+.alb-head.on .alb-sbid,.alb-head.on h1,.alb-head.on .alb-head__script,.alb-head.on .alb-head__desc,.alb-head.on .alb-head__place{opacity:1!important;translate:0 0}
+.alb-head.on h1{transition-delay:.08s!important}.alb-head.on .alb-head__script{transition-delay:.18s!important}.alb-head.on .alb-head__desc{transition-delay:.26s!important}.alb-head.on .alb-head__place{transition-delay:.32s!important}
 @media(prefers-reduced-motion:reduce){.alb-head *{translate:none!important;transition:none!important;opacity:1!important}}
-</style><style>.alb-hero__img,.alb-in .alb-hero__img{scale:1!important;transition:opacity .7s cubic-bezier(.25,.1,.25,1) .7s!important}</style><script>
+</style><script>
+(()=>{const h=document.querySelector('.alb-head');if(!h)return;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.intersectionRatio>=.3||e.boundingClientRect.top<innerHeight*.45){h.classList.add('on');io.disconnect()}}),{threshold:[0,.15,.3,.5]});
+io.observe(h)})();
+</script><style>.alb-hero__img,.alb-in .alb-hero__img{scale:1!important;transition:opacity .7s cubic-bezier(.25,.1,.25,1) .7s!important}</style><script>
 /* hero video: plays from the moment it starts fading in; its first 0.7s is a still frame,
    so the motion begins exactly when the video is fully visible. Loops skip that still part. */
 (()=>{const v=document.querySelector('.alb-hero__img');if(!v)return;let go=false;
