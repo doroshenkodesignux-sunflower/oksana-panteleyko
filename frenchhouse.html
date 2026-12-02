@@ -2300,7 +2300,7 @@ m-840 -361 c0 -5 -111 -81 -140 -96 l-25 -13 25 28 c36 40 100 85 122 85 10 0
     </div>
   </header>
 <section class="alb" id="top">
-  <div class="alb-hero"><p class="alb-hero__big" aria-hidden="true">French House</p><video class="alb-hero__img" src="assets/frenchhouse/hero.mp4?v=8" poster="assets/frenchhouse/hero-poster.webp?v=2" autoplay muted loop playsinline preload="auto" aria-label="Private Residence"></video></div>
+  <div class="alb-hero"><p class="alb-hero__big" aria-hidden="true">French House</p><video class="alb-hero__img" src="assets/frenchhouse/hero.mp4?v=9" poster="assets/frenchhouse/hero-poster.webp?v=2" muted loop playsinline preload="auto" aria-label="Private Residence"></video></div>
   <div class="alb-head"><img class="alb-sbid" src="assets/sbid-finalist-2022.png" alt="SBID International Design Awards 2022 Finalist">
     <h1>Private Residence<br>“French House”</h1>
     <span class="alb-head__script" role="img" aria-label="Interior Design"></span>
@@ -3404,7 +3404,13 @@ body.cv-open{overflow:hidden}
   if(reduce)return;
   })();
 </script>
-<style>#contact2+section{position:relative;z-index:2;margin-top:-100vh;margin-top:-100svh;box-shadow:0 -30px 80px rgba(0,0,0,.12)}</style><script>
+<script>
+/* hero video starts only once it has fully faded in */
+(()=>{const v=document.querySelector('.alb-hero__img');if(!v)return;let go=false;
+const start=()=>{if(go)return;go=true;v.currentTime=0;v.play().catch(()=>{})};
+v.addEventListener('transitionend',e=>{if(e.propertyName==='opacity'&&getComputedStyle(v).opacity==='1')start()});
+setTimeout(start,4000)})();
+</script><style>#contact2+section{position:relative;z-index:2;margin-top:-100vh;margin-top:-100svh;box-shadow:0 -30px 80px rgba(0,0,0,.12)}</style><script>
 (()=>{const S=document.getElementById('contact2');if(!S)return;const I=S.querySelector('#ctaImg2'),C=S.querySelector('.cta__card'),W=S.querySelector('.cta__wrap');
 const cl=v=>Math.min(1,Math.max(0,v));
 function lay(){const H=innerHeight,h=C.offsetHeight,hd=document.querySelector('.header').offsetHeight;W.style.paddingBottom=(Math.max(40,H-(hd+24)-h)+H)+'px'}

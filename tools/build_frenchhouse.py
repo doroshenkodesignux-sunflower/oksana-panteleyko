@@ -252,7 +252,13 @@ JS = '''
 '''
 
 
-JS2 = """<style>#contact2+section{position:relative;z-index:2;margin-top:-100vh;margin-top:-100svh;box-shadow:0 -30px 80px rgba(0,0,0,.12)}</style><script>
+JS2 = """<script>
+/* hero video starts only once it has fully faded in */
+(()=>{const v=document.querySelector('.alb-hero__img');if(!v)return;let go=false;
+const start=()=>{if(go)return;go=true;v.currentTime=0;v.play().catch(()=>{})};
+v.addEventListener('transitionend',e=>{if(e.propertyName==='opacity'&&getComputedStyle(v).opacity==='1')start()});
+setTimeout(start,4000)})();
+</script><style>#contact2+section{position:relative;z-index:2;margin-top:-100vh;margin-top:-100svh;box-shadow:0 -30px 80px rgba(0,0,0,.12)}</style><script>
 (()=>{const S=document.getElementById('contact2');if(!S)return;const I=S.querySelector('#ctaImg2'),C=S.querySelector('.cta__card'),W=S.querySelector('.cta__wrap');
 const cl=v=>Math.min(1,Math.max(0,v));
 function lay(){const H=innerHeight,h=C.offsetHeight,hd=document.querySelector('.header').offsetHeight;W.style.paddingBottom=(Math.max(40,H-(hd+24)-h)+H)+'px'}
@@ -283,7 +289,7 @@ def build(L, src, out):
 
     top = f'''{hdr}
 <section class="alb" id="top">
-  <div class="alb-hero"><p class="alb-hero__big" aria-hidden="true">{t["big"]}</p><video class="alb-hero__img" src="assets/frenchhouse/hero.mp4?v=8" poster="assets/frenchhouse/hero-poster.webp?v=2" autoplay muted loop playsinline preload="auto" aria-label="{t["t1"]}"></video></div>
+  <div class="alb-hero"><p class="alb-hero__big" aria-hidden="true">{t["big"]}</p><video class="alb-hero__img" src="assets/frenchhouse/hero.mp4?v=9" poster="assets/frenchhouse/hero-poster.webp?v=2" muted loop playsinline preload="auto" aria-label="{t["t1"]}"></video></div>
   <div class="alb-head">
     <h1>{t["t1"]}<br>{t["t2"]}</h1>
     <span class="alb-head__script" role="img" aria-label="Interior Design"></span>
