@@ -2542,7 +2542,7 @@ l80 76 19 -25 c64 -86 200 -69 361 45 l80 57 0 -48 c0 -39 5 -53 28 -75 25
   </div>
   <div class="abx__foot">
     <div class="abx__item rv" style="--d:.1s"><img class="abx__ilogo" data-l="sbid" alt="SBID Accredited Designer" loading="lazy"><p>Акредитований спеціаліст <br>SBID, Лондон</p><button type="button" class="lnk abx__vc" data-certs="1">Дивитися сертифікат <i></i></button></div>
-    <div class="abx__item rv" style="--d:.35s"><img class="abx__ilogo abx__ilogo--fin" alt="SBID Awards Finalist" loading="lazy"><p>Фіналіст SBID London <br>Awards 2022 і 2025.</p><button type="button" class="lnk abx__vc" data-certs="all">Дивитися сертифікати <i></i></button></div>
+    <div class="abx__item rv" style="--d:.35s"><img class="abx__ilogo abx__ilogo--fin" alt="SBID Awards Finalist" loading="lazy"><p>Фіналіст SBID London <br>Awards 2022 і 2025.</p><button type="button" class="lnk abx__vc" data-certs="fin">Дивитися сертифікати <i></i></button></div>
     <div class="abx__item rv" style="--d:.6s"><img class="abx__ilogo abx__ilogo--mbs" alt="Milano Business School" loading="lazy"><p>Milano Business School — <br>сегмент HoReCa.</p><button type="button" class="lnk abx__vc" data-certs="2">Дивитися сертифікат <i></i></button></div>
     <div class="abx__item rv" style="--d:.85s"><img class="abx__ilogo abx__ilogo--round" alt="Харківський національний університет міського господарства імені О. М. Бекетова" loading="lazy"><p>Магістр архітектури, <br>ХНУМГ ім. О. М. Бекетова</p><button type="button" class="lnk abx__vc" data-certs="0">Дивитися диплом <i></i></button></div>
     <a class="btn btn--dark abx__cv rv" style="--d:.15s" href="assets/Oksana_Panteleyko_CV_EN.pdf" data-cv>Переглянути CV <span class="plus"></span></a>
@@ -2554,6 +2554,10 @@ l80 76 19 -25 c64 -86 200 -69 361 45 l80 57 0 -48 c0 -39 5 -53 28 -75 25
     <figure><img alt="Accredited Design Professional certificate" loading="lazy"></figure>
     <figure><img alt="SBID Awards finalist certificate" loading="lazy"></figure>
     <figure><img alt="Milano Business School certificate" loading="lazy"></figure>
+    <figure data-g="fin"><img alt="SBID Awards finalist certificate — So. Shell, 2025" loading="lazy"></figure>
+    <figure data-g="fin"><img alt="SBID Awards finalist certificate — Alberti, 2025" loading="lazy"></figure>
+    <figure data-g="fin"><img alt="SBID Awards finalist certificate — SPA &amp; Beauty, 2022" loading="lazy"></figure>
+    <figure data-g="fin"><img alt="SBID Awards finalist certificate — SPA &amp; Beauty, 2022" loading="lazy"></figure>
   </div>
 </div>
 
@@ -3332,7 +3336,7 @@ document.querySelectorAll('form[data-request]').forEach((f,k)=>{
 (()=>{const box=document.getElementById('certs');if(!box)return;const x=box.querySelector('.certs__x');
   const open=()=>{box.hidden=false;requestAnimationFrame(()=>box.classList.add('on'));document.documentElement.style.overflow='hidden';window.lenis&&lenis.stop();x.focus()};
   const close=()=>{box.classList.remove('on');document.documentElement.style.overflow='';window.lenis&&lenis.start();setTimeout(()=>box.hidden=true,350)};
-  document.addEventListener('click',e=>{const b=e.target.closest('[data-certs]');if(!b)return;const all=b.dataset.certs==='all',k=+b.dataset.certs||0;box.classList.toggle('all',all);box.querySelectorAll('figure').forEach((g,j)=>{g.hidden=!all&&j!==k});open()});
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-certs]');if(!b)return;const all=b.dataset.certs==='fin',k=+b.dataset.certs||0;box.classList.toggle('all',all);box.querySelectorAll('figure').forEach((g,j)=>{g.hidden=all?g.dataset.g!=='fin':(g.dataset.g==='fin'||j!==k)});open()});
   x.addEventListener('click',close);box.addEventListener('click',e=>{if(e.target===box||e.target.classList.contains('certs__row'))close()});
   addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden)close()})})();
 </script>
