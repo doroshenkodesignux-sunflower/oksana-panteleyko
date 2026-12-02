@@ -273,7 +273,7 @@ def build(L, src, out):
     contact = re.search(r'<section class="cta" id="contact">.*?</section>', mid, re.S).group(0)
     contact = re.sub(r'(<img src=")[^"]*(" alt="" id="ctaImg">)', r'\1assets/frenchhouse/wide.webp\2', contact)
     contact2 = (contact.replace('id="contact"', 'id="contact2"').replace('id="ctaImg"', 'id="ctaImg2"')
-                .replace('assets/frenchhouse/wide.webp', 'assets/frenchhouse/f522.webp?v=3'))
+                .replace('assets/frenchhouse/wide.webp', 'assets/frenchhouse/cta2.webp'))
     tst = re.search(r'<section class="tst" id="testimonials">.*?</section>', mid, re.S).group(0)
     m = re.search(r"\['([^']*So\. Shell[^']*)','([^']*)'\]", s)
     who, quote = m.group(1).replace('\\n', ' '), m.group(2)
