@@ -226,7 +226,7 @@ def build(L, src, out):
     end = s.index('<section class="cta cta2" id="request">')
     mid = s[start:end]
     contact = re.search(r'<section class="cta" id="contact">.*?</section>', mid, re.S).group(0)
-    contact = re.sub(r'(<img src=")[^"]*(" alt="" id="ctaImg">)', r'\1assets/atmosphere/a03.webp\2', contact)
+    contact = re.sub(r'(<img src=")[^"]*(" alt="" id="ctaImg">)', r'\1assets/atmosphere/a01.webp\2', contact)
     tst = re.search(r'<section class="tst" id="testimonials">.*?</section>', mid, re.S).group(0)
     m = re.search(r"\['([^']*So\. Shell[^']*)','([^']*)'\]", s)
     who, quote = m.group(1).replace('\\n', ' '), m.group(2)
@@ -270,7 +270,7 @@ def build(L, src, out):
 '''
     s = s[:start] + top + s[end:]
     # both request blocks use the same project photo
-    s = re.sub(r'(<img src=")[^"]*(" alt="" id="cta2Img">)', r'\1assets/atmosphere/a03.webp\2', s, count=1)
+    s = re.sub(r'(<img src=")[^"]*(" alt="" id="cta2Img">)', r'\1assets/atmosphere/a01.webp\2', s, count=1)
     s = re.sub(r'<script type="module">\s*/\* Project locations:.*?</script>', '', s, count=1, flags=re.S)
     s = re.sub(r'<a href="(ua\.html|index\.html)"( class="lang__on")? lang="uk"', lambda m: f'<a href="atmosphere-ua.html"{m.group(2) or ""} lang="uk"', s)
     s = re.sub(r'<a href="(ua\.html|index\.html)"( class="lang__on")? lang="en"', lambda m: f'<a href="atmosphere.html"{m.group(2) or ""} lang="en"', s)
