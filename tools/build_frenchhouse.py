@@ -95,7 +95,7 @@ CSS = '''
 @media(min-width:901px){.alb .alb-hero__big{font-size:calc(var(--u) * 266);top:calc(var(--u) * 457)}}
 @media(max-width:900px){.alb .alb-hero__big{font-size:14vw!important}}
 
-.fh-band{background:#EEF2F5;margin:0 0 calc(var(--u)*144);padding:clamp(48px,calc(var(--u)*100),100px) 16px;display:flex;flex-direction:column;align-items:center;gap:32px}
+.fh-band{margin:0 0 calc(var(--u)*144);padding:clamp(48px,calc(var(--u)*100),100px) 16px;display:flex;flex-direction:column;align-items:center;gap:16px}
 .fh-band__k{margin:0;text-align:center}
 .fh-dn{position:relative;width:min(100%,1200px,calc((100svh - 300px) * 1.34))}
 .fh-dn__img{position:relative;aspect-ratio:1.34;overflow:hidden}.fh-dn__img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -276,7 +276,7 @@ def build(L, src, out):
   <h2 class="alb-h2">{t["h_c"]}</h2>
   {gallery(C_, 0, C_END, t)}
   <h2 class="alb-h2">{t["h_b"]}</h2>
-  <div class="fh-band"><p class="alb-k fh-band__k">{t["anim"]}</p><div class="fh-dn"><div class="fh-dn__img"><img src="assets/frenchhouse/f508.webp" alt="{t["alt"]}" loading="lazy"><img class="fh-dn__n" src="assets/frenchhouse/f507.webp" alt="" loading="lazy"></div><p class="fh-dn__cap"><span class="fh-dn__d">{t["day"]}</span><span class="fh-dn__nl">{t["night"]}</span></p></div></div>
+  <div class="fh-band"><div class="fh-dn"><div class="fh-dn__img"><img src="assets/frenchhouse/f508.webp" alt="{t["alt"]}" loading="lazy"><img class="fh-dn__n" src="assets/frenchhouse/f507.webp" alt="" loading="lazy"></div></div><p class="alb-k fh-band__k">{t["anim"]}</p></div>
   {gallery(B_, 0, B_END, t)}
   <h2 class="alb-h2">{t["h_d"]}</h2>
   {gallery(D_, 0, D_END, t)}
