@@ -123,7 +123,7 @@ FAM_CSS = """<style id="fam-css">
 .fam__k{margin:0 0 16px;text-align:center;font:600 16px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.04em;color:#5B8DB8}
 .fam__h{margin:0 auto;text-align:center;font:400 var(--h2)/1.1 var(--serif);text-transform:uppercase;letter-spacing:-.01em}
 .fam__logo{display:block;width:clamp(220px,24vw,420px);height:auto;margin:8px auto 0}
-.fam__k--sub{margin:clamp(48px,calc(100vw / 1920 * 80),80px) 0 0}
+.fam__k--sub{margin:clamp(64px,calc(100vw / 1920 * 120),120px) 0 0}
 .fam__addr{margin:0 0 clamp(48px,calc(100vw / 1920 * 96),96px);text-align:center;font:600 clamp(16px,1.05vw,20px)/1.2 var(--sans);text-transform:uppercase;letter-spacing:.02em;color:#5B8DB8}
 .fam__addr a{position:relative;color:inherit;text-decoration:none}.fam__addr a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}.fam__addr a:hover::after{transform:scaleX(1);transform-origin:left}.fam__addr a{display:inline-block}.fam__addr a:hover .roll>span:first-child{transform:translateY(-110%)}.fam__addr a:hover .roll>span+span{transform:none}
 @media(min-width:901px){.fam{--fh:calc(min(100vw - 2 * var(--pad), 920px) * .6126)}.fam .fam__facade{margin-top:max(72px,calc((100svh - var(--fh)) / 2 + 24px))}.fam .fam__addr{margin-bottom:max(96px,calc((100svh - var(--fh)) / 2 - 32px))}}
