@@ -25,7 +25,7 @@ T = {
         task_k='Task', res_k='Result',
         task='Each apartment is designed in a unique color palette and carries its own philosophy. Every space invites you to experience a different emotion.',
         res='Each apartment is designed in a unique color palette and carries its own philosophy. Every space invites you to experience a different emotion.',
-        area='Total area', rooms='Rooms', year='Year',
+        area='Total area', rooms='Rooms in different configurations', year='Year',
         h_int='Interior design', h_br='Branding',
         cap={'ek': 'Entrance + Kitchen', 'k': 'Kitchen', 'b1': 'Bedroom 1', 'b2': 'Bedroom 2', 'lr': 'Living room', 'lr2': 'Living room 2',
              'r1': 'Room 1', 'cu': 'Close-up', 'mask': 'Eye mask for sleeping', 'keys': 'Room keys', 'logo': 'Logo',
@@ -43,7 +43,7 @@ T = {
         task_k='Завдання', res_k='Результат',
         task='Кожні апартаменти мають власну колірну палітру й філософію. Кожен простір запрошує відчути іншу емоцію.',
         res='Кожні апартаменти мають власну колірну палітру й філософію. Кожен простір запрошує відчути іншу емоцію.',
-        area='Загальна площа', rooms='Кімнат', year='Рік',
+        area='Загальна площа', rooms='Номерів різної конфігурації', year='Рік',
         h_int='Дизайн інтер’єру', h_br='Брендинг',
         cap={'ek': 'Передпокій + кухня', 'k': 'Кухня', 'b1': 'Спальня 1', 'b2': 'Спальня 2', 'lr': 'Вітальня', 'lr2': 'Вітальня 2',
              'r1': 'Кімната 1', 'cu': 'Деталі', 'mask': 'Маска для сну', 'keys': 'Ключі від номера', 'logo': 'Логотип',
@@ -259,7 +259,7 @@ def build(L, src, out):
   <div class="alb-info">
     <div><p class="alb-k">{t["role_k"]}</p><p class="alb-v">{t["role"]}</p></div>
     <div><p class="alb-k">{t["task_k"]}</p><p class="alb-v">{t["task"]}</p></div>
-    <div><div class="alb-stats"><div><b><span data-n="328">328</span>m<sup>2</sup></b><span>{t["area"]}</span></div><div><b><span data-n="5">5</span></b><span>{t["rooms"]}</span></div><div><b><span data-n="2024" data-from="2000">2024</span></b><span>{t["year"]}</span></div></div></div>
+    <div><div class="alb-stats"><div><b><span data-n="8">8</span></b><span>{t["rooms"]}</span></div><div><b><span data-n="2024" data-from="2000">2024</span></b><span>{t["year"]}</span></div></div></div>
     <div><p class="alb-k">{t["res_k"]}</p><p class="alb-v">{t["res"]}</p></div>
   </div>
   <h2 class="alb-h2">{t["h_int"]}</h2>
