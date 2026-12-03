@@ -104,7 +104,7 @@ def sbid_badge(s, year):
 # ---- one building, three projects: Aparthotel Alberti, Café Avec Toi, Restaurant Atmosphere ----
 FAMILY = [
     # key, page, image, SBID year, EN type, UA type, EN name, UA name, EN text, UA text
-    ('alberti', 'alberti', 'assets/proj-alberti.jpg', '2025', 'Hotel', 'Готель',
+    ('alberti', 'alberti', 'assets/proj-alberti.jpg', '2025', 'Aparthotel', 'Апартготель',
      'Aparthotel “Alberti”', 'Апартготель «Alberti»',
      'Eight apartments in a historic building in the heart of Nice: interior, renovation supervision and full branding.',
      'Вісім апартаментів в історичній будівлі в серці Ніцци: інтер’єр, супровід реновації й повний брендинг.'),
