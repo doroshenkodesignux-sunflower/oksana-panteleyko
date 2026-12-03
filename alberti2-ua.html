@@ -3033,7 +3033,7 @@ function onPrj(){placeIntro();if(innerWidth<=900){prjRow.style.transform='';prjM
 addEventListener('scroll',()=>requestAnimationFrame(onPrj),{passive:true});addEventListener('resize',onPrj);onPrj();
 /* touch (tablets): a left/right swipe on the pinned projects row moves it, mapped onto the page scroll that drives it, with a little momentum */
 (()=>{let x0,y0,lock=null,v=0,lt=0,raf=0;const st=prjRow.parentNode;
-  const k=()=>(prjTrack.offsetHeight-innerHeight)/Math.max(1,prjRow.offsetWidth-innerWidth);
+  const k=()=>(prjTrack.offsetHeight-innerHeight)/Math.max(1,prjRow.lastElementChild.offsetLeft-document.documentElement.clientWidth/2);   /* same range as the scroll-driven movement */
   st.addEventListener('touchstart',e=>{if(innerWidth<=900)return;cancelAnimationFrame(raf);const t=e.touches[0];x0=t.clientX;y0=t.clientY;lock=null;v=0;lt=performance.now()},{passive:true});
   st.addEventListener('touchmove',e=>{if(innerWidth<=900||e.touches.length>1)return;const t=e.touches[0],dx=t.clientX-x0,dy=t.clientY-y0;
     if(lock===null){if(Math.abs(dx)<6&&Math.abs(dy)<6)return;lock=Math.abs(dx)>Math.abs(dy)}
