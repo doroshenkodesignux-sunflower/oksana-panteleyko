@@ -55,11 +55,13 @@ def cards(L, current):
             continue
         name, place, desc = (en, pen, den) if L == 'en' else (ua, pua, dua)
         href = (t['pf'] + page) if page.startswith('#') else (page + ('.html' if L == 'en' else '-ua.html'))
+        tl = {'id': 'Interior Design' if L == 'en' else 'Дизайн інтер’єру', 'br': 'Branding' if L == 'en' else 'Брендинг'}
+        tags = ''.join(f'<span>{tl[x]}</span>' for x in (['id', 'br'] if key == 'alberti' else ['id']))
         badge = f'<img class="pcard__badge" src="assets/sbid-finalist-{sbid}.png" alt="{t["fin"].format(y=sbid)}" loading="lazy">' if sbid else ''
         out.append(f'''      <article class="pcard">
         <div class="pcard__img"><img src="{img}" alt="{name}" loading="lazy">{badge}</div>
         <div class="pcard__head"><span class="ln" style="--d:.35s"><h3>{name.replace(" “", "<br>“").replace(" «", "<br>«")}</h3></span><span class="ln" style="--d:.5s"><a class="lnk" href="{href}">{t["explore"]} <i></i></a></span></div>
-        <div class="pcard__meta"><span class="ln" style="--d:.6s"><span class="pcard__loc"><img src="assets/icon-pin.svg" alt="">{place}</span></span><span class="ln" style="--d:.72s"><p class="pcard__desc">{desc}</p></span></div>
+        <div class="pcard__meta"><span class="ln" style="--d:.6s"><span class="pcard__loc pcard__tags">{tags}</span></span><span class="ln" style="--d:.72s"><p class="pcard__desc">{desc}</p></span></div>
       </article>
 ''')
     return ''.join(out[:5])   # always five cards, also on pages whose project is not in the list
@@ -149,6 +151,17 @@ a.fam__img:hover>img:first-child{scale:1.03}
 .alb-fam{display:inline-block;margin:28px 0 0;font:600 14px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.04em;color:#5B8DB8;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:4px}
 .alb-fam:hover{opacity:.7}
 @media(max-width:900px){.fam__row{grid-template-columns:1fr;gap:48px}.fam__facade{margin:32px auto 40px}.fam__d{text-wrap:wrap}.fam__c .lnk{align-self:stretch;width:100%!important;display:flex;justify-content:space-between}}
+/* cards in the style of the Selected Projects: hairline columns, title + button on one row, tags and text at the bottom */
+.fam .fam__row{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fam .fam__c{padding:clamp(24px,calc(100vw / 1920 * 48),48px) clamp(16px,calc(100vw / 1920 * 32),32px) clamp(28px,calc(100vw / 1920 * 48),48px)}
+.fam .fam__c+.fam__c{border-left:1px solid var(--line)}
+.fam .fam__head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-top:10px}
+.fam .fam__head h3{margin:0}
+.fam .fam__head .lnk,.fam .fam__head .fam__seen{margin:4px 0 0;flex:none}
+.fam .fam__meta{margin-top:auto;padding-top:clamp(40px,calc(100vw / 1920 * 72),72px)}
+.fam .fam__tags{margin:0 0 16px}
+.fam .fam__d{margin:0}
+@media(max-width:900px){.fam .fam__row{border-bottom:0}.fam .fam__c{padding:24px 0 40px}.fam .fam__c+.fam__c{border-left:0;border-top:1px solid var(--line)}.fam .fam__head{flex-direction:column;gap:16px}.fam .fam__meta{padding-top:24px}}
 </style>"""
 
 
@@ -173,13 +186,13 @@ def family(s, L, current):
         href = page + ('.html' if en else '-ua.html')
         tags = '<div class="fam__tags">' + ''.join(f'<span>{TAGN[x]}</span>' for x in TAGS[key]) + '</div>'
         badge = f'<img class="fam__badge" src="assets/sbid-finalist-{sbid}.png" alt="{t["fin"].format(y=sbid)}" loading="lazy">' if sbid else ''
-        if key == current:
-            cards += (f'<div class="fam__c fam__c--here"><div class="fam__img"><img src="{img}" alt="" loading="lazy">{badge}</div>'
-                      f'<p class="fam__t"><span>{n:02d} · {typ}</span></p><h3>{name}</h3><p class="fam__d">{desc}</p>{tags}<p class="fam__seen">{seen}</p></div>')
-        else:
-            cards += (f'<div class="fam__c"><a class="fam__img" href="{href}" tabindex="-1" aria-hidden="true"><img src="{img}" alt="" loading="lazy">{badge}</a>'
-                      f'<p class="fam__t"><span>{n:02d} · {typ}</span></p><h3>{name}</h3><p class="fam__d">{desc}</p>{tags}'
-                      f'<a class="lnk" href="{href}">{t["explore"]} <i></i></a></div>')
+        name2 = name.replace(' “', '<br>“').replace(' «', '<br>«')
+        img_html = (f'<div class="fam__img"><img src="{img}" alt="" loading="lazy">{badge}</div>' if key == current else
+                    f'<a class="fam__img" href="{href}" tabindex="-1" aria-hidden="true"><img src="{img}" alt="" loading="lazy">{badge}</a>')
+        act = f'<p class="fam__seen">{seen}</p>' if key == current else f'<a class="lnk" href="{href}">{t["explore"]} <i></i></a>'
+        cards += (f'<div class="fam__c{" fam__c--here" if key == current else ""}">{img_html}'
+                  f'<p class="fam__t"><span>{n:02d} · {typ}</span></p><div class="fam__head"><h3>{name2}</h3>{act}</div>'
+                  f'<div class="fam__meta">{tags}<p class="fam__d">{desc}</p></div></div>')
     alt = 'The 9 Alberti building in Nice: line drawing of the façade' if en else 'Будинок 9 Alberti у Ніцці: лінійний малюнок фасаду'
     facade = f'<img class="fam__facade" src="assets/alberti/facade-line.png" alt="{alt}" loading="lazy">'
     line = ' fam--line' if current == 'alberti' else ''
