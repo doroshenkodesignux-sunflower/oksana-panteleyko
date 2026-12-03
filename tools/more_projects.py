@@ -183,7 +183,7 @@ def family(s, L, current):
             else 'Історична будівля в центрі Ніцци: апартготель, кафе й ресторан — спроєктовані як одне ціле.')
     here = 'You are here' if en else 'Ви тут'
     addr = '9 Rue Alberti, Nice, France' if en else '9 Rue Alberti, Ніцца, Франція'
-    seen = '<span>Viewed</span><i class="fam__chk" aria-hidden="true"></i>' if en else '<span>Переглянуто</span><i class="fam__chk" aria-hidden="true"></i>'
+    seen = '<span>You are here</span><i class="fam__chk" aria-hidden="true"></i>' if en else '<span>Ви тут</span><i class="fam__chk" aria-hidden="true"></i>'
     TAGN = {'id': 'Interior Design' if en else 'Дизайн інтер’єру', 'br': 'Branding' if en else 'Брендинг'}
     TAGS = {'alberti': ['id', 'br'], 'avectoi': ['id'], 'atmosphere': ['br']}
     cards = ''
