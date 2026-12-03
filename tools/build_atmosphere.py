@@ -91,7 +91,7 @@ CSS = '''
 
 .alb-rel{display:flex;justify-content:center;margin:48px 0 0}.alb-rel .lnk{width:auto!important;min-width:min(100%,360px);gap:32px}
 
-.alb-lead{max-width:900px;margin:0 auto calc(var(--u) * 100);padding:0 16px;text-align:center}.alb-lead p{margin:0;font:400 clamp(16px,1.15vw,22px)/1.55 var(--sans);color:var(--ink);text-wrap:balance}.alb-lead p+p{margin-top:1.2em}.alb-lead--about{margin-top:clamp(64px,calc(var(--u) * 120),120px);margin-bottom:0}@media(max-width:900px){.alb-lead{margin-bottom:36px}}
+.alb-lead{max-width:900px;margin:0 auto calc(var(--u) * 100);padding:0 16px;text-align:center}.alb-lead p{margin:0;font:400 clamp(16px,1.15vw,22px)/1.55 var(--sans);color:var(--ink);text-wrap:balance}.alb-lead p+p{margin-top:1.2em}.alb-lead--about{margin-top:clamp(64px,calc(var(--u) * 120),120px);margin-bottom:0}@media(max-width:900px){.alb-lead{margin-bottom:36px;text-align:left}}.alb-lead .alb-k{margin:0 0 20px}
 .alb .alb-head .alb-head__script--br{aspect-ratio:1877/553;-webkit-mask-image:url(assets/atmosphere/script-branding.png?v=3);mask-image:url(assets/atmosphere/script-branding.png?v=3);width:calc(var(--u) * 760)}@media(max-width:900px){.alb .alb-head .alb-head__script--br{width:min(80vw,380px)}}
 @media(min-width:901px){.alb .alb-hero__big{font-size:calc(var(--u) * 303);top:calc(var(--u) * 442)}}@media(max-width:900px){.alb .alb-hero__big{font-size:15.6vw!important}}
 .alb-h1-sm{font-size:.62em;font-weight:inherit;-webkit-text-stroke:.018em currentColor;display:inline-block;margin-bottom:.1em}
@@ -274,7 +274,7 @@ def build(L, src, out):
     <div class="alb-sign"><img src="assets/logo-brown.svg" alt="Oksana Panteleyko"></div>
     <div><p class="alb-k">{t["res_k"]}</p><p class="alb-v">{t["res"]}</p></div>
   </div>
-  <div class="alb-lead alb-lead--about"><p>{t["about"]}</p></div>
+  <div class="alb-lead alb-lead--about"><p class="alb-k">{"About" if L == "en" else "Про проєкт"}</p><p>{t["about"]}</p></div>
 </section>
 {contact}
 <section class="alb alb--br">
