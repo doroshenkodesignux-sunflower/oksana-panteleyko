@@ -131,7 +131,7 @@ a.fam__img:hover>img:first-child{scale:1.03}
 .fam__badge{position:absolute;top:0;right:0;width:clamp(64px,5.4vw,100px);height:auto;padding:6px;background:#fff;box-shadow:inset 0 0 0 1px rgba(34,22,19,.18)}
 .fam__t{display:flex;justify-content:space-between;gap:12px;margin:20px 0 0;font:600 14px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.04em;color:#5B8DB8}
 .fam__c h3{margin:10px 0 0;font:400 clamp(22px,calc(100vw / 1920 * 34),34px)/1.15 var(--serif);text-transform:uppercase;letter-spacing:-.01em}
-.fam__d{margin:12px 0 0;font:400 16px/1.5 var(--sans);opacity:.75;text-wrap:balance}
+.fam__d{margin:12px 0 0;max-width:none;font:400 16px/1.5 var(--sans);opacity:.75;text-wrap:wrap}
 .fam__c .lnk{margin-top:auto;align-self:flex-start}
 .fam .lnk{font-size:12px!important;font-weight:600!important;line-height:1.5!important;padding:0 0 9px!important;width:clamp(170px,12vw,230px)!important}@media(max-width:900px){.fam .lnk{font-size:14px!important}}.fam__c .fam__d{margin-bottom:24px}
 .fam__tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}.fam__tags span{padding:10px 16px;border-radius:300px;background:#F6F6F6;font:500 clamp(13px,.9vw,16px)/1.2 var(--sans);white-space:nowrap}.fam__c--here .fam__tags{opacity:.6}
