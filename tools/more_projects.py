@@ -118,6 +118,7 @@ FAMILY = [
 
 FAM_CSS = """<style id="fam-css">
 .fam{background:#fff;padding:clamp(72px,calc(100vw / 1920 * 160),160px) var(--pad);position:relative;z-index:2;scroll-margin-top:60px}
+.fam--line{padding-top:calc(100vw / 1920 * 264 - 8px)}@media(max-width:900px){.fam--line{padding-top:176px}}
 .fam--line::before{content:"";position:absolute;top:0;left:var(--pad);right:var(--pad);border-top:1px solid var(--line)}
 .fam__k{margin:0 0 16px;text-align:center;font:600 16px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.04em;color:#5B8DB8}
 .fam__h{margin:0 auto;text-align:center;font:400 var(--h2)/1.1 var(--serif);text-transform:uppercase;letter-spacing:-.01em}
