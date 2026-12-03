@@ -121,6 +121,8 @@ FAM_CSS = """<style id="fam-css">
 .fam__k{margin:0 0 16px;text-align:center;font:600 16px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.04em;color:#5B8DB8}
 .fam__h{margin:0 auto;text-align:center;font:400 var(--h2)/1.1 var(--serif);text-transform:uppercase;letter-spacing:-.01em}
 .fam__logo{display:block;width:clamp(220px,24vw,420px);height:auto;margin:8px auto 0}
+.fam__k--sub{margin:clamp(20px,calc(100vw / 1920 * 32),32px) 0 0}
+.fam__addr{margin:clamp(24px,calc(100vw / 1920 * 40),40px) 0 0;text-align:center;font:600 clamp(16px,1.05vw,20px)/1.2 var(--sans);text-transform:uppercase;letter-spacing:.02em;color:#5B8DB8}
 .fam__lead{margin:24px auto 0;max-width:34em;text-align:center;font:400 clamp(16px,1.15vw,22px)/1.55 var(--sans);text-wrap:balance}
 .fam__facade{display:block;width:min(100%,920px);height:auto;margin:clamp(40px,calc(100vw / 1920 * 72),72px) auto clamp(48px,calc(100vw / 1920 * 96),96px);opacity:.9}
 .fam__row{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,calc(100vw / 1920 * 40),40px);border-top:1px solid var(--line);padding-top:clamp(32px,calc(100vw / 1920 * 56),56px)}
@@ -156,6 +158,7 @@ def family(s, L, current):
     lead = ('A historic building in the heart of Nice: an aparthotel, a café and a restaurant — designed as one whole.' if en
             else 'Історична будівля в центрі Ніцци: апартготель, кафе й ресторан — спроєктовані як одне ціле.')
     here = 'You are here' if en else 'Ви тут'
+    addr = '9 Rue Alberti, 06000 Nice, France' if en else '9 Rue Alberti, 06000 Ніцца, Франція'
     seen = 'Viewed ✓' if en else 'Переглянуто ✓'
     TAGN = {'id': 'Interior Design' if en else 'Дизайн інтер’єру', 'br': 'Branding' if en else 'Брендинг'}
     TAGS = {'alberti': ['id', 'br'], 'avectoi': ['id'], 'atmosphere': ['br']}
@@ -173,7 +176,7 @@ def family(s, L, current):
                       f'<p class="fam__t"><span>{n:02d} · {typ}</span></p><h3>{name}</h3><p class="fam__d">{desc}</p>{tags}'
                       f'<a class="lnk" href="{href}">{t["explore"]} <i></i></a></div>')
     alt = 'The 9 Alberti building in Nice: line drawing of the façade' if en else 'Будинок 9 Alberti у Ніцці: лінійний малюнок фасаду'
-    block = (f'<section class="fam" id="alberti-family"><p class="fam__k">{k}</p><h2 class="fam__h"><img class="fam__logo" src="assets/alberti/logo-9alberti.svg" alt="{h}"></h2><p class="fam__lead">{lead}</p>'
+    block = (f'<section class="fam" id="alberti-family"><h2 class="fam__h"><img class="fam__logo" src="assets/alberti/logo-9alberti.svg" alt="{h}"></h2><p class="fam__k fam__k--sub">{k}</p><p class="fam__lead">{lead}</p><p class="fam__addr">{addr}</p>'
              f'<img class="fam__facade" src="assets/alberti/facade-line.png" alt="{alt}" loading="lazy"><div class="fam__row">{cards}</div></section>\n')
     mark = '<section class="cta cta2" id="request">'
     assert s.count(mark) == 1
