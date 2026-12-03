@@ -344,7 +344,6 @@ def build(L, src, out):
     <span class="alb-head__script" role="img" aria-label="Interior Design"></span>
     <p class="alb-head__desc">{t["desc"]}</p>
     <p class="alb-head__place">{t["place"]}</p>
-    <p class="alb-rel"><a class="lnk" href="{"avectoi.html" if L=="en" else "avectoi-ua.html"}">{"Café “Avec Toi” on the ground floor" if L=="en" else "Кафе «Avec Toi» на першому поверсі"} <i></i></a></p>
   </div>
   <div class="alb-widewrap"><img class="alb-wide" src="assets/alberti/wide.webp" alt="{t["t1"]}"></div>
   <div class="alb-info">
