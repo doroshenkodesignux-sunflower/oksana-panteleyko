@@ -158,7 +158,7 @@ def family(s, L, current):
     lead = ('A historic building in the heart of Nice: an aparthotel, a café and a restaurant — designed as one whole.' if en
             else 'Історична будівля в центрі Ніцци: апартготель, кафе й ресторан — спроєктовані як одне ціле.')
     here = 'You are here' if en else 'Ви тут'
-    addr = '9 Rue Alberti, 06000 Nice, France' if en else '9 Rue Alberti, 06000 Ніцца, Франція'
+    addr = '9 Rue Alberti, Nice, France' if en else '9 Rue Alberti, Ніцца, Франція'
     seen = 'Viewed ✓' if en else 'Переглянуто ✓'
     TAGN = {'id': 'Interior Design' if en else 'Дизайн інтер’єру', 'br': 'Branding' if en else 'Брендинг'}
     TAGS = {'alberti': ['id', 'br'], 'avectoi': ['id'], 'atmosphere': ['br']}
