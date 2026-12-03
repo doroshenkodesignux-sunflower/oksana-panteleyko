@@ -122,9 +122,9 @@ FAM_CSS = """<style id="fam-css">
 .fam__h{margin:0 auto;text-align:center;font:400 var(--h2)/1.1 var(--serif);text-transform:uppercase;letter-spacing:-.01em}
 .fam__logo{display:block;width:clamp(220px,24vw,420px);height:auto;margin:8px auto 0}
 .fam__k--sub{margin:clamp(20px,calc(100vw / 1920 * 32),32px) 0 0}
-.fam__addr{margin:clamp(24px,calc(100vw / 1920 * 40),40px) 0 0;text-align:center;font:600 clamp(16px,1.05vw,20px)/1.2 var(--sans);text-transform:uppercase;letter-spacing:.02em;color:#5B8DB8}
+.fam__addr{margin:0 0 clamp(48px,calc(100vw / 1920 * 96),96px);text-align:center;font:600 clamp(16px,1.05vw,20px)/1.2 var(--sans);text-transform:uppercase;letter-spacing:.02em;color:#5B8DB8}
 .fam__lead{margin:24px auto 0;max-width:34em;text-align:center;font:400 clamp(16px,1.15vw,22px)/1.55 var(--sans);text-wrap:balance}
-.fam__facade{display:block;width:min(100%,920px);height:auto;margin:clamp(40px,calc(100vw / 1920 * 72),72px) auto clamp(48px,calc(100vw / 1920 * 96),96px);opacity:.9}
+.fam__facade{display:block;width:min(100%,920px);height:auto;margin:clamp(40px,calc(100vw / 1920 * 72),72px) auto clamp(20px,calc(100vw / 1920 * 32),32px);opacity:.9}
 .fam__row{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,calc(100vw / 1920 * 40),40px);border-top:1px solid var(--line);padding-top:clamp(32px,calc(100vw / 1920 * 56),56px)}
 .fam__c{display:flex;flex-direction:column}
 .fam__img{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:#F2F2F2}
@@ -176,8 +176,8 @@ def family(s, L, current):
                       f'<p class="fam__t"><span>{n:02d} · {typ}</span></p><h3>{name}</h3><p class="fam__d">{desc}</p>{tags}'
                       f'<a class="lnk" href="{href}">{t["explore"]} <i></i></a></div>')
     alt = 'The 9 Alberti building in Nice: line drawing of the façade' if en else 'Будинок 9 Alberti у Ніцці: лінійний малюнок фасаду'
-    block = (f'<section class="fam" id="alberti-family"><h2 class="fam__h"><img class="fam__logo" src="assets/alberti/logo-9alberti.svg" alt="{h}"></h2><p class="fam__k fam__k--sub">{k}</p><p class="fam__lead">{lead}</p><p class="fam__addr">{addr}</p>'
-             f'<img class="fam__facade" src="assets/alberti/facade-line.png" alt="{alt}" loading="lazy"><div class="fam__row">{cards}</div></section>\n')
+    block = (f'<section class="fam" id="alberti-family"><h2 class="fam__h"><img class="fam__logo" src="assets/alberti/logo-9alberti.svg" alt="{h}"></h2><p class="fam__k fam__k--sub">{k}</p><p class="fam__lead">{lead}</p>'
+             f'<img class="fam__facade" src="assets/alberti/facade-line.png" alt="{alt}" loading="lazy"><p class="fam__addr">{addr}</p><div class="fam__row">{cards}</div></section>\n')
     mark = '<section class="cta cta2" id="request">'
     assert s.count(mark) == 1
     s = s.replace(mark, block + mark, 1)
