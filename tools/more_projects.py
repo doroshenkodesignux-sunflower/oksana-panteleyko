@@ -137,6 +137,7 @@ a.fam__img:hover>img:first-child{scale:1.03}
 .fam__c .lnk{margin-top:auto;align-self:flex-start}
 .fam .lnk{font-size:12px!important;font-weight:600!important;line-height:1.5!important;padding:0 0 9px!important;width:clamp(170px,12vw,230px)!important}@media(max-width:900px){.fam .lnk{font-size:14px!important}}.fam__c .fam__d{margin-bottom:24px}
 .fam__tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}.fam__tags span{padding:10px 16px;border-radius:300px;background:#F6F6F6;font:500 clamp(13px,.9vw,16px)/1.2 var(--sans);white-space:nowrap}.fam__c--here .fam__tags{opacity:.6}
+.fam__chk{display:block;flex:none;width:12px;height:12px;position:relative}.fam__chk::before{content:"";position:absolute;left:1px;top:2px;width:10px;height:5px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);box-sizing:content-box}
 .fam__here{color:var(--ink);opacity:.55}
 .fam__seen{display:flex;justify-content:space-between;align-items:center;margin:auto 0 0;align-self:flex-start;width:clamp(170px,12vw,230px);padding:0 0 9px;border-bottom:1px solid currentColor;font:600 12px/1.5 var(--sans);text-transform:uppercase;letter-spacing:.02em;color:var(--ink);opacity:.45;zoom:1.3}@media(max-width:900px){.fam__seen{zoom:1;width:100%;font-size:14px}}
 .fam__c--here .fam__img>img:first-child{opacity:.45;filter:grayscale(.3)}
@@ -159,7 +160,7 @@ def family(s, L, current):
             else 'Історична будівля в центрі Ніцци: апартготель, кафе й ресторан — спроєктовані як одне ціле.')
     here = 'You are here' if en else 'Ви тут'
     addr = '9 Rue Alberti, Nice, France' if en else '9 Rue Alberti, Ніцца, Франція'
-    seen = '<span>Viewed</span><span aria-hidden="true">✓</span>' if en else '<span>Переглянуто</span><span aria-hidden="true">✓</span>'
+    seen = '<span>Viewed</span><i class="fam__chk" aria-hidden="true"></i>' if en else '<span>Переглянуто</span><i class="fam__chk" aria-hidden="true"></i>'
     TAGN = {'id': 'Interior Design' if en else 'Дизайн інтер’єру', 'br': 'Branding' if en else 'Брендинг'}
     TAGS = {'alberti': ['id', 'br'], 'avectoi': ['id'], 'atmosphere': ['br']}
     cards = ''
