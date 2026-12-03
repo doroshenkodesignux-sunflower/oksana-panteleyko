@@ -118,6 +118,8 @@ FAMILY = [
 
 FAM_CSS = """<style id="fam-css">
 .fam{background:#fff;padding:clamp(72px,calc(100vw / 1920 * 160),160px) var(--pad);position:relative;z-index:2;scroll-margin-top:60px}
+.fam--line::before{content:"";position:absolute;top:0;left:var(--pad);right:var(--pad);border-top:1px solid var(--line)}
+.fam--line .fam__addr{margin-top:clamp(24px,calc(100vw / 1920 * 40),40px)}
 .fam__k{margin:0 0 16px;text-align:center;font:600 16px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.04em;color:#5B8DB8}
 .fam__h{margin:0 auto;text-align:center;font:400 var(--h2)/1.1 var(--serif);text-transform:uppercase;letter-spacing:-.01em}
 .fam__logo{display:block;width:clamp(220px,24vw,420px);height:auto;margin:8px auto 0}
@@ -176,9 +178,12 @@ def family(s, L, current):
             cards += (f'<div class="fam__c"><a class="fam__img" href="{href}" tabindex="-1" aria-hidden="true"><img src="{img}" alt="" loading="lazy">{badge}</a>'
                       f'<p class="fam__t"><span>{n:02d} · {typ}</span></p><h3>{name}</h3><p class="fam__d">{desc}</p>{tags}'
                       f'<a class="lnk" href="{href}">{t["explore"]} <i></i></a></div>')
+    # the Alberti page already shows the facade drawing above, so it is not repeated there
     alt = 'The 9 Alberti building in Nice: line drawing of the façade' if en else 'Будинок 9 Alberti у Ніцці: лінійний малюнок фасаду'
-    block = (f'<section class="fam" id="alberti-family"><h2 class="fam__h"><img class="fam__logo" src="assets/alberti/logo-9alberti.svg" alt="{h}"></h2><p class="fam__k fam__k--sub">{k}</p><p class="fam__lead">{lead}</p>'
-             f'<img class="fam__facade" src="assets/alberti/facade-line.png" alt="{alt}" loading="lazy"><p class="fam__addr">{addr}</p><div class="fam__row">{cards}</div></section>\n')
+    facade = '' if current == 'alberti' else f'<img class="fam__facade" src="assets/alberti/facade-line.png" alt="{alt}" loading="lazy">'
+    line = ' fam--line' if current == 'alberti' else ''
+    block = (f'<section class="fam{line}" id="alberti-family"><h2 class="fam__h"><img class="fam__logo" src="assets/alberti/logo-9alberti.svg" alt="{h}"></h2><p class="fam__k fam__k--sub">{k}</p><p class="fam__lead">{lead}</p>'
+             f'{facade}<p class="fam__addr">{addr}</p><div class="fam__row">{cards}</div></section>\n')
     mark = '<section class="cta cta2" id="request">'
     assert s.count(mark) == 1
     s = s.replace(mark, block + mark, 1)
