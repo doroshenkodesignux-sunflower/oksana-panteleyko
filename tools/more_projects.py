@@ -190,7 +190,8 @@ def family(s, L, current):
         href = page + ('.html' if en else '-ua.html')
         tags = '<div class="fam__tags">' + ''.join(f'<span>{TAGN[x]}</span>' for x in TAGS[key]) + '</div>'
         badge = f'<img class="fam__badge" src="assets/sbid-finalist-{sbid}.png" alt="{t["fin"].format(y=sbid)}" loading="lazy">' if sbid else ''
-        name2 = name.replace(' “', '<br>“').replace(' «', '<br>«')
+        # the type is already above the name (01 · Hotel), so only the quoted name is shown
+        name2 = name[min([i for i in (name.find('“'), name.find('«')) if i >= 0] or [0]):]
         img_html = (f'<div class="fam__img"><img src="{img}" alt="" loading="lazy">{badge}</div>' if key == current else
                     f'<a class="fam__img" href="{href}" tabindex="-1" aria-hidden="true"><img src="{img}" alt="" loading="lazy">{badge}</a>')
         act = f'<p class="fam__seen">{seen}</p>' if key == current else f'<a class="lnk" href="{href}">{t["explore"]} <i></i></a>'
