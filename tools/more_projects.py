@@ -42,6 +42,7 @@ CSS = '''<style id="mp-css">
 /* phones: title and text first, then the hero animation full screen, edge to edge, without the big word behind it */
 @media(max-width:900px){section.alb#top{display:flex;flex-direction:column}section.alb#top>.alb-head{order:-1;padding-top:calc(60px + 48px)!important}
 section.alb#top>.alb-hero{height:auto!important;margin:0}section.alb#top .alb-hero__big{display:none!important}
+section.alb#top>.alb-widewrap{display:none!important}
 section.alb#top .alb-hero__img{position:static!important;display:block;width:100vw!important;height:100vh!important;height:100svh!important;left:auto!important;top:auto!important;object-fit:cover}}
 .pcard__q{white-space:nowrap}@media(min-width:901px){.pcard__q{display:block}}
 /* the pinned Selected Projects section sits after the final CTA; it takes over the
