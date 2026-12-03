@@ -162,6 +162,10 @@ a.fam__img:hover>img:first-child{scale:1.03}
 .fam .fam__tags{margin:0 0 16px}
 .fam .fam__d{margin:0}
 @media(max-width:900px){.fam .fam__row{border-bottom:0}.fam .fam__c{padding:24px 0 40px}.fam .fam__c+.fam__c{border-left:0;border-top:1px solid var(--line)}.fam .fam__head{flex-direction:column;gap:16px}.fam .fam__meta{padding-top:24px}}
+.fam .fam__head .fam__tags{margin:4px 0 0;flex:none;justify-content:flex-end}
+.fam .fam__meta .fam__d{margin:0 0 32px}.fam .fam__meta .lnk,.fam .fam__meta .fam__seen{margin:0}
+.fam .fam__meta{display:flex;flex-direction:column;align-items:flex-start}
+@media(max-width:900px){.fam .fam__head .fam__tags{justify-content:flex-start;margin:0}.fam .fam__meta .lnk{align-self:stretch}}
 </style>"""
 
 
@@ -191,8 +195,8 @@ def family(s, L, current):
                     f'<a class="fam__img" href="{href}" tabindex="-1" aria-hidden="true"><img src="{img}" alt="" loading="lazy">{badge}</a>')
         act = f'<p class="fam__seen">{seen}</p>' if key == current else f'<a class="lnk" href="{href}">{t["explore"]} <i></i></a>'
         cards += (f'<div class="fam__c{" fam__c--here" if key == current else ""}">{img_html}'
-                  f'<p class="fam__t"><span>{n:02d} · {typ}</span></p><div class="fam__head"><h3>{name2}</h3>{act}</div>'
-                  f'<div class="fam__meta">{tags}<p class="fam__d">{desc}</p></div></div>')
+                  f'<p class="fam__t"><span>{n:02d} · {typ}</span></p><div class="fam__head"><h3>{name2}</h3>{tags}</div>'
+                  f'<div class="fam__meta"><p class="fam__d">{desc}</p>{act}</div></div>')
     alt = 'The 9 Alberti building in Nice: line drawing of the façade' if en else 'Будинок 9 Alberti у Ніцці: лінійний малюнок фасаду'
     facade = f'<img class="fam__facade" src="assets/alberti/facade-line.png" alt="{alt}" loading="lazy">'
     line = ' fam--line' if current == 'alberti' else ''
