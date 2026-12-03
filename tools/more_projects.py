@@ -39,12 +39,22 @@ TXT = {'en': dict(explore='Explore project', pf='portfolio.html', fin='SBID Inte
        'ua': dict(explore='Дивитись проєкт', pf='portfolio-ua.html', fin='Фіналіст SBID International Design Awards {y}')}
 
 CSS = '''<style id="mp-css">
+.pcard__q{white-space:nowrap}@media(min-width:901px){.pcard__q{display:block}}
 /* the pinned Selected Projects section sits after the final CTA; it takes over the
    «slide over the CTA» role from Contacts, which then simply follows it */
 .cta2 + .prj{position:relative;z-index:3;margin-top:-100vh;margin-top:-100svh;background:#fff;box-shadow:0 -30px 80px rgba(0,0,0,.12)}
 .cta2 + .prj + .cts{margin-top:0!important}
 @media(min-width:901px){.cta2 + .prj .prj__track{height:calc(100vh + var(--w) * 4800)}.cta2 + .prj .prj__row{width:calc(var(--w) * 6720)}}
 </style>'''
+
+
+def qsplit(name):
+    """the quoted name goes on its own line on desktop; on phones it stays on one line when it fits"""
+    for q in ('“', '«'):
+        i = name.find(' ' + q)
+        if i >= 0:
+            return name[:i] + ' <span class="pcard__q">' + name[i + 1:] + '</span>'
+    return name
 
 
 def cards(L, current):
@@ -60,7 +70,7 @@ def cards(L, current):
         badge = f'<img class="pcard__badge" src="assets/sbid-finalist-{sbid}.png" alt="{t["fin"].format(y=sbid)}" loading="lazy">' if sbid else ''
         out.append(f'''      <article class="pcard">
         <div class="pcard__img"><img src="{img}" alt="{name}" loading="lazy">{badge}</div>
-        <div class="pcard__head"><span class="ln" style="--d:.35s"><h3>{name.replace(" “", "<br>“").replace(" «", "<br>«")}</h3></span><span class="ln" style="--d:.5s"><a class="lnk" href="{href}">{t["explore"]} <i></i></a></span></div>
+        <div class="pcard__head"><span class="ln" style="--d:.35s"><h3>{qsplit(name)}</h3></span><span class="ln" style="--d:.5s"><a class="lnk" href="{href}">{t["explore"]} <i></i></a></span></div>
         <div class="pcard__meta"><span class="ln" style="--d:.6s"><span class="pcard__loc pcard__tags">{tags}</span></span><span class="ln" style="--d:.72s"><p class="pcard__desc">{desc}</p></span></div>
       </article>
 ''')

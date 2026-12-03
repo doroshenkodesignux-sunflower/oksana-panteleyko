@@ -96,7 +96,7 @@ T = [
     ('<span>Interior Design</span>', '<span>Дизайн інтер’єру</span>', 0),
     ('<span>Branding</span></span>', '<span>Брендинг</span></span>', 0),
     ('A luxury, fashion-led nail &amp; brow salon in Carnaby, London. SBID Awards&nbsp;2025 Finalist.', 'Розкішний fashion-салон nail &amp; brow у Carnaby, Лондон. Фіналіст SBID Awards&nbsp;2025.', 1),
-    ('<h3>Private Residence<br>“French House”</h3>', '<h3>Приватна резиденція<br>«French House»</h3>', 1),
+    ('<h3>Private Residence <span class="pcard__q">“French House”</span></h3>', '<h3>Приватна резиденція <span class="pcard__q">«French House»</span></h3>', 1),
     ('alt="Private Residence “French House”"', 'alt="Приватна резиденція «French House»"', 1),
     ('href="frenchhouse.html"', 'href="frenchhouse-ua.html"', 0),
  ('<h3>Apartment “Azur Cap d’Ail”</h3>', '<h3>Апартаменти «Azur Cap d’Ail»</h3>', 1),
