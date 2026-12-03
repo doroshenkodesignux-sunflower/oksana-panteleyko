@@ -123,7 +123,7 @@ FAM_CSS = """<style id="fam-css">
 .fam__k{margin:0 0 16px;text-align:center;font:600 16px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.04em;color:#5B8DB8}
 .fam__h{margin:0 auto;text-align:center;font:400 var(--h2)/1.1 var(--serif);text-transform:uppercase;letter-spacing:-.01em}
 .fam__logo{display:block;width:clamp(220px,24vw,420px);height:auto;margin:8px auto 0}
-.fam__k--sub{margin:clamp(20px,calc(100vw / 1920 * 32),32px) 0 0}
+.fam__k--sub{margin:clamp(48px,calc(100vw / 1920 * 80),80px) 0 0}
 .fam__addr{margin:0 0 clamp(48px,calc(100vw / 1920 * 96),96px);text-align:center;font:600 clamp(16px,1.05vw,20px)/1.2 var(--sans);text-transform:uppercase;letter-spacing:.02em;color:#5B8DB8}
 .fam__lead{margin:24px auto 0;max-width:34em;text-align:center;font:400 clamp(16px,1.15vw,22px)/1.55 var(--sans);text-wrap:balance}
 .fam__facade{display:block;width:min(100%,920px);height:auto;margin:clamp(40px,calc(100vw / 1920 * 72),72px) auto clamp(20px,calc(100vw / 1920 * 32),32px);opacity:.9}
