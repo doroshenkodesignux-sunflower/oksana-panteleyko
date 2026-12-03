@@ -187,8 +187,4 @@ def family(s, L, current):
     mark = '<section class="cta cta2" id="request">'
     assert s.count(mark) == 1
     s = s.replace(mark, block + mark, 1)
-    # an early hint under the title, pointing down to this block
-    tag = f'<a class="alb-fam" href="#alberti-family">{"Part of the 9 Alberti project ↓" if en else "Частина проєкту 9 Alberti ↓"}</a>'
-    s, n = re.subn(r'(<p class="alb-head__place">[^<]*</p>)', lambda m: m.group(1) + '\n    ' + tag, s, count=1)
-    assert n == 1
     return s.replace('</head>', FAM_CSS + '</head>', 1)
