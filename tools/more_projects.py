@@ -168,6 +168,7 @@ a.fam__img:hover>img:first-child{scale:1.03}
 @media(max-width:900px){.fam .fam__head .fam__tags{justify-content:flex-start;margin:0}.fam .fam__meta .lnk{align-self:stretch}}
 .fam .fam__row{border-left:1px solid var(--line);border-right:1px solid var(--line)}@media(max-width:900px){.fam .fam__row{border-left:0;border-right:0}}
 .fam .fam__head{align-items:center}.fam .fam__head .fam__tags{margin:0}.fam .fam__head h3{line-height:1.1}
+@media(max-width:900px){.fam .fam__row{grid-template-columns:1fr}.fam .fam__head{flex-direction:row;align-items:center;flex-wrap:wrap}}
 </style>"""
 
 
