@@ -125,6 +125,7 @@ FAM_CSS = """<style id="fam-css">
 .fam__logo{display:block;width:clamp(220px,24vw,420px);height:auto;margin:8px auto 0}
 .fam__k--sub{margin:clamp(48px,calc(100vw / 1920 * 80),80px) 0 0}
 .fam__addr{margin:0 0 clamp(48px,calc(100vw / 1920 * 96),96px);text-align:center;font:600 clamp(16px,1.05vw,20px)/1.2 var(--sans);text-transform:uppercase;letter-spacing:.02em;color:#5B8DB8}
+.fam__addr a{position:relative;color:inherit;text-decoration:none}.fam__addr a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}.fam__addr a:hover::after{transform:scaleX(1);transform-origin:left}
 .fam__lead{margin:24px auto 0;max-width:34em;text-align:center;font:400 clamp(16px,1.15vw,22px)/1.55 var(--sans);text-wrap:balance}
 .fam__facade{display:block;width:min(100%,920px);height:auto;margin:clamp(40px,calc(100vw / 1920 * 72),72px) auto clamp(20px,calc(100vw / 1920 * 32),32px);opacity:.9}
 .fam__row{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,calc(100vw / 1920 * 40),40px)}
@@ -136,12 +137,12 @@ a.fam__img:hover>img:first-child{scale:1.03}
 .fam__t{display:flex;justify-content:space-between;gap:12px;margin:20px 0 0;font:600 14px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.04em;color:#5B8DB8}
 .fam__c h3{margin:10px 0 0;font:400 clamp(22px,calc(100vw / 1920 * 34),34px)/1.15 var(--serif);text-transform:uppercase;letter-spacing:-.01em}
 .fam__d{margin:12px 0 0;max-width:none;font:400 16px/1.5 var(--sans);opacity:.75;text-wrap:wrap}
-.fam__c .lnk{margin-top:auto;align-self:flex-start}
+.fam__c .lnk{margin-top:0;align-self:flex-start}
 .fam .lnk{font-size:12px!important;font-weight:600!important;line-height:1.5!important;padding:0 0 9px!important;width:clamp(170px,12vw,230px)!important}@media(max-width:900px){.fam .lnk{font-size:14px!important}}.fam__c .fam__d{margin-bottom:24px}
-.fam__tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}.fam__tags span{padding:10px 16px;border-radius:300px;background:#F6F6F6;font:500 clamp(13px,.9vw,16px)/1.2 var(--sans);white-space:nowrap}.fam__c--here .fam__tags{opacity:.6}
+.fam__tags{display:flex;flex-wrap:wrap;gap:8px;margin:auto 0 28px}.fam__tags span{padding:10px 16px;border-radius:300px;background:#F6F6F6;font:500 clamp(13px,.9vw,16px)/1.2 var(--sans);white-space:nowrap}.fam__c--here .fam__tags{opacity:.6;margin-bottom:23px}
 .fam__chk{display:block;flex:none;width:12px;height:12px;position:relative}.fam__chk::before{content:"";position:absolute;left:1px;top:2px;width:10px;height:5px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);box-sizing:content-box}
 .fam__here{color:var(--ink);opacity:.55}
-.fam__seen{display:flex;justify-content:space-between;align-items:center;margin:auto 0 0;align-self:flex-start;width:clamp(170px,12vw,230px);padding:0 0 9px;border-bottom:1px solid currentColor;font:600 12px/1.5 var(--sans);text-transform:uppercase;letter-spacing:.02em;color:var(--ink);opacity:.45;zoom:1.3}@media(max-width:900px){.fam__seen{zoom:1;width:100%;font-size:14px}}
+.fam__seen{display:flex;justify-content:space-between;align-items:center;margin:0;align-self:flex-start;width:clamp(170px,12vw,230px);padding:0 0 9px;border-bottom:1px solid currentColor;font:600 12px/1.5 var(--sans);text-transform:uppercase;letter-spacing:.02em;color:var(--ink);opacity:.45;zoom:1.3}@media(max-width:900px){.fam__seen{zoom:1;width:100%;font-size:14px}}
 .fam__c--here .fam__img>img:first-child{opacity:.45;filter:grayscale(.3)}
 .fam__c--here h3,.fam__c--here .fam__d{opacity:.5}
 .alb-fam{display:inline-block;margin:28px 0 0;font:600 14px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.04em;color:#5B8DB8;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:4px}
@@ -182,7 +183,7 @@ def family(s, L, current):
     facade = f'<img class="fam__facade" src="assets/alberti/facade-line.png" alt="{alt}" loading="lazy">'
     line = ' fam--line' if current == 'alberti' else ''
     block = (f'<section class="fam{line}" id="alberti-family"><h2 class="fam__h"><img class="fam__logo" src="assets/alberti/logo-9alberti.svg" alt="{h}"></h2><p class="fam__k fam__k--sub">{k}</p><p class="fam__lead">{lead}</p>'
-             f'{facade}<p class="fam__addr">{addr}</p><div class="fam__row">{cards}</div></section>\n')
+             f'{facade}<p class="fam__addr"><a href="https://maps.app.goo.gl/wqhYW84RDiNSSjCMA" target="_blank" rel="noopener">{addr}</a></p><div class="fam__row">{cards}</div></section>\n')
     mark = '<section class="cta cta2" id="request">'
     assert s.count(mark) == 1
     s = s.replace(mark, block + mark, 1)
