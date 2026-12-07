@@ -296,3 +296,5 @@ def build(L, src, out):
 
 build('en', 'index.html', 'soshell.html')
 build('ua', 'ua.html', 'soshell-ua.html')
+
+import runpy as _r,os as _o;_r.run_path(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)),'canonical.py'))

@@ -297,3 +297,5 @@ if missing:
     sys.exit(1)
 (ROOT / 'ua.html').write_text(out, encoding='utf-8')
 print(f'ua.html written ({len(T)} phrases)')
+
+import runpy as _r,os as _o;_r.run_path(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)),'canonical.py'))

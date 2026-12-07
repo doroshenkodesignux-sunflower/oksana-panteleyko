@@ -881,3 +881,5 @@ addEventListener('scroll',()=>document.querySelectorAll('.cn .rv:not(.in)').forE
 
 build('en', 'index.html', 'consultations.html')
 build('ua', 'ua.html', 'consultations-ua.html')
+
+import runpy as _r,os as _o;_r.run_path(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)),'canonical.py'))

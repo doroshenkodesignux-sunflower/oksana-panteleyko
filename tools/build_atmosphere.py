@@ -324,3 +324,5 @@ for _f in [f for f in (ROOT / 'assets/atmosphere').iterdir() if f.suffix in ('.w
     SIZES[_f.name] = Image.open(_f).size
 build('en', 'index.html', 'atmosphere.html')
 build('ua', 'ua.html', 'atmosphere-ua.html')
+
+import runpy as _r,os as _o;_r.run_path(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)),'canonical.py'))
