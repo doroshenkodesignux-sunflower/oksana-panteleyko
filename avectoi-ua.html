@@ -2340,7 +2340,7 @@ m-840 -361 c0 -5 -111 -81 -140 -96 l-25 -13 25 28 c36 40 100 85 122 85 10 0
     </div>
   </header>
 <section class="alb" id="top">
-  <div class="alb-hero"><p class="alb-hero__big" aria-hidden="true">Avec Toi</p><video class="alb-hero__img" src="assets/avectoi/hero.mp4?v=5" muted playsinline preload="auto" aria-label="Кафе «Avec Toi»"></video></div>
+  <div class="alb-hero"><p class="alb-hero__big" aria-hidden="true">Avec Toi</p><video class="alb-hero__img" src="assets/avectoi/hero.mp4?v=5" poster="assets/avectoi/hero-poster.jpg" muted playsinline preload="auto" aria-label="Кафе «Avec Toi»"></video></div>
   <div class="alb-head">
     <h1>Кафе «Avec Toi»<br>Пекарня та бранчі</h1>
     <span class="alb-head__script" role="img" aria-label="Interior Design"></span>
@@ -3417,6 +3417,6 @@ body.cv-open{overflow:hidden}
 const start=()=>{if(go)return;go=true;v.play().catch(()=>{})};
 v.addEventListener('transitionstart',e=>{if(e.propertyName==='opacity')start()});
 v.addEventListener('ended',()=>{v.currentTime=.7;v.play().catch(()=>{})});
-setTimeout(start,3000)})();
+setTimeout(start,3000);/* phones (iOS) may pause or block a video off screen or in low-power mode: retry when it comes into view or on the first touch */const kick=()=>{if(go&&v.paused&&!v.ended)v.play().catch(()=>{})};if('IntersectionObserver'in window)new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){start();kick()}}),{threshold:.2}).observe(v);['touchstart','scroll'].forEach(t=>addEventListener(t,kick,{passive:true}))})();
 </script></body>
 </html>

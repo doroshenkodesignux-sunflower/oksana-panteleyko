@@ -212,7 +212,7 @@ HERO_JS = """<style>.alb-hero__img,.alb-in .alb-hero__img{scale:1!important;tran
 const start=()=>{if(go)return;go=true;v.play().catch(()=>{})};
 v.addEventListener('transitionstart',e=>{if(e.propertyName==='opacity')start()});
 v.addEventListener('ended',()=>{v.currentTime=.7;v.play().catch(()=>{})});
-setTimeout(start,3000)})();
+setTimeout(start,3000);/* phones (iOS) may pause or block a video off screen or in low-power mode: retry when it comes into view or on the first touch */const kick=()=>{if(go&&v.paused&&!v.ended)v.play().catch(()=>{})};if('IntersectionObserver'in window)new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){start();kick()}}),{threshold:.2}).observe(v);['touchstart','scroll'].forEach(t=>addEventListener(t,kick,{passive:true}))})();
 </script>"""
 
 
@@ -239,7 +239,7 @@ def build(L, src, out):
 
     top = f'''{hdr}
 <section class="alb" id="top">
-  <div class="alb-hero"><p class="alb-hero__big" aria-hidden="true">{t["big"]}</p><video class="alb-hero__img" src="assets/soshell/hero.mp4?v=2" muted playsinline preload="auto" aria-label="{t["t1"]}"></video></div>
+  <div class="alb-hero"><p class="alb-hero__big" aria-hidden="true">{t["big"]}</p><video class="alb-hero__img" src="assets/soshell/hero.mp4?v=2" poster="assets/soshell/hero-poster.jpg" muted playsinline preload="auto" aria-label="{t["t1"]}"></video></div>
   <div class="alb-head">
     <h1>{t["t1"]}<br>{t["t2"]}</h1>
     <span class="alb-head__script" role="img" aria-label="Interior Design"></span>
