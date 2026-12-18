@@ -17,7 +17,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 T = {
     'en': dict(
         title='Apartment “Azur Cap d’Ail” — Oksana Panteleyko, Interior Architect',
-        big='Azur', t1='Apartment', t2='“Azur Cap d’Ail”',
+        big='Azur Cap\u00a0d’Ail', t1='Apartment', t2='“Azur Cap d’Ail”',
         desc='A private apartment on the Riviera with a view of the sea: an open kitchen-living room, two calm bedrooms, a spa-like bathroom and a warm entrance hall — in soft beige, light oak and natural textures.',
         place='Monaco',
         role_k='My role', role='Interior Designer<br>Art Director',
@@ -33,7 +33,7 @@ T = {
     ),
     'ua': dict(
         title='Апартаменти «Azur Cap d’Ail» — Оксана Пантелейко, архітектор інтер’єрів',
-        big='Azur', t1='Апартаменти', t2='«Azur Cap d’Ail»',
+        big='Azur Cap\u00a0d’Ail', t1='Апартаменти', t2='«Azur Cap d’Ail»',
         desc='Приватні апартаменти на Рив’єрі з видом на море: відкрита кухня-вітальня, дві спокійні спальні, санвузол у настрої спа й теплий передпокій — у м’яких бежевих тонах, світлому дубі й натуральних фактурах.',
         place='Монако',
         role_k='Моя роль', role='Дизайнер інтер’єру<br>Арт-директор',
@@ -53,13 +53,13 @@ G = 144   # gap between rows, 1920 frame px
 K_ = [('k1', 48, 0, 1824, 1140),
       ('k2', 48, 1284, 600, 800), ('k3', 656, 1284, 1216, 800),
       ('k4', 48, 2228, 1216, 800), ('k5', 1272, 2228, 600, 800),
-      ('k6', 48, 3172, 908, 1000), ('k7', 964, 3172, 908, 1000),
-      ('k8', 48, 4316, 908, 1000), ('k9', 964, 4316, 908, 1000)]
+      ('k6', 48, 3172, 908, 1000), ('k8', 964, 3172, 908, 1000),
+      ('k9', 48, 4316, 908, 1000), ('k7', 964, 4316, 908, 1000)]
 K_END = 5316
 B1_ = [('b1', 48, 0, 1824, 1300),
        ('b2', 48, 1444, 600, 800), ('b3', 656, 1444, 600, 800), ('b4', 1264, 1444, 608, 800),
-       ('b5', 48, 2388, 908, 1135), ('b6', 964, 2388, 908, 1135),
-       ('b7', 48, 3667, 908, 1135), ('b8', 964, 3667, 908, 1135)]
+       ('b5', 48, 2388, 908, 1135), ('b7', 964, 2388, 908, 1135),
+       ('b8', 48, 3667, 908, 1135), ('b6', 964, 3667, 908, 1135)]
 B1_END = 4802
 B2_ = [('c1', 48, 0, 1824, 1140),
        ('c2', 48, 1284, 600, 800), ('c3', 656, 1284, 600, 800), ('c4', 1264, 1284, 608, 800)]
@@ -94,7 +94,9 @@ CSS = '''
 
 .alb > .alb-info:last-child{margin-bottom:0}section.alb#top{padding-bottom:clamp(64px,calc(var(--u) * 120),120px)}@media(max-width:900px){section.alb#top{padding-bottom:64px}}
 
-@media(min-width:901px){.alb .alb-hero__big{font-size:calc(var(--u) * 600);top:calc(var(--u) * 260)}}
+@media(min-width:901px){.alb .alb-hero__big{font-size:calc(var(--u) * 132);top:calc(var(--u) * 524)}
+/* the photo covers the middle: "Azur" sits to its left, "Cap d’Ail" to its right */
+.alb .alb-hero__big{display:flex;justify-content:space-between;left:calc(var(--u) * 48);width:calc(var(--u) * 1824);translate:none}}
 @media(max-width:900px){.alb .alb-hero__big{font-size:14vw!important}}
 
 /* short text call to action between rooms */
