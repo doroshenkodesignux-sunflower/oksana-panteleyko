@@ -323,23 +323,25 @@ def build(L, src, out):
     <div><p class="alb-k">{t["res_k"]}</p><p class="alb-v">{t["res"]}</p></div>
   </div>
 </section>
-{contact}
 <section class="alb alb--br">
   <h2 class="alb-h2">{t["h_k"]}</h2>
   {gallery(K_, 0, K_END, t)}
-  {cta(t["cta1"], t)}
+  <div class="alb-sp"></div>
+</section>
+{contact}
+<section class="alb alb--br">
   <h2 class="alb-h2">{t["h_b1"]}</h2>
   {gallery(B1_, 0, B1_END, t)}
+  {cta(t["cta1"], t)}
+  <h2 class="alb-h2">{t["h_b2"]}</h2>
+  {gallery(B2_, 0, B2_END, t)}
   <div class="alb-sp"></div>
 </section>
 {contact2}
 <section class="alb alb--br">
-  <h2 class="alb-h2">{t["h_b2"]}</h2>
-  {gallery(B2_, 0, B2_END, t)}
-  {cta(t["cta2"], t)}
   <h2 class="alb-h2">{t["h_w"]}</h2>
   {gallery(W_, 0, W_END, t)}
-  {cta(t["cta3"], t)}
+  {cta(t["cta2"], t)}
   <h2 class="alb-h2">{t["h_h"]}</h2>
   {gallery(H_, 0, H_END, t)}
   <div class="alb-sp"></div>
