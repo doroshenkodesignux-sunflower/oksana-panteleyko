@@ -276,10 +276,13 @@ def build(L, src, out):
   </div>
   <div class="alb-lead alb-lead--about"><p class="alb-k">{"About" if L == "en" else "Про проєкт"}</p><p>{t["about"]}</p></div>
 </section>
-{contact}
 <section class="alb alb--br">
   <h2 class="alb-h2">{t["h2s"]}</h2><div class="alb-lead">{t["x2"]}</div>
   {stack(["a08.webp", "a03.webp"], t)}
+  <div class="alb-sp"></div>
+</section>
+{contact}
+<section class="alb alb--br">
   <h2 class="alb-h2">{t["h3s"]}</h2><div class="alb-lead">{t["x3"]}</div>
   {stack(["a10.webp"], t)}
   <h2 class="alb-h2">{t["h4s"]}</h2><div class="alb-lead">{t["x4"]}</div>

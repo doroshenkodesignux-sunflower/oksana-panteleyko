@@ -326,10 +326,13 @@ def build(L, src, out):
     <div><p class="alb-k">{t["res_k"]}</p><p class="alb-v">{t["res"]}</p></div>
   </div>
 </section>
-{contact}
 <section class="alb alb--br">
   <h2 class="alb-h2">{t["h_a"]}</h2>
   {gallery(A_, 0, A_END, t)}
+  <div class="alb-sp"></div>
+</section>
+{contact}
+<section class="alb alb--br">
   <h2 class="alb-h2">{t["h_c"]}</h2>
   {gallery(C_, 0, C_END, t)}
   <div class="alb-sp"></div>

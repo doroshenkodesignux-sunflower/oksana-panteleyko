@@ -250,10 +250,15 @@ def build(L, src, out):
     <div><p class="alb-k">{t["res_k"]}</p><p class="alb-v">{t["res"]}</p></div>
   </div>
 </section>
-{contact}
 <section class="alb alb--br">
   <h2 class="alb-h2">{t["h_br"]}</h2>
-  {gallery(INTERIOR, INT_TOP, INT_END, t)}
+  {gallery([g for g in INTERIOR if g[2] < 2992], INT_TOP, 2848, t)}
+  <div class="alb-sp"></div>
+</section>
+{contact}
+<section class="alb alb--br">
+  <div class="alb-sp"></div>
+  {gallery([g for g in INTERIOR if g[2] >= 2992], 2992, INT_END, t)}
   <div class="alb-sp"></div>
 </section>
 <div class="pf-stub" hidden aria-hidden="true">{stub}</div>
