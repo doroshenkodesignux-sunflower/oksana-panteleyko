@@ -25,7 +25,7 @@ PROJ = [
      'Nice, France', 'Ніцца, Франція',
      'A bakery &amp; brunch café on the ground floor of Aparthotel “Alberti”: natural materials, soft light and a calm atmosphere.',
      'Пекарня й бранч-кафе на першому поверсі апартготелю «Alberti»: натуральні матеріали, м’яке світло й спокійна атмосфера.'),
-    ('azur', '#p04', 'assets/proj-azur.jpg', '', 'Apartment “Azur Cap d’Ail”', 'Апартаменти «Azur Cap d’Ail»',
+    ('azur', 'azur', 'assets/proj-azur.jpg', '', 'Apartment “Azur Cap d’Ail”', 'Апартаменти «Azur Cap d’Ail»',
      'Monaco', 'Монако',
      'Interior design of a private apartment on the Riviera.',
      'Дизайн інтер’єру приватних апартаментів на Рив’єрі.'),

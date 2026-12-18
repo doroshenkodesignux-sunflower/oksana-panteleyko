@@ -99,6 +99,7 @@ T = [
     ('<h3>Private Residence <span class="pcard__q">“French House”</span></h3>', '<h3>Приватна резиденція <span class="pcard__q">«French House»</span></h3>', 1),
     ('alt="Private Residence “French House”"', 'alt="Приватна резиденція «French House»"', 1),
     ('href="frenchhouse.html"', 'href="frenchhouse-ua.html"', 0),
+    ('href="azur.html"', 'href="azur-ua.html"', 0),
  ('<h3>Apartment “Azur Cap d’Ail”</h3>', '<h3>Апартаменти «Azur Cap d’Ail»</h3>', 1),
  ('alt="Apartment “Azur Cap d’Ail”"', 'alt="Апартаменти «Azur Cap d’Ail»"', 1),
  ('Each apartment is designed in a unique color palette and carries its own philosophy. Every space invites you to experience a different emotion.',

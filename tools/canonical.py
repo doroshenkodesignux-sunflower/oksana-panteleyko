@@ -28,6 +28,10 @@ META = {
                  "on the French Riviera.", 'frenchhouse'),
  'frenchhouse-ua': ("Приватна резиденція «French House» — дизайн інтер’єру від Оксани Пантелейко, "
                     "архітектора інтер’єрів на Лазурному узбережжі.", 'frenchhouse'),
+ 'azur': ("Apartment “Azur Cap d’Ail” on the Riviera — interior design by Oksana Panteleyko: an open kitchen-living room "
+          "with a sea view, two bedrooms, a spa-like bathroom and a warm hallway.", 'azur'),
+ 'azur-ua': ("Апартаменти «Azur Cap d’Ail» на Рив’єрі — дизайн інтер’єру від Оксани Пантелейко: відкрита кухня-вітальня "
+             "з видом на море, дві спальні, санвузол у настрої спа й теплий передпокій.", 'azur'),
  'atmosphere': ("Restaurant “Atmosphere” in Nice — brand identity by Oksana Panteleyko: a hospitality brand "
                 "uniting a restaurant, café and hotel in one historic building.", 'atmosphere'),
  'atmosphere-ua': ("Ресторан «Atmosphere» у Ніцці — брендинг від Оксани Пантелейко: бренд, що об’єднує "

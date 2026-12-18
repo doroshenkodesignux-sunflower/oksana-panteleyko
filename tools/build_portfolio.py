@@ -267,7 +267,7 @@ def project(n, p, L, pos):
       <p class="pfp__desc">{DESC[n][0 if L == "en" else 1]}</p>
       <div class="pfp__bar"><div class="pfp__tags">{tags}</div><div class="pfp__arr"><button type="button" aria-label="{t["prev"]}">{ARROW.format(a="13 8H3M7 4L3 8l4 4")}</button><button type="button" aria-label="{t["next"]}">{ARROW.format(a="3 8h10M9 4l4 4-4 4")}</button></div></div>
       <div class="pfp__gal">{badge}<div class="pfp__track">{imgs}</div></div>
-      <a class="lnk" href="{({1:"alberti",2:"soshell",3:"avectoi",6:"frenchhouse",12:"atmosphere"}.get(n) and {1:"alberti",2:"soshell",3:"avectoi",6:"frenchhouse",12:"atmosphere"}[n]+(".html" if L=="en" else "-ua.html")) or "#"}">{t["explore"]} <i></i></a>
+      <a class="lnk" href="{({1:"alberti",2:"soshell",3:"avectoi",4:"azur",6:"frenchhouse",12:"atmosphere"}.get(n) and {1:"alberti",2:"soshell",3:"avectoi",4:"azur",6:"frenchhouse",12:"atmosphere"}[n]+(".html" if L=="en" else "-ua.html")) or "#"}">{t["explore"]} <i></i></a>
     </div>
   </article>'''
 
