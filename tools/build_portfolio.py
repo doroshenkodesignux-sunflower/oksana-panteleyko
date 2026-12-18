@@ -19,6 +19,7 @@ GAL = {1: [f'assets/alberti/{k}.webp' for k in ('wide', 'hero', 'i04', 'i02', 'i
        2: [f'assets/soshell/{k}.webp?v=3' for k in ('wide', 'hero', 'i02', 'e05', 'e02', 'i01', 'i03', 'i05')],
        3: [f'assets/avectoi/{k}.webp?v=2' for k in ('hero', 'r08', 'r01', 'r05', 'r04', 'r07', 'r06', 'r03')],
        12: [f'assets/atmosphere/{k}' for k in ('a08.webp', 'a03.webp', 'a01.webp', 'a10.webp', 'a13.webp', 'a14.webp', 'a16.webp', 'a20.webp')],
+       4: [f'assets/azur/{k}.webp' for k in ('k1', 'k6', 'k3', 'b1', 'b7', 'c1', 'w1', 'w6', 'h1', 'k9')],
        6: [f'assets/frenchhouse/{k}.webp?v=3' for k in ('f506', 'f501', 'f516', 'f505', 'pf1', 'pf2', 'pf3', 'pf5', 'pf4')]}
 
 PROJECTS = [
@@ -89,6 +90,7 @@ CSS = '''
 @media (max-width:900px){.pfp__badge{width:80px}}
 .pfp__gal img.pfp__badge{scale:1!important;transform-origin:0 0}
 .pfp__track{display:flex;gap:9px;transition:transform .8s var(--ease)}
+.pfp__track[data-href]{cursor:pointer}
 .pfp__track img{display:block;height:clamp(300px,33.5vw,644px);width:auto;flex:none;object-fit:cover;background:#F1F1F1}
 .pfp__track img:first-child{width:calc((100% - 9px) * .675)}
 .pfp__track img:nth-child(2){width:calc((100% - 9px) * .325)}
@@ -211,7 +213,9 @@ document.querySelectorAll('.pfp').forEach(p=>{const t=p.querySelector('.pfp__tra
     const off=i?im[i].offsetLeft-0:0;const lim=Math.max(0,t.scrollWidth-t.parentElement.clientWidth);t.style.transform=`translateX(${-Math.min(off,lim)}px)`;pv.disabled=i===0;nx.disabled=Math.min(off,lim)>=lim&&i>0||lim===0};
   pv.addEventListener('click',()=>go(i-1));nx.addEventListener('click',()=>go(i+1));addEventListener('resize',()=>go(i));
   /* lazy photos have no width until loaded: load them all and re-measure, so the arrows reach the last one */
-  t.querySelectorAll('img').forEach(im=>{im.loading='eager';if(!im.complete)im.addEventListener('load',()=>go(i))});go(0)});
+  t.querySelectorAll('img').forEach(im=>{im.loading='eager';if(!im.complete)im.addEventListener('load',()=>go(i))});go(0);
+  /* a click (not a swipe) on a photo opens the project page */
+  if(t.dataset.href)t.addEventListener('click',()=>{location.href=t.dataset.href})});
 </script>
 '''
 
@@ -266,7 +270,7 @@ def project(n, p, L, pos):
       <div class="pfp__top"><h2>{name}</h2><span class="pfp__loc"><img src="assets/icon-pin.svg" alt="">{place}</span></div>
       <p class="pfp__desc">{DESC[n][0 if L == "en" else 1]}</p>
       <div class="pfp__bar"><div class="pfp__tags">{tags}</div><div class="pfp__arr"><button type="button" aria-label="{t["prev"]}">{ARROW.format(a="13 8H3M7 4L3 8l4 4")}</button><button type="button" aria-label="{t["next"]}">{ARROW.format(a="3 8h10M9 4l4 4-4 4")}</button></div></div>
-      <div class="pfp__gal">{badge}<div class="pfp__track">{imgs}</div></div>
+      <div class="pfp__gal">{badge}<div class="pfp__track"{(' data-href="' + {1:"alberti",2:"soshell",3:"avectoi",4:"azur",6:"frenchhouse",12:"atmosphere"}[n] + (".html" if L=="en" else "-ua.html") + '"') if n in (1,2,3,4,6,12) else ""}>{imgs}</div></div>
       <a class="lnk" href="{({1:"alberti",2:"soshell",3:"avectoi",4:"azur",6:"frenchhouse",12:"atmosphere"}.get(n) and {1:"alberti",2:"soshell",3:"avectoi",4:"azur",6:"frenchhouse",12:"atmosphere"}[n]+(".html" if L=="en" else "-ua.html")) or "#"}">{t["explore"]} <i></i></a>
     </div>
   </article>'''
